@@ -22,3 +22,5 @@ Inloggen gaat met een naam en een pincode van 4 cijfers. Iedereen in de app ziet
 - **Oefeningen**: 100 evidence-based basisoefeningen (`library.js`) over 6 domeinen, met varianten als niveaus, moeilijkheid in pepers (1–5), bewegende figuren, spieren en onderbouwing (A = groeistudie/RCT, B = EMG/biomechanisch onderzoek, C = biomechanische redenering).
 - **Plannen**: programma op maat op basis van doel, dagen, tijd, materiaal, focus per domein, moeilijkheid en het volume dat je volgens je logboek al traint.
 - **Muziek**: knoppen voor Spotify en Apple Music. Vul `SPOTIFY_CLIENT_ID` in `config.js` in om te tonen wat er speelt (Spotify-app met redirect URI `https://fjeans-design.github.io/workout-app/`).
+- **10 programma's** (`templates.js`): Torso Turbo, Abs & Arms Avenue, Back on Track, Desk Detox, Leg Legacy, Total Body Titan, Core Club, HIIT & Run, Cardio Cruise, Rotator Rescue. Met keuze voor duur, pittigheid en materiaal, sessie A/B voor variatie, een tabblad Spiergroepen (2D-anatomie met origo en insertie, `anatomy.js`) en een tabblad Evidentie.
+- **Favorieten**: hartjes op oefeningen geven gelijkaardige oefeningen en programma's met je favorieten.

@@ -14,6 +14,8 @@
 <link rel="icon" href="icon-192.png">
 <script src="config.js"></script>
 <script src="library.js"></script>
+<script src="anatomy.js"></script>
+<script src="templates.js"></script>
 <title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:opsz,wght@9..144,300..500&display=swap" rel="stylesheet">
@@ -205,6 +207,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <h2>Oefeningen</h2>
 <p class="mut small" style="margin:6px 0 0">100 evidence-based basisoefeningen. Varianten van dezelfde beweging staan als niveaus bij de oefening. Tik op een oefening voor de bewegende uitleg, de spieren en de onderbouwing. EMG-activatie meet hoe hard een spier werkt, niet hoeveel hij groeit (Vigotsky e.a., 2018).</p>
 <div class="chips" id="fdom"></div>
+<div id="tips"></div>
 <div id="xflt"><input type="search" class="tin" id="xq" placeholder="Zoek een oefening of spier" aria-label="Zoeken">
 <div class="row" style="margin-top:8px"><select id="feq" aria-label="Materiaal"></select><select id="fch" aria-label="Moeilijkheid"></select><span class="small mut" id="xcount"></span></div></div>
 <div class="xg" id="xg"></div>
@@ -343,6 +346,37 @@ button.big{width:100%;min-height:56px;margin-top:18px;border-radius:18px;font-si
 .track .zone{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.14;border-radius:5px}
 .wrapc{white-space:normal;min-width:110px}
 @media(max-width:420px){.it{grid-template-columns:68px minmax(0,1fr)}.itc{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+</style>
+<style>
+.nick{font-family:Fraunces,serif;font-style:italic;font-size:14px;color:var(--acc);line-height:1.3}
+.hrt{min-height:34px;min-width:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--sf);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hrt svg{width:17px;height:17px;fill:none;stroke:var(--mut);stroke-width:1.6}.hrt.on svg{fill:#B86F5A;stroke:#B86F5A}.hrt.big{min-width:46px;min-height:46px}.hrt.big svg{width:22px;height:22px}.hrt.sm{min-width:30px;min-height:30px}
+.xcw{position:relative}.xcw .xc{width:100%;height:100%}.hrt.onc{position:absolute;top:14px;right:14px;min-width:32px;min-height:32px;background:var(--sf)}
+.xc .nick{font-size:13px}
+.tipbox{margin-top:12px;padding:14px;border-radius:20px;background:var(--sf);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:6px}.tipbox b{font-weight:500}
+.favs{display:flex;flex-wrap:wrap;gap:6px}.favc{min-height:34px;border-radius:999px;font-size:13px;padding:0 12px;font-weight:500}.favc.tp{background:var(--blue2);border-color:transparent;color:var(--bt)}.favc.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.hs>*{scroll-snap-align:start}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px;border-radius:22px;background:var(--sf);border:0;box-shadow:0 0 0 1px var(--line);font-weight:400;min-height:0}
+.tc .pic{width:100%;margin-bottom:6px}.tc b{font-family:Fraunces,serif;font-weight:400;font-size:18px;line-height:1.15}
+.tabs2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);padding:4px;border-radius:14px;margin:18px 0 8px;position:sticky;top:-18px;z-index:1}
+.tabs2 button{border:0;background:none;min-height:40px;font-size:14px}.tabs2 button[aria-pressed=true]{background:var(--sf);box-shadow:0 0 0 1px var(--line);color:var(--bt)}
+.tday{margin-top:12px}.tday>b{font-family:Fraunces,serif;font-weight:400;font-size:18px}.it.sm{grid-template-columns:72px minmax(0,1fr) auto}.lk{color:#B86F5A}
+.tip.warn{background:light-dark(#FBEDE8,#2A1D18);color:var(--ink)}
+.chs button{padding:0 4px}.chs .chili i{width:10px;height:10px}
+.anat{margin-top:6px}.an-two{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:420px;margin:0 auto}.an-svg{width:100%;height:auto;display:block}
+.an-body{fill:var(--sf);stroke:var(--ink);stroke-width:.7;stroke-opacity:.4}
+.an-m{cursor:pointer}.an-m path{fill:var(--blue2);stroke:var(--ink);stroke-width:.45;stroke-opacity:.3;transition:fill .2s}
+.an-m.on path{fill:#B86F5A}.an-m.deep path{stroke-dasharray:2 1.5}.an-m.sel path{stroke:var(--blue);stroke-width:1.3;stroke-opacity:1}
+.an-oi line{stroke:var(--blue);stroke-width:.9;stroke-dasharray:2 2}.an-oi .o{fill:#4E8B67;stroke:var(--sf);stroke-width:.8}.an-oi .i{fill:#B86F5A;stroke:var(--sf);stroke-width:.8}
+.an-leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}.an-leg span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;background:#B86F5A}.sw.mid{opacity:.4}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.o{background:#4E8B67}.dot.i{background:#B86F5A}
+.an-info{margin-top:12px;padding:14px;border-radius:18px;background:var(--card)}.an-info b{font-family:Fraunces,serif;font-weight:400;font-size:18px}
+.an-info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 0;font-size:14px}.an-info dt{color:var(--mut);font-weight:500}.an-info dd{margin:0}
+.an-list{display:grid;gap:6px;margin-top:12px}.an-list button{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:10px;text-align:left;font-weight:400;font-size:14px;min-height:38px;border-radius:12px;padding:0 12px}
+.an-list button[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}.an-list .bar{height:6px;background:var(--card);border-radius:3px;overflow:hidden}.an-list .bar i{display:block;height:100%;background:#B86F5A}
+.ring{width:min(62vw,230px);height:auto;margin:10px auto 4px;display:block}.ring .r0{fill:none;stroke:var(--line);stroke-width:5}.ring .r1{fill:none;stroke:var(--bt);stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .9s linear}
+.ring text{font-family:Fraunces,serif;font-weight:300;font-size:40px;fill:var(--ink)}
 </style>
 <script id="st" type="application/json">{"v":1,"u":0,"sessions":[]}</script>
 <script>
@@ -560,7 +594,7 @@ const prevOf=(id,d)=>{const p=sortS(clean(MEd())).filter(s=>s.d<d&&Array.isArray
 function renderPsel(){
  const ps=MEd().programs||[],P=curProg();
  $('#psel').innerHTML=`<div class="chips">${[['og','OG home workout 101'],...ps.map(p=>[p.id,p.name])].map(([id,n])=>`<button data-ps="${esc(id)}" aria-pressed="${pidOf()===id}">${esc(n)}</button>`).join('')}<a class="chipa" href="#plannen">＋ Op maat</a></div>
- ${P?`<div class="chips days">${P.days.map((d,i)=>`<button data-pdn="${i}" aria-pressed="${dnOf()===i}">${esc(d.n)}</button>`).join('')}</div><p class="small mut" style="margin:2px 0 0">${esc(GL(P.goal))} · rust ${P.rest} s · stop 1–2 herhalingen voor falen</p>`:''}`;
+ ${P?`<div class="chips days">${P.days.map((d,i)=>`<button data-pdn="${i}" aria-pressed="${dnOf()===i}">${esc(d.n)}</button>`).join('')}</div><p class="small mut" style="margin:2px 0 0">${P.rpe?esc(P.rpe)+' · intervallen met automatische timer':esc(GL(P.goal))+' · rust '+P.rest+' s · '+({str:'stop 1–2 herhalingen voor falen, zware belasting',pos:'rustig en gecontroleerd tempo',hyp:'stop 1–2 herhalingen voor falen',fit:'stop 1–2 herhalingen voor falen'}[P.goal]||'')}</p>`:''}`;
 }
 $('#psel').onclick=ev=>{const a=ev.target.closest('[data-ps]'),b=ev.target.closest('[data-pdn]');
  if(a){setAct(a.dataset.ps,0);loadDraft(true);renderToday()}if(b){setAct(ACT.pid,+b.dataset.pdn);loadDraft(true);renderToday()}};
@@ -569,10 +603,10 @@ function renderToday(){
  loadDraft();const d=DRAFT.d,me=MEd(),l=clean(me),ex=l.find(s=>sameS(s,d,pidOf(),dnOf())),items=curItems();
  $('#exlist').innerHTML=items.length?items.map(e=>{const p=prevOf(e.id,d),v=Array.isArray(DRAFT.s[e.id])?DRAFT.s[e.id]:[];
   const lvl=e.og?lvBtns(e.og,e.lv,'data-lv'):(e.lib.v.length>1?vBtns(e.lib,e.lv,'data-vv',e.ix):'');
-  return `<article class="box ex${ex&&!DRAFT.dirty?' done':''}${e.warm?' warm':''}"><div class="exh"><div class="pic">${e.pic}</div><div><div class="lvn">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h3>${esc(e.n)}</h3><div class="dose">${esc(e.dose)}</div>${e.lib?`<div style="margin-top:4px">${chili(e.ch)}</div>`:''}</div></div>
+  return `<article class="box ex${ex&&!DRAFT.dirty?' done':''}${e.warm?' warm':''}"><div class="exh"><div class="pic">${e.pic}</div><div><div class="lvn">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h3>${esc(e.n)}</h3>${e.nick?`<div class="nick">${esc(e.nick)}</div>`:''}<div class="dose">${esc(e.dose)}</div>${e.lib?`<div class="row" style="margin-top:4px;gap:8px">${chili(e.ch)}${heart(e.id,'sm')}</div>`:''}</div></div>
   ${lvl}
   <div class="sets">${Array.from({length:e.sets},(_,i)=>{const has=v[i]!=null,pv=p&&p.s[e.id][i]!=null?+p.s[e.id][i]:null;return `<div class="sl">Set ${i+1}<button class="sv${has?'':' ph'}" data-go="${e.id}" data-i="${i}" aria-label="${esc(e.n)} set ${i+1}">${has?esc(+v[i]):(pv!=null?esc(pv):'–')}</button></div>`}).join('')}</div>
-  ${e.warm?'':`<div class="tip">${advice(e,l,e.lv)}</div>`}${e.lib?`<button class="ghost info" data-xi="${e.id}" data-i="${e.lv}">Uitleg en spieren</button>`:''}</article>`}).join(''):'<div class="box"><p class="mut" style="margin:0">Deze dag heeft nog geen oefeningen. Voeg ze toe in Plannen.</p></div>';
+  ${e.warm?'':e.int?`<div class="tip"><b>Intensiteit:</b> ${esc(curProg()&&curProg().rpe||'')}</div>`:`<div class="tip">${advice(e,l,e.lv)}</div>`}${e.lib?`<button class="ghost info" data-xi="${e.id}" data-i="${e.lv}">Uitleg en spieren</button>`:''}</article>`}).join(''):'<div class="box"><p class="mut" style="margin:0">Deze dag heeft nog geen oefeningen. Voeg ze toe in Plannen.</p></div>';
  const n=Object.values(DRAFT.s).reduce((a,x)=>a+(x||[]).filter(v=>v!=null).length,0);
  $('#play').textContent=n?'▶ Verder ('+n+'/'+STEPS().length+' sets)':'▶ Start workout';
 }
@@ -601,7 +635,7 @@ try{REST=+localStorage.getItem('hw-rest')||30}catch(e){}
 function openPlayer(i){if(SB&&!AUTH){askName(true);return}loadDraft();const st=STEPS();if(!st.length){flash('Deze dag heeft nog geen oefeningen');return}
  const P=curProg();if(P&&!localStorage.getItem('hw-rest-set'))REST=P.rest;
  if(i==null||i<0){i=st.findIndex(s=>!(DRAFT.s[s.e.id]&&DRAFT.s[s.e.id][s.i]!=null));if(i<0)i=st.length}
- $('#pl').hidden=false;renderMusic();showStep(i)}
+ $('#pl').hidden=false;INTAUTO=false;renderMusic();showStep(i)}
 function closePlayer(){stopSw();clearInterval(restT);$('#pl').hidden=true;renderToday()}
 $('#play').onclick=()=>openPlayer();
 $('#plX').onclick=closePlayer;
@@ -611,6 +645,7 @@ function phdr(){const st=STEPS(),s=st[PI];$('#plP').style.width=(Math.min(PI,st.
  $('#plT').textContent=s?`Ronde ${s.round+1} · ${s.e.n} · set ${s.i+1}/${s.e.sets}`:'Klaar!'}
 function showStep(i){stopSw();clearInterval(restT);const st=STEPS();PI=Math.max(0,Math.min(i,st.length));phdr();
  if(PI>=st.length)return showSummary();
+ if(st[PI].e.int)return showInt(st[PI].e,st[PI].i);
  const {e,i:si}=st[PI],p=prevOf(e.id,DRAFT.d),pv=p&&p.s[e.id][si]!=null?+p.s[e.id][si]:null;
  const cur=DRAFT.s[e.id]&&DRAFT.s[e.id][si];buf=cur!=null?String(cur):'';
  const tgt=e.hi?`Doel: ${e.lo===e.hi?e.lo:e.lo+'–'+e.hi} ${uTxt(e.u)}`:'Doel: zoveel mogelijk, stop 0–2 reps voor falen';
@@ -646,7 +681,7 @@ function showSummary(){phdr();const its=curItems(),rows=its.map(e=>{const v=(DRA
 let mt;
 function flash(t){$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',3500)}
 function save(part,ok){
- const me=MEd(),doc={name:me.name||'',sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],...part};
+ const me=MEd(),doc={name:me.name||'',sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],likes:me.likes||[],...part};
  doc.u=Date.now();ALL[ME]=doc;
  try{localStorage.setItem('hw-log',JSON.stringify(doc))}catch(e){}
  renderAll();
@@ -770,8 +805,8 @@ const DM={sh:['Schouders zij','Schouders voor','Schouders achter','Rotator cuff'
 const mainM=e=>Object.entries(e.m).sort((a,b)=>b[1]-a[1])[0][0];
 const GOALS=[{k:'hyp',n:'Spiermassa',d:'10–20 sets per spiergroep per week, 6–15 herhalingen, 1–2 herhalingen voor falen stoppen.',c:'Schoenfeld e.a., 2017'},{k:'str',n:'Kracht',d:'Zwaardere varianten, 5–8 herhalingen bij belastbare oefeningen, langere rust.',c:'Schoenfeld e.a., 2016'},{k:'pos',n:'Houding en pijnvrij bewegen',d:'Meer bovenrug, rotatorcuff, romp en mobiliteit; rustig tempo, hogere herhalingen.',c:'McGill, 2010'},{k:'fit',n:'Fit en atletisch',d:'Gebalanceerd volume, meer oefeningen voor het hele lichaam en explosieve varianten.',c:''}];
 const BASE={hyp:{sh:10,ch:10,ub:10,mb:8,lb:6,lg:16},str:{sh:8,ch:9,ub:9,mb:7,lb:8,lg:14},pos:{sh:9,ch:5,ub:8,mb:10,lb:8,lg:8},fit:{sh:6,ch:8,ub:8,mb:6,lb:7,lg:12}};
-const cleanProg=a=>(Array.isArray(a)?a:[]).slice(0,20).filter(p=>p&&typeof p.id==='string'&&Array.isArray(p.days)).map(p=>({id:String(p.id).slice(0,20),name:String(p.name||'Programma').slice(0,40),goal:['hyp','str','pos','fit'].includes(p.goal)?p.goal:'hyp',rest:Math.max(0,Math.min(240,+p.rest||60)),min:+p.min||45,ch:+p.ch||3,eq:Array.isArray(p.eq)?p.eq.filter(k=>L.EQ[k]):[],notes:Array.isArray(p.notes)?p.notes.slice(0,8).map(String):[],created:okD(p.created)?p.created:'',
- days:p.days.slice(0,7).map(d=>({n:String(d&&d.n||'Dag').slice(0,30),items:(Array.isArray(d&&d.items)?d.items:[]).filter(it=>it&&LBY[it.x]).slice(0,16).map(it=>({x:it.x,vi:Math.max(0,Math.min(9,+it.vi||0)),sets:Math.max(1,Math.min(8,+it.sets||3)),lo:Math.max(1,Math.min(300,+it.lo||8)),hi:Math.max(1,Math.min(300,+it.hi||12)),w:it.w?1:0}))}))}));
+const cleanProg=a=>(Array.isArray(a)?a:[]).slice(0,20).filter(p=>p&&typeof p.id==='string'&&Array.isArray(p.days)).map(p=>({id:String(p.id).slice(0,20),name:String(p.name||'Programma').slice(0,40),goal:['hyp','str','pos','fit'].includes(p.goal)?p.goal:'hyp',rest:Math.max(0,Math.min(240,+p.rest||60)),min:+p.min||45,ch:+p.ch||3,eq:Array.isArray(p.eq)?p.eq.filter(k=>L.EQ[k]):[],notes:Array.isArray(p.notes)?p.notes.slice(0,8).map(String):[],created:okD(p.created)?p.created:'',tpl:typeof p.tpl==='string'?p.tpl.slice(0,20):'',rpe:String(p.rpe||'').slice(0,80),
+ days:p.days.slice(0,7).map(d=>({n:String(d&&d.n||'Dag').slice(0,30),items:(Array.isArray(d&&d.items)?d.items:[]).filter(it=>it&&LBY[it.x]).slice(0,16).map(it=>({x:it.x,vi:Math.max(0,Math.min(9,+it.vi||0)),sets:Math.max(1,Math.min(8,+it.sets||3)),lo:Math.max(1,Math.min(300,+it.lo||8)),hi:Math.max(1,Math.min(300,+it.hi||12)),w:it.w?1:0,int:it.int?1:0,wk:Math.max(5,Math.min(600,+it.wk||30)),rs:Math.max(0,Math.min(300,+it.rs||15))}))}))}));
 let ACT={pid:'og',dn:0};try{const a=JSON.parse(localStorage.getItem('hw-act')||'null');if(a&&a.pid)ACT=a}catch(e){}
 function setAct(pid,dn){ACT={pid,dn:dn||0};try{localStorage.setItem('hw-act',JSON.stringify(ACT))}catch(e){}}
 const progOf=pid=>(MEd().programs||[]).find(p=>p.id===pid);
@@ -783,7 +818,7 @@ function curItems(){
  if(!P)return EX.map(e=>{const lv=lvOf(me,e.id),V=e.lad[lv];return{id:e.id,n:e.n,sets:e.sets,lo:e.lo,hi:e.hi,u:e.u,dose:e.dose,pic:V[2],vname:`Niveau ${lv+1} · ${V[0]}`,lv,og:e,lad:e.lad}});
  const day=P.days[dnOf()]||{items:[]};
  return day.items.map((it,ix)=>{const e=LBY[it.x],vi=Math.min(it.vi||0,e.v.length-1),r=it.lo===it.hi?it.lo:it.lo+'–'+it.hi;
-  return{id:e.id,ix,n:e.n,sets:it.sets,lo:it.lo,hi:it.hi,u:e.u,dose:`${it.sets} ${it.sets===1?'set':'sets'} × ${r} ${uTxt(e.u)}`,pic:vfig(e,vi,true),vname:e.v[vi].n,ch:e.v[vi].c,lv:vi,lib:e,lad:e.v.map(v=>[v.n]),warm:!!it.w}});
+  return{id:e.id,ix,n:e.n,nick:e.nick,sets:it.sets,lo:it.lo,hi:it.hi,u:e.u,int:!!it.int,work:it.wk,rs:it.rs,dose:it.int?`${it.sets} ${it.sets===1?'ronde':'rondes'} · ${it.wk} s werk / ${it.rs} s rust`:`${it.sets} ${it.sets===1?'set':'sets'} × ${r} ${uTxt(e.u)}`,pic:vfig(e,vi,true),vname:e.v[vi].n,ch:e.v[vi].c,lv:vi,lib:e,lad:e.v.map(v=>[v.n]),warm:!!it.w}});
 }
 const vBtns=(e,sel,attr,key)=>`<div class="lv lvx" role="group" aria-label="Varianten ${e.n}">${e.v.map((v,i)=>`<button type="button" ${attr}="${key}" data-i="${i}" aria-pressed="${i===sel}" aria-label="${esc(v.n)}, moeilijkheid ${v.c}">${vfig(e,i,false)}<span>${chili(v.c)}</span></button>`).join('')}</div>`;
 function weekMus(sessions,days){days=days||14;const f=new Date();f.setDate(f.getDate()-days+1);const fi=iso(f),M={};
@@ -847,14 +882,18 @@ function renderPlan(){
  box.innerHTML=`<h2>Programma's</h2><p class="mut small" style="margin:6px 0 0">Kies het programma dat je in Vandaag en de workout-speler wilt gebruiken, of laat een programma op maat maken.</p>
  <article class="box pc${act==='og'?' act':''}"><div class="pch"><div><div class="lvn">Basisprogramma</div><h3>OG home workout 101</h3><div class="small mut">6 oefeningen · 3× per week · 4 niveaus per oefening</div></div>${act==='og'?'<span class="role">Actief</span>':''}</div>
  <div class="row" style="margin-top:12px">${act==='og'?'':'<button data-pa="og">Activeren</button>'}<button class="pri" data-pgo="og">▶ Start</button></div></article>
- ${ps.map(p=>{const v=progVol(p),n=p.days.reduce((a,d)=>a+d.items.filter(i=>!i.w).length,0);return `<article class="box pc${act===p.id?' act':''}"><div class="pch"><div><div class="lvn">${esc(GL(p.goal))}</div><h3>${esc(p.name)}</h3><div class="small mut">${p.days.length}× per week · ±${p.min} min · ${n} oefeningen · rust ${p.rest} s</div></div>${act===p.id?'<span class="role">Actief</span>':''}</div>
+ ${ps.map(p=>{const v=progVol(p),n=p.days.reduce((a,d)=>a+d.items.filter(i=>!i.w).length,0);return `<article class="box pc${act===p.id?' act':''}"><div class="pch"><div><div class="lvn">${esc(p.tpl?(TPL.find(t=>t.id===p.tpl)||{}).theme||GL(p.goal):GL(p.goal))}</div><h3>${esc(p.name)}</h3><div class="small mut">${p.tpl?esc((TPL.find(t=>t.id===p.tpl)||{}).freq||''):p.days.length+'× per week'} · ±${p.min} min · ${n} oefeningen · ${p.ch} 🌶</div></div>${act===p.id?'<span class="role">Actief</span>':''}</div>
  <div class="dchips">${p.days.map(d=>`<span>${esc(d.n)}</span>`).join('')}</div>
  <div class="row" style="margin-top:12px">${act===p.id?'':`<button data-pa="${esc(p.id)}">Activeren</button>`}<button data-pe="${esc(p.id)}">Bewerken</button><button data-pd="${esc(p.id)}" class="ghost">Verwijderen</button><button class="pri" data-pgo="${esc(p.id)}">▶ Start</button></div></article>`}).join('')}
+ <h3 style="margin-top:26px">Kies een thema</h3><p class="small mut" style="margin:4px 0 0">10 evidence-based programma's. Kies daarna de duur, de pittigheid en je materiaal.</p>
+ <div class="tg">${TPL.map(t=>{const e=LBY[t.items[0]],nf=t.items.filter(x=>likes().includes(x)).length;return `<button class="tc" data-tpl="${t.id}"><div class="pic">${vfig(e,0,false)}</div><span class="lvn">${esc(t.theme)}</span><b>${esc(t.name)}</b><span class="small mut">${t.mins[0]}–${t.mins[2]} min${nf?` · ${nf} ♥`:''}</span></button>`}).join('')}</div>
+ <h3 style="margin-top:26px">Of volledig zelf samenstellen</h3>
  <button class="pri big" id="newProg">＋ Nieuw programma op maat</button>
  <p class="small mut" style="margin:12px 4px 0">De generator kiest uit 100 oefeningen op basis van je doel, je materiaal, de moeilijkheid en het volume dat je nu al per spiergroep traint.</p>`;
 }
 document.addEventListener('click',ev=>{
- const t=ev.target.closest('[data-pa],[data-pgo],[data-pe],[data-pd],#newProg');if(!t||!t.closest('#plan'))return;
+ const t=ev.target.closest('[data-pa],[data-pgo],[data-pe],[data-pd],[data-tpl],#newProg');if(!t||!t.closest('#plan'))return;
+ if(t.dataset&&t.dataset.tpl){openTpl(t.dataset.tpl);return}
  if(t.id==='newProg'){const M=weekMus(clean(MEd()),14);PV={mode:'wiz',step:0,goal:'hyp',days:3,min:45,eq:['db','band'],focus:Object.fromEntries(DOMS.map(d=>[d,1])),ch:suggestChili(),name:'',M};renderPlan();$('#sc').scrollTop=0;return}
  if(t.dataset.pa){setAct(t.dataset.pa,0);renderPlan();flash('Programma geactiveerd');return}
  if(t.dataset.pgo){setAct(t.dataset.pgo,0);location.hash='vandaag';return}
@@ -894,6 +933,7 @@ function renderEdit(box){
  ${p.notes&&p.notes.length?`<div class="tip" style="margin-top:12px"><b>Afgestemd op je logboek</b><br>${p.notes.map(esc).join('<br>')}</div>`:''}
  <div class="box"><h3>Weekvolume per spier</h3><p class="small mut" style="margin:4px 0 8px">Sets per week; ½ voor meewerkende spieren. Groene zone 10–20 sets. Meer volume nodig? Kies 60 minuten of een extra dag, of voeg sets toe.</p>
  ${Object.values(L.MUS).filter(k=>M[k]).map(k=>`<div class="meter"><span>${k}</span><div class="track"><b class="zone" style="left:${10/mx*100}%;width:${10/mx*100}%"></b><i class="${M[k]>=10?'hi':''}" style="width:${M[k]/mx*100}%"></i></div><b style="text-align:right">${String(Math.round(M[k]*10)/10).replace('.',',')}</b></div>`).join('')}</div>
+ <div class="box" data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'><h3>Spiergroepen</h3>${anatHTML(M)}</div>
  ${p.days.map((d,di)=>`<div class="box day"><input class="tin dn" data-dn="${di}" value="${esc(d.n)}" aria-label="Naam van de dag">
  ${d.items.map((it,ii)=>{const e=LBY[it.x],v=e.v[Math.min(it.vi,e.v.length-1)];return `<div class="it${it.w?' warm':''}"><button class="th" data-xv="${e.id}" data-i="${it.vi}" aria-label="Bekijk ${esc(e.n)}">${vfig(e,it.vi,false)}</button>
   <div class="itx"><b>${esc(e.n)}</b><span class="small mut">${it.w?'Warming-up · ':''}${esc(v.n)}</span>${chili(v.c)}</div>
@@ -917,15 +957,15 @@ document.addEventListener('click',ev=>{
 
 // ---- Oefeningen-bibliotheek ----
 let XF={q:'',dom:'all',eq:'all',ch:0},PK=null;
-function xCard(e,attr){return `<button class="xc" ${attr}="${e.id}"><div class="pic">${vfig(e,0,false)}</div><b>${esc(e.n)}</b><span class="small mut">${L.DOM[e.d]}</span>${chili(e.chili)}</button>`}
-function xFilter(f,eqLimit){const q=f.q.trim().toLowerCase();return LIBX.filter(e=>(f.dom==='all'||e.d===f.dom)&&(f.eq==='all'||avail(e,[f.eq]))&&(!eqLimit||avail(e,eqLimit))&&(!f.ch||e.chili<=f.ch)&&(!q||e.n.toLowerCase().includes(q)||Object.keys(e.m).some(k=>k.toLowerCase().includes(q))||e.v.some(v=>v.n.toLowerCase().includes(q))))}
+function xCard(e,attr){return `<div class="xcw"><button class="xc" ${attr}="${e.id}"><div class="pic">${vfig(e,0,false)}</div><b>${esc(e.n)}</b><span class="nick">${esc(e.nick||'')}</span><span class="small mut">${L.DOM[e.d]}</span>${chili(e.chili)}</button>${heart(e.id,'onc')}</div>`}
+function xFilter(f,eqLimit){const q=f.q.trim().toLowerCase();return LIBX.filter(e=>(f.dom==='all'||e.d===f.dom||(f.dom==='fav'&&likes().includes(e.id)))&&(f.eq==='all'||avail(e,[f.eq]))&&(!eqLimit||avail(e,eqLimit))&&(!f.ch||e.chili<=f.ch)&&(!q||e.n.toLowerCase().includes(q)||(e.nick||'').toLowerCase().includes(q)||Object.keys(e.m).some(k=>k.toLowerCase().includes(q))||e.v.some(v=>v.n.toLowerCase().includes(q))))}
 function renderX(){
  const og=XF.dom==='og';
- $('#fdom').innerHTML=[['all','Alle'],['og','OG 101'],...DOMS.map(d=>[d,L.DOM[d]])].map(([k,n])=>`<button data-fd="${k}" aria-pressed="${XF.dom===k}">${n}</button>`).join('');
- $('#xflt').hidden=og;$('#xg').hidden=og;$('#lib').hidden=!og;
+ $('#fdom').innerHTML=[['all','Alle'],['fav','♥ Favorieten'],['og','OG 101'],...Object.keys(L.DOM).map(d=>[d,L.DOM[d]])].map(([k,n])=>`<button data-fd="${k}" aria-pressed="${XF.dom===k}">${n}</button>`).join('');
+ $('#xflt').hidden=og;$('#xg').hidden=og;$('#lib').hidden=!og;$('#tips').hidden=og;
  if(og){renderLib();return}
- const list=xFilter(XF);$('#xcount').textContent=`${list.length} oefeningen`;
- $('#xg').innerHTML=list.map(e=>xCard(e,'data-x')).join('')||'<p class="mut">Geen oefeningen gevonden. Pas je filters aan.</p>';
+ renderTips();const list=xFilter(XF);$('#xcount').textContent=`${list.length} oefeningen`;
+ $('#xg').innerHTML=list.map(e=>xCard(e,'data-x')).join('')||`<p class="mut">${XF.dom==='fav'?'Nog geen favorieten. Tik op het hartje bij een oefening.':'Geen oefeningen gevonden. Pas je filters aan.'}</p>`;
 }
 $('#xq').oninput=e=>{XF.q=e.target.value;renderX()};
 $('#feq').innerHTML='<option value="all">Alle materialen</option>'+Object.entries(L.EQ).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
@@ -937,7 +977,7 @@ const TIER={A:'Groeistudie of RCT',B:'EMG- of biomechanisch onderzoek',C:'Biomec
 function openX(id,vi){const e=LBY[id];if(!e)return;vi=vi||0;const v=e.v[Math.min(vi,e.v.length-1)],ps=MEd().programs||[];
  const mus=Object.entries(e.m).sort((a,b)=>b[1]-a[1]);
  $('#xdB').innerHTML=`<div class="pic big">${vfig(e,vi,true)}</div>
- <div class="lvn" style="margin-top:12px">${L.DOM[e.d]}</div><h2>${esc(e.n)}</h2>
+ <div class="row" style="justify-content:space-between;margin-top:12px"><div><div class="lvn">${L.DOM[e.d]}</div><h2>${esc(e.n)}</h2>${e.nick?`<div class="nick">${esc(e.nick)}</div>`:''}</div>${heart(e.id,'big')}</div>
  <div class="row" style="gap:8px;margin-top:6px">${chili(v.c)}<span class="small mut">${esc(v.n)}</span></div>
  ${e.v.length>1?`<p class="lbl">Varianten</p>${vBtns(e,vi,'data-xvv',e.id)}`:''}
  <p class="small" style="margin:10px 0 0">${esc(v.d)}</p>
@@ -945,8 +985,9 @@ function openX(id,vi){const e=LBY[id];if(!e)return;vi=vi||0;const v=e.v[Math.min
  <p class="lbl">Spieren</p><div class="mchips">${mus.map(([k,w])=>`<span class="${w>=1?'p':''}">${k}</span>`).join('')}</div>
  <p class="lbl">Dosering en materiaal</p><p class="small" style="margin:0">${e.lo===e.hi?e.lo:e.lo+'–'+e.hi} ${esc(uTxt(e.u))} · ${e.eq.map(o=>o.map(k=>L.EQ[k]).join(' + ')).join(' of ')}</p>
  <div class="evb"><span class="tier t${e.tier}">${e.tier} · ${TIER[e.tier]}</span><p>${esc(e.ev)}</p>${e.cite?`<cite>${esc(e.cite)}</cite>`:''}</div>
+ <div id="simBox" data-simfor="${e.id}"></div>${(()=>{const tp=TPL.filter(t=>t.items.includes(e.id));return tp.length?`<p class="lbl">Zit in</p><div class="favs">${tp.map(t=>`<button class="favc tp" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div>`:''})()}
  ${ps.length?`<p class="lbl">Toevoegen aan programma</p><div class="row">${ps.flatMap(p=>p.days.map((d,di)=>`<button data-addto="${esc(p.id)}:${di}" data-x="${e.id}" data-i="${vi}">${esc(p.name)} · ${esc(d.n)}</button>`)).join('')}</div>`:''}`;
- $('#xd').hidden=false;$('#xd .sh-in').scrollTop=0}
+ $('#xd').hidden=false;$('#xd .sh-in').scrollTop=0;TS=null;renderSimBox(e.id)}
 function openPicker(title,dom,cb,eqLimit){PK={cb,f:{q:'',dom,eq:'all',ch:0},eq:eqLimit};renderPicker(title)}
 function renderPicker(title){const f=PK.f;if(title)PK.title=title;
  $('#xdB').innerHTML=`<h2>${esc(PK.title)}</h2><input type="search" class="tin" id="pkq" placeholder="Zoek een oefening of spier" value="${esc(f.q)}">
@@ -955,15 +996,117 @@ function renderPicker(title){const f=PK.f;if(title)PK.title=title;
  $('#xd').hidden=false;
  $('#pkq').oninput=e=>{f.q=e.target.value;const pos=e.target.selectionStart;renderPicker();const n=$('#pkq');n.focus();n.setSelectionRange(pos,pos)}}
 $('#xd').onclick=ev=>{
- if(ev.target.id==='xd'||ev.target.closest('#xdX')){$('#xd').hidden=true;PK=null;return}
+ if(ev.target.id==='xd'||ev.target.closest('#xdX')){$('#xd').hidden=true;PK=null;TS=null;return}
  const vv=ev.target.closest('[data-xvv]');if(vv){openX(vv.dataset.xvv,+vv.dataset.i);return}
+ const sx=ev.target.closest('[data-simx]');if(sx){openX(sx.dataset.simx,0);return}
+ const tp=ev.target.closest('[data-tpl]');if(tp){openTpl(tp.dataset.tpl);return}
+ const xv=ev.target.closest('[data-xv]');if(xv&&TS){openX(xv.dataset.xv,+xv.dataset.i);return}
  const pd=ev.target.closest('[data-pd2]');if(pd&&PK){PK.f.dom=pd.dataset.pd2;renderPicker();return}
  const pk=ev.target.closest('[data-pick]');if(pk&&PK){const cb=PK.cb;$('#xd').hidden=true;PK=null;cb(LBY[pk.dataset.pick]);return}
  const at=ev.target.closest('[data-addto]');if(at){const[pid,di]=at.dataset.addto.split(':'),list=JSON.parse(JSON.stringify(MEd().programs||[])),p=list.find(x=>x.id===pid);if(!p)return;const e=LBY[at.dataset.x],[lo,hi]=repsFor(e,{goal:p.goal});p.days[+di].items.push({x:e.id,vi:+at.dataset.i,sets:3,lo,hi,w:0});$('#xd').hidden=true;saveProgs(list,'Toegevoegd aan '+p.name)}
 };
 
+// ---- Favorieten (hartjes) en tips ----
+const TPL=(window.WTPL||[]).map(t=>({...t,items:t.items.filter(x=>LBY[x]),warm:(t.warm||[]).filter(x=>LBY[x])}));
+const likes=()=>MEd().likes||[];
+const isLiked=id=>likes().includes(id);
+function toggleLike(id){const l=likes();save({likes:l.includes(id)?l.filter(x=>x!==id):l.concat(id).slice(-200)},l.includes(id)?'Uit je favorieten':'Toegevoegd aan je favorieten ♥')}
+const heart=(id,cls)=>`<button class="hrt${isLiked(id)?' on':''}${cls?' '+cls:''}" data-like="${id}" aria-label="${isLiked(id)?'Verwijder uit favorieten':'Voeg toe aan favorieten'}" aria-pressed="${isLiked(id)}"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.6 3.8 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4c3.5 0 5.9 3.6 4.6 7.2C19.5 15.9 12 20.5 12 20.5z"/></svg></button>`;
+function simScore(a,b){let s=0;for(const k in a.m)if(b.m[k])s+=Math.min(a.m[k],b.m[k]);if(a.d===b.d)s+=.4;if(a.v[0].p===b.v[0].p)s+=.3;return s}
+function similar(ids,n){const L=ids.map(i=>LBY[i]).filter(Boolean);if(!L.length)return[];return LIBX.filter(e=>!ids.includes(e.id)&&!MOB.has(e.id)).map(e=>({e,s:Math.max(...L.map(a=>simScore(a,e)))})).filter(x=>x.s>.6).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.e)}
+const tplWith=ids=>TPL.filter(t=>t.items.some(x=>ids.includes(x)));
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-like]');if(!b)return;ev.stopPropagation();if(SB&&!AUTH){askName(true);return}toggleLike(b.dataset.like);
+ document.querySelectorAll(`[data-like="${b.dataset.like}"]`).forEach(x=>{const on=!x.classList.contains('on');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+ if(!$('#xd').hidden&&$('#xdB [data-simfor]'))renderSimBox($('#xdB [data-simfor]').dataset.simfor)},true);
+function renderTips(){const box=$('#tips');if(!box)return;const L=likes().filter(x=>LBY[x]);
+ if(!L.length){box.innerHTML=`<div class="tipbox"><b>Tip</b><span class="small mut">Tik op het hartje bij een oefening. Je krijgt dan gelijkaardige oefeningen en programma's die erbij passen.</span></div>`;return}
+ const sim=similar(L,6),tp=tplWith(L);
+ box.innerHTML=`<div class="tipbox"><div class="row" style="justify-content:space-between"><b>Op basis van je ${L.length} ${L.length===1?'favoriet':'favorieten'}</b></div>
+ <div class="favs">${L.slice(-8).map(x=>`<button class="favc" data-x="${x}">♥ ${esc(LBY[x].n)}</button>`).join('')}</div>
+ ${sim.length?`<p class="lbl">Probeer ook</p><div class="hs">${sim.map(e=>xCard(e,'data-x')).join('')}</div>`:''}
+ ${tp.length?`<p class="lbl">Programma's met je favorieten</p><div class="favs">${tp.map(t=>`<button class="favc tp" data-tpl="${t.id}">${esc(t.name)} · ${t.items.filter(x=>L.includes(x)).length} ♥</button>`).join('')}</div>`:''}</div>`}
+$('#tips').onclick=ev=>{const x=ev.target.closest('[data-x]');if(x&&!ev.target.closest('[data-like]')){openX(x.dataset.x,0);return}const t=ev.target.closest('[data-tpl]');if(t)openTpl(t.dataset.tpl)};
+function renderSimBox(id){const el=$('#simBox');if(!el)return;const s=similar([id],6);el.innerHTML=s.length?`<p class="lbl">Gelijkaardige oefeningen</p><div class="hs">${s.map(e=>xCard(e,'data-simx')).join('')}</div>`:''}
+
+// ---- Anatomie ----
+function anatW(M){const W={},mx=Math.max(1,...Object.values(M));for(const k in M){(WANAT.MAP[k]||[]).forEach(a=>{W[a]=Math.max(W[a]||0,M[k]/mx)})}return W}
+function anatHTML(M,sel){if(!window.WANAT)return '';const W=anatW(M),list=Object.entries(W).filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1]);
+ const sm=sel&&W[sel]?sel:(list[0]||[])[0];const m=sm&&WANAT.M[sm];
+ return `<div class="anat" data-anat><div class="an-two">${WANAT.view('f',W,sm)}${WANAT.view('b',W,sm)}</div>
+ <div class="an-leg small mut"><span><i class="sw on"></i> sterk belast</span><span><i class="sw mid"></i> minder belast</span><span><i class="dot o"></i> origo</span><span><i class="dot i"></i> insertie</span></div>
+ ${m?`<div class="an-info"><b>${esc(m.n)}</b><dl><dt>Origo</dt><dd>${esc(m.O)}</dd><dt>Insertie</dt><dd>${esc(m.I)}</dd><dt>Functie</dt><dd>${esc(m.f)}</dd></dl></div>`:''}
+ <div class="an-list">${list.map(([k,w])=>`<button data-mu="${k}" aria-pressed="${k===sm}"><span class="bar"><i style="width:${Math.round(w*100)}%"></i></span>${esc(WANAT.M[k].n)}</button>`).join('')}</div>
+ <p class="small mut" style="margin:8px 0 0">Schematische weergave. De markers tonen de ligging van origo en insertie bij benadering; de tekst geeft de exacte aanhechting. Diepe spieren zijn gestippeld.</p></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-anat] [data-mu]');if(!b)return;const box=b.closest('[data-anat]'),M=JSON.parse(box.parentElement.dataset.m||'{}');box.outerHTML=anatHTML(M,b.dataset.mu)});
+
+// ---- 10 programma's ----
+const SPS={hyp:115,str:165,pos:85,fit:95};
+function altFor(e,used,eq,ch){const mm=mainM(e);return LIBX.filter(x=>x.id!==e.id&&!used.has(x.id)&&!MOB.has(x.id)&&x.d===e.d&&mainM(x)===mm&&avail(x,eq)&&Math.min(...x.v.map(v=>v.c))<=ch).sort((a,b)=>({A:3,B:2,C:1}[b.tier]-{A:3,B:2,C:1}[a.tier])||Math.abs(a.chili-ch)-Math.abs(b.chili-ch))[0]}
+function instTpl(t,o){const {min,ch,eq}=o,W={goal:t.goal,ch};
+ const warm=t.warm.map(x=>({x,vi:0,sets:1,lo:LBY[x].lo,hi:LBY[x].hi,w:1}));
+ const usable=[];const used=new Set();
+ t.items.forEach(x=>{let e=LBY[x];if(!avail(e,eq)){e=altFor(e,used,eq,ch)||null}if(e&&!used.has(e.id)){used.add(e.id);usable.push(e)}});
+ if(t.style==='int'){const[wk,rs]=t.wr[ch]||t.wr[3];const n=usable.length,warmS=t.warm.length?120:0;const rounds=Math.max(1,Math.floor((min*60-warmS)/(n*(wk+rs))));
+  const items=usable.map(e=>({x:e.id,vi:pickVar(e,ch),sets:rounds,lo:wk,hi:wk,int:1,wk,rs}));
+  const wi=t.warm.map(x=>({x,vi:0,sets:1,lo:120,hi:120,int:1,wk:120,rs:15,w:1}));
+  return{id:'p'+Date.now().toString(36),tpl:t.id,name:t.name,goal:t.goal,rest:rs,min,ch,eq,rpe:t.rpe||'',notes:[],created:iso(new Date()),days:[{n:'Sessie',items:wi.concat(items)}]}}
+ const budget=Math.max(6,Math.round(min*60/SPS[t.goal])),n=Math.min(usable.length,Math.max(3,Math.round(budget/3))),each=Math.max(2,Math.min(4,Math.round(budget/n)));
+ const pick=usable.slice(0,n);
+ const mk=list=>list.map(e=>{const[lo,hi]=t.goal==='str'?strReps(e):repsFor(e,W);return{x:e.id,vi:pickVar(e,ch),sets:each,lo,hi}});
+ const A=mk(pick);const usedB=new Set(pick.map(e=>e.id));
+ const Bl=pick.map(e=>{const a=altFor(e,usedB,eq,ch);if(a){usedB.add(a.id);return a}return e});
+ const B=mk(Bl);
+ const rest={hyp:75,str:120,pos:45,fit:45}[t.goal];
+ return{id:'p'+Date.now().toString(36),tpl:t.id,name:t.name,goal:t.goal,rest,min,ch,eq,notes:[],created:iso(new Date()),days:[{n:'Sessie A',items:warm.concat(A)},{n:'Sessie B',items:warm.concat(B)}]}}
+function strReps(e){if(e.u!=='reps'&&e.u!=='reps per kant')return[e.lo,e.hi];const load=e.eq.some(o=>o.some(k=>k==='db'||k==='gym'));return load&&compound(e)?[3,6]:[Math.max(e.lo,5),Math.min(e.hi,10)]}
+let TS=null;
+function openTpl(id){const t=TPL.find(x=>x.id===id);if(!t)return;const me=MEd();TS={t,min:t.mins[1],ch:suggestChili(),eq:TS&&TS.eq||['db','band'],tab:'ex'};renderTpl();$('#xd').hidden=false;$('#xd .sh-in').scrollTop=0}
+function renderTpl(){const {t}=TS,p=instTpl(t,TS),M=progVol(p),L=likes();
+ const tabs=[['ex','Oefeningen'],['mu','Spiergroepen'],['ev','Evidentie']];
+ const dayHTML=d=>`<div class="tday"><b>${esc(d.n)}</b>${d.items.map(it=>{const e=LBY[it.x],v=e.v[Math.min(it.vi,e.v.length-1)];return `<div class="it sm${it.w?' warm':''}"><button class="th" data-xv="${e.id}" data-i="${it.vi}" aria-label="Bekijk ${esc(e.n)}">${vfig(e,it.vi,false)}</button><div class="itx"><b>${esc(e.n)}${L.includes(e.id)?' <span class="lk">♥</span>':''}</b><span class="small mut">${it.w?'Warming-up · ':''}${esc(v.n)}</span>${chili(v.c)}</div><div class="itc"><span class="small"><b>${it.int?it.sets+' × '+it.wk+' s':it.sets+' × '+(it.lo===it.hi?it.lo:it.lo+'–'+it.hi)}</b></span><span class="small mut">${it.int?'rust '+it.rs+' s':esc(uTxt(e.u))}</span></div></div>`}).join('')}</div>`;
+ let body='';
+ if(TS.tab==='ex')body=`${p.days.map(dayHTML).join('')}${p.days.length>1?'<p class="small mut">Je wisselt af tussen sessie A en B: dezelfde spieren, andere oefeningen, voor meer variatie.</p>':''}`;
+ if(TS.tab==='mu')body=`<div data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'>${anatHTML(M)}</div>`;
+ if(TS.tab==='ev')body=`<div class="evl">${t.ev.map(([tier,txt,src])=>`<div class="evb"><span class="tier t${tier}">${tier} · ${TIER[tier]||'Praktijkadvies'}</span><p>${esc(txt)}</p>${src?`<cite>${esc(src)}</cite>`:''}</div>`).join('')}
+  <div class="evb"><span class="tier">Dosering in deze app</span><p>${t.style==='int'?`${esc(t.rpe)}. Werk en rust worden bepaald door je moeilijkheid: ${[1,2,3,4,5].map(c=>`${c} 🌶 = ${t.wr[c][0]}/${t.wr[c][1]} s`).join(' · ')}.`:{hyp:'6–15 herhalingen tot 1–2 herhalingen voor falen, 2–4 sets per oefening, circuitvorm.',str:'3–6 herhalingen bij belastbare oefeningen, moeilijkere varianten bij lichaamsgewicht, 2–4 sets, langere rust.',pos:'10–15 herhalingen of korte houdingen, rustig tempo, 2–3 sets.',fit:'Gemengd volume en tempo.'}[t.goal]} Frequentie: ${esc(t.freq)}.</p></div></div>`;
+ $('#xdB').innerHTML=`<div class="lvn">${esc(t.theme)}</div><h2>${esc(t.name)}</h2><p class="small" style="margin:6px 0 0">${esc(t.tag)}</p>
+ ${t.note?`<div class="tip warn" style="margin-top:10px">${esc(t.note)}</div>`:''}
+ <p class="lbl">Duur</p><div class="seg2">${t.mins.map(m=>`<button data-tm="${m}" aria-pressed="${TS.min===m}">${m} min</button>`).join('')}</div>
+ <p class="lbl">Pittigheid</p><div class="seg2 chs">${[1,2,3,4,5].map(c=>`<button data-tc="${c}" aria-pressed="${TS.ch===c}" aria-label="${c} pepers">${chili(c)}</button>`).join('')}</div>
+ <p class="lbl">Materiaal</p><div class="favs">${Object.entries(L_EQ()).filter(([k])=>k!=='bw').map(([k,n])=>`<button class="favc${TS.eq.includes(k)?' on':''}" data-te="${k}">${esc(n)}</button>`).join('')}</div>
+ <div class="tabs2">${tabs.map(([k,n])=>`<button data-tt="${k}" aria-pressed="${TS.tab===k}">${n}</button>`).join('')}</div>${body}
+ <div class="row" style="margin-top:16px"><button class="pri" id="tplGo" style="flex:1">▶ Start ${esc(t.name)}</button></div>`}
+const L_EQ=()=>L.EQ;
+document.addEventListener('click',ev=>{if(!TS||$('#xd').hidden||!ev.target.closest('#xdB'))return;const b=ev.target.closest('[data-tm],[data-tc],[data-te],[data-tt],#tplGo');if(!b)return;
+ if(b.dataset.tm)TS.min=+b.dataset.tm;if(b.dataset.tc)TS.ch=+b.dataset.tc;if(b.dataset.tt)TS.tab=b.dataset.tt;
+ if(b.dataset.te){const k=b.dataset.te;TS.eq=TS.eq.includes(k)?TS.eq.filter(x=>x!==k):TS.eq.concat(k)}
+ if(b.id==='tplGo'){if(SB&&!AUTH){askName(true);return}const p=instTpl(TS.t,TS),list=(MEd().programs||[]).filter(x=>x.tpl!==TS.t.id);list.push(p);setAct(p.id,0);$('#xd').hidden=true;TS=null;saveProgs(list,p.name+' gestart');location.hash='vandaag';return}
+ renderTpl()});
+
+// ---- Intervalspeler ----
+let INTAUTO=false;
+function showInt(e,si){clearInterval(restT);let left=e.work||e.lo,run=false;
+ $('#plBody').innerHTML=`<div class="plb"><div class="pic">${e.pic}</div><div class="lvn" style="margin-top:8px">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h2>${esc(e.n)}</h2><div class="tgt">${esc(curProg()&&curProg().rpe||'')}</div>
+ <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="r0"/><circle cx="60" cy="60" r="52" class="r1" id="rg" style="stroke-dasharray:326.7;stroke-dashoffset:0"/><text x="60" y="68" text-anchor="middle" id="cdv">${left}</text></svg>
+ <div class="small mut">seconden werk · ronde ${si+1}/${e.sets}</div></div>
+ <div class="row" style="justify-content:center;gap:10px;padding:14px 16px"><button id="ib">← Vorige</button><button class="pri" id="ip" style="min-width:140px">${INTAUTO?'⏸ Pauze':'▶ Start'}</button><button id="is">Overslaan →</button></div>`;
+ const tot=left,draw=()=>{$('#cdv').textContent=left;$('#rg').style.strokeDashoffset=(326.7*(1-left/tot)).toFixed(1)};
+ const tick=()=>{left--;draw();if(left<=3&&left>0)beep(660,.08);if(left<=0){clearInterval(restT);beep(880,.25);(DRAFT.s[e.id]=DRAFT.s[e.id]||[])[si]=tot;keepDraft();INTAUTO=true;const st=STEPS(),nx=PI+1;if(nx>=st.length)return showStep(nx);intRest(nx,e.rs||e.rest||15)}};
+ const go=()=>{run=true;$('#ip').textContent='⏸ Pauze';restT=setInterval(tick,1000)};
+ $('#ip').onclick=()=>{if(run){run=false;clearInterval(restT);$('#ip').textContent='▶ Verder'}else go()};
+ $('#ib').onclick=()=>{INTAUTO=false;showStep(PI-1)};$('#is').onclick=()=>{showStep(PI+1)};
+ if(INTAUTO)go()}
+function intRest(nx,rs){const n=STEPS()[nx];PI=nx;phdr();let left=rs;
+ $('#plBody').innerHTML=`<div class="rest"><div class="small mut">Rust</div><div class="cd" id="cd">${left}</div><div class="pic">${n.e.pic}</div><div class="small mut" style="margin-top:8px">Volgende</div><h2>${esc(n.e.n)}</h2>
+ <div class="row" style="justify-content:center;margin-top:14px"><button id="ipa">⏸ Pauze</button><button class="pri" id="go">Start nu</button></div></div>`;
+ let run=true;const tick=()=>{left--;$('#cd').textContent=Math.max(0,left);if(left<=3&&left>0)beep(520,.08);if(left<=0){clearInterval(restT);showStep(nx)}};
+ restT=setInterval(tick,1000);$('#go').onclick=()=>{clearInterval(restT);showStep(nx)};
+ $('#ipa').onclick=()=>{if(run){run=false;clearInterval(restT);$('#ipa').textContent='▶ Verder';INTAUTO=false}else{run=true;INTAUTO=true;restT=setInterval(tick,1000);$('#ipa').textContent='⏸ Pauze'}}}
+let AC=null;function beep(f,d){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
 window.LIBREF=L;
 if(Array.isArray(window.__seedProgs))ALL.local.programs=cleanProg(window.__seedProgs);
+ALL.local.likes=(seed&&Array.isArray(seed.likes)?seed.likes:[]).filter(x=>LBY[x]);
 let mode='new',claimId=null;
 function setMode(m){mode=m;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  $('#mNew').hidden=m!=='new';$('#mOld').hidden=m!=='old';$('#ovErr').textContent='';
@@ -999,10 +1142,10 @@ $('#nameForm').onsubmit=async ev=>{ev.preventDefault();err('');
  $('#ovOk').disabled=true;
  try{
   if(AUTH){const me=MEd();if(!v)return err('Vul een naam in.');
-   const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:pin,p_name:v,p_data:{sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[]}});
+   const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:pin,p_name:v,p_data:{sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],likes:me.likes||[]}});
    if(!ok)return err('Pincode klopt niet.');ALL[ME].name=v;$('#ov').hidden=true;renderAll();flash('Naam gewijzigd');pull();return}
   if(mode==='new'){if(!v)return err('Vul een naam in.');const src=ALL.local||{};
-   const id=await rpc('create_athlete',{p_name:v,p_pin:pin,p_data:{sessions:clean(src),lv:cleanLv(src.lv),programs:src.programs||[]}});
+   const id=await rpc('create_athlete',{p_name:v,p_pin:pin,p_data:{sessions:clean(src),lv:cleanLv(src.lv),programs:src.programs||[],likes:src.likes||[]}});
    setAuth({id,pin});$('#ov').hidden=true;await pull();flash('Welkom, '+v+'!')}
   else{if(!claimId)return err('Tik eerst op je naam.');
    const ok=await rpc('login_athlete',{p_id:claimId,p_pin:pin});
@@ -1031,14 +1174,14 @@ var AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('hw-auth')||'null')}catch
 function setAuth(a){AUTH=a;ME=a.id;VIEW=a.id;try{localStorage.setItem('hw-auth',JSON.stringify(a))}catch(e){}delete ALL.local}
 if(SB&&AUTH&&AUTH.id){ME=AUTH.id;VIEW=ME}
 db=SB?{doc:()=>({set:async doc=>{if(!AUTH)throw new Error('auth');
- const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:AUTH.pin,p_name:doc.name||nm(ME),p_data:{sessions:doc.sessions,lv:doc.lv,programs:doc.programs||[]}});
+ const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:AUTH.pin,p_name:doc.name||nm(ME),p_data:{sessions:doc.sessions,lv:doc.lv,programs:doc.programs||[],likes:doc.likes||[]}});
  if(!ok){logout();throw new Error('pin')}}})}:null;
 async function pull(){
  if(!SB)return;
  try{
   const r=await fetch(SB.url+'/rest/v1/athletes?select=id,name,data,updated_at&order=name',{headers:hdr()});if(!r.ok)throw new Error(r.status);
   const rows=await r.json(),fresh={};
-  rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),programs:cleanProg(d.programs),u:Date.parse(v.updated_at)||0}});
+  rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),programs:cleanProg(d.programs),likes:Array.isArray(d.likes)?d.likes.filter(x=>typeof x==='string'&&LBY[x]).slice(-200):[],u:Date.parse(v.updated_at)||0}});
   const keepLocal=ALL.local;ALL=fresh;if(!AUTH&&keepLocal)ALL.local=keepLocal;
   if(AUTH&&!ALL[AUTH.id]){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local=keepLocal||{name:'',sessions:[],lv:{}}}
   if(!ready){ready=true;if(!AUTH)askName(true)}
