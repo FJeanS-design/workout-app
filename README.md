@@ -16,3 +16,9 @@ Inloggen gaat met een naam en een pincode van 4 cijfers. Iedereen in de app ziet
 - `config.js`: Supabase-gegevens
 - `supabase.sql`: tabel + toegangsregels
 - `manifest.json`, `icon-*.png`: app-icoon voor het beginscherm
+
+## Onderdelen
+- **OG home workout 101**: het basisprogramma (6 oefeningen, 4 niveaus).
+- **Oefeningen**: 100 evidence-based basisoefeningen (`library.js`) over 6 domeinen, met varianten als niveaus, moeilijkheid in pepers (1–5), bewegende figuren, spieren en onderbouwing (A = groeistudie/RCT, B = EMG/biomechanisch onderzoek, C = biomechanische redenering).
+- **Plannen**: programma op maat op basis van doel, dagen, tijd, materiaal, focus per domein, moeilijkheid en het volume dat je volgens je logboek al traint.
+- **Muziek**: knoppen voor Spotify en Apple Music. Vul `SPOTIFY_CLIENT_ID` in `config.js` in om te tonen wat er speelt (Spotify-app met redirect URI `https://fjeans-design.github.io/workout-app/`).
