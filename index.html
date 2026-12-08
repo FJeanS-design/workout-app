@@ -9,7 +9,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Daily Workout">
-<script>(function(){if(!navigator.standalone)return;var r=document.documentElement;function f(){var a=screen.width,b=screen.height,l=matchMedia('(orientation: landscape)').matches;r.style.setProperty('--app-h',(l?Math.min(a,b):Math.max(a,b))+'px');r.classList.add('apph')}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,300)})})()</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -26,10 +25,10 @@
    PICTURE: today's workout cards with the drawn posture for your current level.
    COLOUR and TYPE: cool app grey ground, white cards, cobalt app bar, signal orange accent; Archivo.
    LAYOUT: sticky app bar, one column of cards up to 760px, fixed tab bar at the bottom. */
-:root{color-scheme:light dark;--bg:light-dark(#F7EDE7,#0C1611);--sf:light-dark(#ffffff,#15231B);--ink:light-dark(#1A231E,#F3ECE8);--mut:light-dark(#6B5F5A,#B5ABA6);--line:light-dark(#EADBD2,#2B3D32);--card:light-dark(#FBF4F0,#1C2D23);--blue:#1F3B2D;--blue2:light-dark(#F3DFD4,#24382C);--bt:light-dark(#1F3B2D,#A8D5B9);--acc:#B86F5A;--ok:light-dark(#3E7A57,#6FC496);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
+:root{color-scheme:light dark;--fig:light-dark(#FFFFFF,#E6DED8);--figf:light-dark(#F2E6DF,#9E968F);--figl:light-dark(rgba(31,59,45,.24),rgba(0,0,0,.45));--bg:light-dark(#F7EDE7,#0C1611);--sf:light-dark(#ffffff,#15231B);--ink:light-dark(#1A231E,#F3ECE8);--mut:light-dark(#6B5F5A,#B5ABA6);--line:light-dark(#EADBD2,#2B3D32);--card:light-dark(#FBF4F0,#1C2D23);--blue:#1F3B2D;--blue2:light-dark(#F3DFD4,#24382C);--bt:light-dark(#1F3B2D,#A8D5B9);--acc:#B86F5A;--ok:light-dark(#3E7A57,#6FC496);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}html{background:var(--sf)}.apph body,.apph .player{bottom:auto;height:var(--app-h)}
+html,body{height:100%}html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;position:fixed;inset:0;height:auto;width:100%}
 .sc{flex:1;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:800}h2{font-size:clamp(24px,5vw,30px)}h3{font-size:18px}
@@ -261,6 +260,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 </section>
 <p class="small mut" id="store" style="margin:24px 0 0"></p>
 </main></div>
+<div class="zoom" id="zoom" hidden></div>
 <div class="sheet" id="xd" hidden><div class="sh-in" role="dialog" aria-modal="true"><button class="ic xdx" id="xdX" aria-label="Sluiten">✕</button><div id="xdB"></div></div></div>
 <div class="fab" id="fab"><div class="wrap"><span id="msg" role="status"></span><button class="pri play" id="play">▶ Start workout</button><button id="save">✓ Opslaan</button></div></div>
 
@@ -272,7 +272,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .plh .t{flex:1;font-size:14px;font-weight:600;color:var(--mut);text-align:center}
 .prog{height:5px;background:var(--card);margin:0 16px;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
 .plb{flex:1;min-height:0;overflow-y:auto;padding:10px 16px 0;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:520px;margin:0 auto;width:100%}
-.plb .pic{flex:1 1 0;min-height:56px;max-height:190px;width:auto;max-width:100%;aspect-ratio:5/3}
+.plpic{padding:0;border:0;display:flex}.plb .pic{flex:1 1 0;min-height:56px;max-height:190px;width:auto;max-width:100%;aspect-ratio:5/3}
 .plb>*:not(.pic){flex:none}.plb .val{margin:6px 0 0;font-size:56px;min-height:56px}.plb h2{margin-top:6px;font-size:22px}
 .plb h2{margin-top:10px}
 .tgt{font-size:15px;color:var(--mut);margin-top:2px}
@@ -315,7 +315,10 @@ button{font-weight:500;border-width:1px;border-radius:14px}
 .lvn{font-weight:500;letter-spacing:.02em;font-size:12.5px;text-transform:uppercase;opacity:.85}
 .tip{border-radius:16px;background:var(--card);line-height:1.55}.tip b{font-weight:500}
 .sv{border-radius:14px;border-width:1px;font-weight:500;background:var(--sf)}
-.tabs{border-top:1px solid var(--line)}.tabs svg{stroke-width:1.5}.tabs a[aria-current] svg{stroke-width:1.9}.tabs a{font-weight:500}
+.tabs{border:0;background:transparent;padding:0 12px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+.tabs .wrap{pointer-events:auto;max-width:560px;background:var(--sf);border-radius:26px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(13,30,20,.12);padding:4px 6px}
+.tabs a{min-height:52px;padding:7px 0 6px;font-size:10.5px;border-radius:20px}.tabs a[aria-current]{background:var(--blue2)}
+.tabs svg{stroke-width:1.5}.tabs a[aria-current] svg{stroke-width:1.9}.tabs a{font-weight:500}
 .chips button{border-width:1px;font-weight:500}
 .ath{border-radius:22px;box-shadow:0 0 0 1px var(--line)}.ath b{font-weight:500}.ath .sc b{font-family:Fraunces,serif;font-weight:400}
 .big{font-family:Fraunces,serif;font-weight:300}
@@ -407,6 +410,27 @@ button.big{width:100%;min-height:56px;margin-top:18px;border-radius:18px;font-si
 .an-body{fill:var(--sf);stroke:var(--ink);stroke-width:.7;stroke-opacity:.4}
 .an-m{cursor:pointer}.an-m path{fill:var(--blue2);stroke:var(--ink);stroke-width:.45;stroke-opacity:.3;transition:fill .2s}
 .an-m.on path{fill:#B86F5A}.an-m.deep path{stroke-dasharray:2 1.5}.an-m.sel path{stroke:var(--blue);stroke-width:1.3;stroke-opacity:1}
+.fc{perspective:1400px;margin-top:4px}.fc-in{position:relative;height:min(74dvh,660px);transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;background:var(--sf);box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(20,40,28,.12);padding:16px;display:flex;flex-direction:column;overflow:hidden}
+.fc-f{background:linear-gradient(180deg,var(--blue2) 0,var(--sf) 46%)}
+.fc-b{transform:rotateY(180deg)}
+.fc-f,.fc-b{transition:visibility 0s .28s}.fc.flip .fc-f,.fc:not(.flip) .fc-b{visibility:hidden}
+.fc-name .hrt{position:static;inset:auto;width:46px;height:46px;flex:none}.fc-name h2{flex:1;min-width:0}.fc{margin-top:10px}
+.fc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px;padding-right:40px}
+.fc-name{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 8px}.fc-name h2{font-size:26px}
+.fc-pic{flex:1 1 0;min-height:110px;width:100%;padding:0;border:0;position:relative;background:var(--sf);box-shadow:0 0 0 1px var(--line);border-radius:18px;overflow:hidden}
+.fc-pic svg{width:100%;height:100%}.zm{position:absolute;right:10px;bottom:8px;font-size:15px;color:var(--mut)}
+.fc .lvx{margin-top:10px;flex:none}.fc-d{margin:10px 0 0;font-size:15px;flex:none}.fc-cue{margin:6px 0 0;font-size:14px;color:var(--mut);flex:none}
+.fc-stats{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:10px;font-size:13px;color:var(--mut);flex:none}.fc-stats b{color:var(--ink);font-size:15px}
+.fc-turn{margin-top:12px;flex:none;width:100%;border-radius:16px;min-height:46px;background:var(--blue);color:#fff;border:0}
+.fc-x{min-height:36px;width:36px;padding:0;border-radius:50%}
+.fc-tabs{margin:6px 0 4px;flex:none}.fc-scroll{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px 8px}
+.fc-scroll .evb:first-child{margin-top:8px}
+.zoom{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom))}.zoom[hidden]{display:none}
+.zin{width:100%;max-width:720px;text-align:center}.zin .pic{width:100%;aspect-ratio:5/3}.zin h2{margin-top:14px}.zin p{margin:8px 0 0}
+.pickm .an-two{max-width:330px}.pickm .an-m.on path{fill:#BFE3CC;stroke:#3E7A57;stroke-opacity:1}.pickm .an-m.on{fill-opacity:1!important}.mpick{margin-top:12px}.mpick button{min-height:34px;border-radius:999px;font-size:13px;padding:0 12px}
+.an-m.sel path{fill:#BFE3CC!important;stroke:#3E7A57!important;stroke-width:1.3}.an-m.sel{fill-opacity:1!important}
 .an-oi line{stroke:var(--blue);stroke-width:.9;stroke-dasharray:2 2}.an-oi .o{fill:#4E8B67;stroke:var(--sf);stroke-width:.8}.an-oi .i{fill:#B86F5A;stroke:var(--sf);stroke-width:.8}
 .an-leg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}.an-leg span{display:inline-flex;align-items:center;gap:5px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block;background:#B86F5A}.sw.mid{opacity:.4}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.o{background:#4E8B67}.dot.i{background:#B86F5A}
@@ -500,11 +524,15 @@ function fig(v,anim){
   if(p.band){const[bx,by]=p.band,k=p.at;g+=`<line x1="${bx}" y1="${by}" x2="${A[k][0]}" y2="${A[k][1]}" stroke="#B86F5A" stroke-width="1" stroke-opacity=".8">${ani('x2',q=>q[k][0])}${ani('y2',q=>q[k][1])}</line><circle cx="${bx}" cy="${by}" r="2" fill="#B86F5A"/>`;return}
   if(p.link){const[a,c]=p.link;g+=`<line x1="${A[a][0]}" y1="${A[a][1]}" x2="${A[c][0]}" y2="${A[c][1]}" stroke="#B86F5A" stroke-width="1" stroke-opacity=".8">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1])}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1])}</line>`;return}
   if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="4" fill="#B86F5A" fill-opacity=".18" stroke="#B86F5A" stroke-width="1.2">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
- g+='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">';
- SEG.forEach(([k,w,o])=>{g+=`<polyline points="${pts(A,k)}" stroke-width="${v.front&&o<1?2:w}" opacity="${v.front?1:o}">${ani('points',q=>pts(q,k))}</polyline>`});
- g+='</g>';
- g+=`<circle r="2" fill="currentColor" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
- g+=`<circle r="7.5" fill="var(--sf)" stroke="currentColor" stroke-width="2" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
+ const L2=(a,b,f)=>{const p=q=>{const x=q[a],y=q[b];return f?[x,[x[0]+(y[0]-x[0])*f,x[1]+(y[1]-x[1])*f]]:[x,y]};return[q=>p(q).map(z=>z.join(',')).join(' ')]};
+ const far=[['hp','kn2',10.5],['kn2','an2',7.5],['an2','to2',4.2],['sh','el2',6.6],['el2','ha2',5.2]],near=[['hp','kn',11],['kn','an',7.8],['an','to',4.4],['sh','el',7],['el','ha',5.6]];
+ const seg=(s,col,ol)=>s.map(([a,b,w,f])=>{const P2=L2(a,b,f)[0];return `<polyline points="${P2(A)}" stroke="${ol?'var(--figl)':col}" stroke-width="${ol?w+1.6:w}">${ani('points',P2)}</polyline>`}).join('');
+ const layer=(s,col)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${seg(s,col,1)}${seg(s,col,0)}</g>`;
+ const torso=[['hp','sh',14],['sh','hp',19,.42],['hp','sh',16.5,.2],['sh','hd',5.6,.55]];
+ g+=layer(far,v.front?'var(--fig)':'var(--figf)')+layer(torso,'var(--fig)');
+ g+=`<circle r="8.6" fill="var(--fig)" stroke="var(--figl)" stroke-width=".8" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
+ g+=layer(near,'var(--fig)');
+ g+=`<circle r="3.1" fill="var(--fig)" stroke="var(--figl)" stroke-width=".8" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
  if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#B86F5A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"><line x1="${a}" y1="${b+2}" x2="${c}" y2="${d-2}" stroke-dasharray="2 4"/><polyline points="${a-4},${b+5} ${a},${b} ${a+4},${b+5}"/><polyline points="${c-4},${d-5} ${c},${d} ${c+4},${d-5}"/></g>`}
  if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-6}" x2="${A[c][0]}" y2="${A[c][1]-6}" stroke="#4E8B67" stroke-width="1" stroke-dasharray="1.5 3.5" stroke-linecap="round">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-6)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-6)}</line>`}
  if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="12" font-weight="500" letter-spacing=".04em" fill="#B86F5A" font-family="DM Sans,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
@@ -689,12 +717,12 @@ function showStep(i){stopSw();clearInterval(restT);const st=STEPS();PI=Math.max(
  const {e,i:si}=st[PI],p=prevOf(e.id,DRAFT.d),pv=p&&p.s[e.id][si]!=null?+p.s[e.id][si]:null;
  const cur=DRAFT.s[e.id]&&DRAFT.s[e.id][si];buf=cur!=null?String(cur):'';
  const tgt=e.hi?`Doel: ${e.lo===e.hi?e.lo:e.lo+'–'+e.hi} ${uTxt(e.u)}`:'Doel: zoveel mogelijk, stop 0–2 reps voor falen';
- $('#plBody').innerHTML=`<div class="plb"><div class="pic">${e.pic}</div><div class="lvn" style="margin-top:8px">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h2>${esc(e.n)}</h2><div class="tgt">${tgt}</div>
+ $('#plBody').innerHTML=`<div class="plb"><button class="pic plpic" data-pz aria-label="Uitleg">${e.pic}</button><div class="lvn" style="margin-top:8px">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h2>${esc(e.n)}</h2><div class="tgt">${tgt}</div>
  <div class="val" id="pv"></div><div class="small mut">${esc(uTxt(e.u))}</div>
  <div class="chiprow">${pv!=null?`<button id="same">Vorige keer: ${pv}</button>`:''}${e.u==='sec'?'<button id="swb">⏱ Start timer</button>':''}</div></div>
  <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Wissen">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok" aria-label="Volgende">✓</button></div>
  <div class="plf"><button id="back">← Vorige</button><button id="skip">Overslaan →</button></div>`;
- upd();
+ upd();const pz=$('#plBody').querySelector('[data-pz]');if(pz)pz.onclick=()=>zoomItem(e);
  $('#plBody').querySelector('.kp').onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
   if(k==='ok')return confirmStep();stopSw();if(k==='del')buf=buf.slice(0,-1);else if(buf.length<3)buf=(buf==='0'?'':buf)+k;upd()};
  const sm=$('#same');if(sm)sm.onclick=()=>{stopSw();buf=String(pv);upd()};
@@ -881,12 +909,13 @@ function repsFor(e,W){if((e.u!=='reps'&&e.u!=='reps per kant')||e.hi<=6)return[e
  if(W.goal==='pos')return[Math.max(10,e.lo),Math.max(15,e.hi)];
  return[e.lo,e.hi]}
 function generate(W){
- const M=weekMus(clean(MEd()),14),notes=[],tgt={};
+ const M=weekMus(clean(MEd()),14),notes=[],tgt={},SEL=(W.mus||[]).length?W.mus:null;
+ if(SEL){const ds=new Set(LIBX.filter(e=>SEL.some(g=>(e.m[g]||0)>=1)).map(e=>e.d));W={...W,focus:Object.fromEntries(DOMS.map(d=>[d,ds.has(d)?(SEL.length<=3?2:1):0]))}}
  DOMS.forEach(d=>{const f=W.focus[d];if(!f){tgt[d]=0;return}let t=BASE[W.goal][d]*(f===2?1.4:1);const now=domNow(M,d);
   if(now<4){t+=2;(notes.up=notes.up||[]).push(L.DOM[d])}
   else if(now>=t){t=Math.max(4,t-3);(notes.down=notes.down||[]).push(L.DOM[d])}
   tgt[d]=t});
- const cap=W.days*({30:12,45:18,60:24}[W.min]||18),sum=Object.values(tgt).reduce((a,b)=>a+b,0),sc=Math.min(1,cap/Math.max(1,sum));
+ const cap=W.days*({15:7,30:12,45:18,60:24}[W.min]||18),sum=Object.values(tgt).reduce((a,b)=>a+b,0),sc=Math.min(1,cap/Math.max(1,sum));
  DOMS.forEach(d=>tgt[d]=Math.round(tgt[d]*sc));
  const UP=['sh','ch','ub','mb'],LO=['lg','lb'];
  const types=W.days<=3?Array(W.days).fill('F'):W.days===4?['U','L','U','L']:['U','L','U','L','F'];
@@ -894,7 +923,7 @@ function generate(W){
  const days=types.map(t=>({n:`${nmT[t]} ${String.fromCharCode(65+cnt[t]++)}`,t,items:[]}));
  const inc=(t,d)=>t==='F'||(t==='U'&&UP.includes(d))||(t==='L'&&LO.includes(d));
  DOMS.forEach(d=>{if(!tgt[d])return;const dd=days.filter(x=>inc(x.t,d));if(!dd.length)return;
-  const P=LIBX.filter(e=>e.d===d&&!MOB.has(e.id)&&avail(e,W.eq)&&Math.min(...e.v.map(v=>v.c))<=W.ch).sort((a,b)=>score(b,W)-score(a,W)||a.id.localeCompare(b.id));if(!P.length)return;
+  const P=LIBX.filter(e=>e.d===d&&!MOB.has(e.id)&&avail(e,W.eq)&&Math.min(...e.v.map(v=>v.c))<=W.ch&&(!SEL||SEL.some(g=>(e.m[g]||0)>=1))).sort((a,b)=>score(b,W)-score(a,W)||a.id.localeCompare(b.id));if(!P.length)return;
   const groups={};P.forEach(e=>{(groups[mainM(e)]=groups[mainM(e)]||[]).push(e)});const order=DM[d].filter(m=>groups[m]).concat(Object.keys(groups).filter(m=>!DM[d].includes(m)));const Q=[];for(let r=0;Q.length<P.length;r++)order.forEach(m=>{if(groups[m][r])Q.push(groups[m][r])});P.splice(0,P.length,...Q);
   const per=tgt[d]/dd.length,nEx=per<=3?1:per<=7?2:3,each=Math.max(2,Math.min(4,Math.round(per/nEx)));
   dd.forEach((day,k)=>{for(let j=0;j<nEx;j++){const e=P[(k*nEx+j)%P.length];if(day.items.some(it=>it.x===e.id))continue;const[lo,hi]=repsFor(e,W);day.items.push({x:e.id,vi:pickVar(e,W.ch),sets:each,lo,hi})}})});
@@ -902,11 +931,11 @@ function generate(W){
   day.items.unshift(...ws.filter(x=>LBY[x]).map(x=>({x,vi:0,sets:1,lo:LBY[x].lo,hi:LBY[x].hi,w:1})))});
  const pr=it=>{const e=LBY[it.x];if(it.w)return -100;let p=compound(e)?0:20;if(e.d==='lg'||e.d==='lb')p-=5;if((e.m.Core||0)>=1)p+=30;if((e.m['Rotator cuff']||0)>=1||(e.m.Serratus||0)>=1)p+=25;return p};
  days.forEach(day=>day.items.sort((a,b)=>pr(a)-pr(b)));
- const dayCap={30:12,45:18,60:24}[W.min]||18;
+ const dayCap={15:7,30:12,45:18,60:24}[W.min]||18;
  days.forEach(day=>{const work=()=>day.items.filter(i=>!i.w);let g=0;
   while(work().reduce((a,i)=>a+i.sets,0)>dayCap&&g++<60){const w=work(),big=w.slice().reverse().find(i=>i.sets>2);if(big)big.sets--;else{const last=w[w.length-1];day.items.splice(day.items.indexOf(last),1)}}});
  const nt=[];if(notes.up)nt.push('Extra volume voor wat je nu weinig traint: '+notes.up.join(', ')+'.');if(notes.down)nt.push('Iets minder volume voor wat al goed belast is: '+notes.down.join(', ')+'.');
- return{id:'p'+Date.now().toString(36),name:W.name||(GOALS.find(g=>g.k===W.goal).n+' · '+W.days+'× per week'),goal:W.goal,rest:{hyp:90,str:150,pos:60,fit:45}[W.goal],min:W.min,eq:W.eq,ch:W.ch,notes:nt,created:iso(new Date()),days:days.map(d=>({n:d.n,items:d.items}))};
+ return{id:'p'+Date.now().toString(36),name:W.name||(SEL?SEL.slice(0,3).join(' & ')+(SEL.length>3?' +':''):GOALS.find(g=>g.k===W.goal).n+' · '+W.days+'× per week'),goal:W.goal,rest:{hyp:90,str:150,pos:60,fit:45}[W.goal],min:W.min,eq:W.eq,ch:W.ch,notes:nt,created:iso(new Date()),days:days.map(d=>({n:d.n,items:d.items}))};
 }
 function progVol(p){const M={};p.days.forEach(d=>d.items.forEach(it=>{if(it.w)return;const m=LBY[it.x].m;for(const k in m)M[k]=(M[k]||0)+it.sets*m[k]}));return M}
 function saveProgs(list,msg){save({programs:cleanProg(list)},msg)}
@@ -920,13 +949,13 @@ function renderPlan(){
  if(PV&&PV.mode==='edit')return renderEdit(box);
  const ps=MEd().programs||[],act=pidOf();
  box.innerHTML=`<h2>Programma's</h2><p class="mut small" style="margin:6px 0 0">Kies het programma dat je in Vandaag en de workout-speler wilt gebruiken, of laat een programma op maat maken.</p>
- <article class="box pc${act==='og'?' act':''}"><div class="pch"><div><div class="lvn">Basisprogramma</div><h3>OG home workout 101</h3><div class="small mut">6 oefeningen · 3× per week · 4 niveaus per oefening</div></div>${act==='og'?'<span class="role">Actief</span>':''}</div>
+ <article class="box pc${act==='og'?' act':''}"><div class="pch"><div><h3>OG home workout 101</h3><div class="small mut">6 oefeningen · 3× per week · 4 niveaus per oefening</div></div>${act==='og'?'<span class="role">Actief</span>':''}</div>
  <div class="row" style="margin-top:12px">${act==='og'?'':'<button data-pa="og">Activeren</button>'}<button class="pri" data-pgo="og">▶ Start</button></div></article>
- ${ps.map(p=>{const v=progVol(p),n=p.days.reduce((a,d)=>a+d.items.filter(i=>!i.w).length,0);return `<article class="box pc${act===p.id?' act':''}"><div class="pch"><div><div class="lvn">${esc(p.tpl?(TPL.find(t=>t.id===p.tpl)||{}).theme||GL(p.goal):GL(p.goal))}</div><h3>${esc(p.name)}</h3><div class="small mut">${p.tpl?esc((TPL.find(t=>t.id===p.tpl)||{}).freq||''):p.days.length+'× per week'} · ±${p.min} min · ${n} oefeningen · ${p.ch} 🌶</div></div>${act===p.id?'<span class="role">Actief</span>':''}</div>
+ ${ps.map(p=>{const v=progVol(p),n=p.days.reduce((a,d)=>a+d.items.filter(i=>!i.w).length,0);return `<article class="box pc${act===p.id?' act':''}"><div class="pch"><div><h3>${esc(p.name)}</h3><div class="small mut">${p.tpl?esc((TPL.find(t=>t.id===p.tpl)||{}).freq||''):p.days.length+'× per week'} · ±${p.min} min · ${n} oefeningen · ${p.ch} 🌶</div></div>${act===p.id?'<span class="role">Actief</span>':''}</div>
  <div class="dchips">${p.days.map(d=>`<span>${esc(d.n)}</span>`).join('')}</div>
  <div class="row" style="margin-top:12px">${act===p.id?'':`<button data-pa="${esc(p.id)}">Activeren</button>`}<button data-pe="${esc(p.id)}">Bewerken</button><button data-pd="${esc(p.id)}" class="ghost">Verwijderen</button><button class="pri" data-pgo="${esc(p.id)}">▶ Start</button></div></article>`}).join('')}
  <h3 style="margin-top:26px">Kies een thema</h3><p class="small mut" style="margin:4px 0 0">10 evidence-based programma's. Kies daarna de duur, de pittigheid en je materiaal.</p>
- <div class="tg">${TPL.map(t=>{const e=LBY[t.items[0]],nf=t.items.filter(x=>likes().includes(x)).length;return `<button class="tc" data-tpl="${t.id}"><div class="pic">${vfig(e,0,false)}</div><span class="lvn">${esc(t.theme)}</span><b>${esc(t.name)}</b><span class="small mut">${t.mins[0]}–${t.mins[2]} min${nf?` · ${nf} ♥`:''}</span></button>`}).join('')}</div>
+ <div class="tg">${TPL.map(t=>{const e=LBY[t.items[0]],nf=t.items.filter(x=>likes().includes(x)).length;return `<button class="tc" data-tpl="${t.id}"><div class="pic">${vfig(e,0,false)}</div><b>${esc(t.name)}</b><span class="small mut">${t.mins[0]}–${t.mins[t.mins.length-1]} min${nf?` · ${nf} ♥`:''}</span></button>`}).join('')}</div>
  <h3 style="margin-top:26px">Of volledig zelf samenstellen</h3>
  <button class="pri big" id="newProg">＋ Nieuw programma op maat</button>
  <p class="small mut" style="margin:12px 4px 0">De generator kiest uit 100 oefeningen op basis van je doel, je materiaal, de moeilijkheid en het volume dat je nu al per spiergroep traint.</p>`;
@@ -940,30 +969,35 @@ document.addEventListener('click',ev=>{
  if(t.dataset.pe){const p=progOf(t.dataset.pe);if(p){PV={mode:'edit',p:JSON.parse(JSON.stringify(p)),isNew:false};renderPlan();$('#sc').scrollTop=0}return}
  if(t.dataset.pd){if(!t.dataset.arm){t.dataset.arm=1;t.textContent='Zeker?';return}const list=(MEd().programs||[]).filter(p=>p.id!==t.dataset.pd);if(ACT.pid===t.dataset.pd)setAct('og',0);saveProgs(list,'Programma verwijderd')}
 });
-const WSTEPS=['Doel','Planning','Materiaal','Focus','Niveau'];
+const WSTEPS=['Doel','Planning','Materiaal','Spieren','Niveau'];
 function renderWiz(box){
  const W=PV,s=W.step;let body='';
  if(s===0)body=`<h2>Wat is je doel?</h2><div class="opts">${GOALS.map(g=>`<button class="opt" data-w="goal" data-v="${g.k}" aria-pressed="${W.goal===g.k}"><b>${g.n}</b><span>${g.d}</span>${g.c?`<cite>${g.c}</cite>`:''}</button>`).join('')}</div>`;
  if(s===1)body=`<h2>Hoe vaak en hoe lang?</h2><p class="lbl">Dagen per week</p><div class="seg2">${[2,3,4,5].map(n=>`<button data-w="days" data-v="${n}" aria-pressed="${W.days===n}">${n}</button>`).join('')}</div>
  <p class="small mut">${W.days<=3?'Volledig lichaam per sessie: elke spiergroep 2–3× per week.':W.days===4?'Boven- en onderlichaam afwisselend: elke spiergroep 2× per week.':'Boven/onder ×2 plus één sessie voor het volledige lichaam.'} Twee keer per week per spier geeft meer groei dan één keer (Schoenfeld e.a., 2016); bij gelijk weekvolume maakt de verdeling weinig uit (Pelland e.a., 2024).</p>
- <p class="lbl">Minuten per sessie</p><div class="seg2">${[30,45,60].map(n=>`<button data-w="min" data-v="${n}" aria-pressed="${W.min===n}">${n}</button>`).join('')}</div>
+ <p class="lbl">Minuten per sessie</p><div class="seg2">${[15,30,45,60].map(n=>`<button data-w="min" data-v="${n}" aria-pressed="${W.min===n}">${n}</button>`).join('')}</div>
  <p class="lbl">Naam (optioneel)</p><input class="tin" id="wName" maxlength="40" value="${esc(W.name)}" placeholder="Bijvoorbeeld Zomerprogramma">`;
  if(s===2)body=`<h2>Welk materiaal heb je?</h2><div class="opts">${Object.entries(L.EQ).map(([k,n])=>`<button class="opt sm" data-w="eq" data-v="${k}" aria-pressed="${k==='bw'||W.eq.includes(k)}" ${k==='bw'?'disabled':''}><b>${n}</b></button>`).join('')}</div><p class="small mut">${LIBX.filter(e=>avail(e,W.eq)).length} van de 100 oefeningen zijn mogelijk met dit materiaal.</p>`;
- if(s===3)body=`<h2>Waar wil je de nadruk?</h2><p class="small mut">Volume dat je nu al traint: gemiddeld per spier in de laatste 14 dagen, op basis van je logboek.</p>${DOMS.map(d=>{const now=domNow(W.M,d),rec=now<4?'Weinig getraind: extra aanbevolen':now>12?'Al goed belast':'';return `<div class="frow"><div><b>${L.DOM[d]}</b><span class="small mut">±${Math.round(now)} sets/week${rec?' · '+rec:''}</span></div><div class="seg3">${['Overslaan','Normaal','Extra'].map((n,i)=>`<button data-w="focus" data-d="${d}" data-v="${i}" aria-pressed="${W.focus[d]===i}">${n}</button>`).join('')}</div></div>`}).join('')}`;
+ if(s===3){const sel=W.mus||[],Wt={};sel.forEach(g=>(WANAT.MAP[g]||[]).forEach(k=>Wt[k]=1));
+  body=`<h2>Welke spieren?</h2><p class="small mut">Tik op de spieren die je wilt trainen. Niets gekozen = volledig lichaam.</p>
+  <div class="anat pickm"><div class="an-two">${WANAT.view('f',Wt,null)}${WANAT.view('b',Wt,null)}</div></div>
+  <div class="mchips mpick">${sel.length?sel.map(g=>`<button data-w="mus" data-v="${esc(g)}">${esc(g)} ✕</button>`).join(''):'<span class="small mut">Volledig lichaam</span>'}</div>`}
  if(s===4)body=`<h2>Hoe pittig mag het zijn?</h2><p class="small mut">Maximale moeilijkheid per oefening. Op basis van je logboek stellen we ${suggestChili()} pepers voor.</p><div class="opts">${[1,2,3,4,5].map(n=>`<button class="opt chopt" data-w="ch" data-v="${n}" aria-pressed="${W.ch===n}">${chili(n)}<span>${['Rustig starten of na een blessure','Beginner','Gevorderd','Ervaren','Expert'][n-1]}</span></button>`).join('')}</div>`;
  box.innerHTML=`<div class="wz"><div class="wzt"><button class="ghost" id="wzX" aria-label="Annuleren">✕</button><div class="dots">${WSTEPS.map((n,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><span class="small mut">${s+1}/5 · ${WSTEPS[s]}</span></div>${body}
  <div class="row wzf"><button id="wzB" ${s===0?'disabled':''}>← Terug</button><button class="pri" id="wzN">${s<4?'Volgende →':'Maak mijn programma'}</button></div></div>`;
  const nmI=$('#wName');if(nmI)nmI.oninput=e=>{W.name=e.target.value};
 }
 document.addEventListener('click',ev=>{
- if(!PV||PV.mode!=='wiz'||!ev.target.closest('#plan'))return;const W=PV,b=ev.target.closest('[data-w],#wzX,#wzB,#wzN');if(!b)return;
+ if(!PV||PV.mode!=='wiz'||!ev.target.closest('#plan'))return;const W=PV;
+ const am=ev.target.closest('.pickm [data-mu]');if(am){const k=am.dataset.mu,g=Object.keys(WANAT.MAP).find(x=>WANAT.MAP[x].includes(k));if(g){W.mus=W.mus||[];W.mus=W.mus.includes(g)?W.mus.filter(x=>x!==g):W.mus.concat(g)}renderPlan();return}
+ const b=ev.target.closest('[data-w],#wzX,#wzB,#wzN');if(!b)return;
  if(b.id==='wzX'){PV=null;renderPlan();return}
  if(b.id==='wzB'){W.step=Math.max(0,W.step-1);renderPlan();return}
  if(b.id==='wzN'){if(W.step<4){W.step++;renderPlan();$('#sc').scrollTop=0;return}PV={mode:'edit',p:generate(W),isNew:true};renderPlan();$('#sc').scrollTop=0;return}
  const k=b.dataset.w,v=b.dataset.v;
  if(k==='goal')W.goal=v;if(k==='days')W.days=+v;if(k==='min')W.min=+v;if(k==='ch')W.ch=+v;
  if(k==='eq'){W.eq=W.eq.includes(v)?W.eq.filter(x=>x!==v):W.eq.concat(v)}
- if(k==='focus')W.focus[b.dataset.d]=+v;
+ if(k==='focus')W.focus[b.dataset.d]=+v;if(k==='mus'){W.mus=(W.mus||[]).filter(x=>x!==v)}
  renderPlan()});
 function renderEdit(box){
  const p=PV.p,M=progVol(p),mx=Math.max(20,...Object.values(M));
@@ -1014,20 +1048,37 @@ $('#feq').onchange=e=>{XF.eq=e.target.value;renderX()};$('#fch').onchange=e=>{XF
 $('#fdom').onclick=ev=>{const b=ev.target.closest('[data-fd]');if(b){XF.dom=b.dataset.fd;renderX()}};
 $('#xg').onclick=ev=>{const b=ev.target.closest('[data-x]');if(b)openX(b.dataset.x,0)};
 const TIER={A:'Groeistudie of RCT',B:'EMG- of biomechanisch onderzoek',C:'Biomechanische redenering'};
-function openX(id,vi){const e=LBY[id];if(!e)return;vi=vi||0;const v=e.v[Math.min(vi,e.v.length-1)],ps=MEd().programs||[];
- const mus=Object.entries(e.m).sort((a,b)=>b[1]-a[1]);
- $('#xdB').innerHTML=`<div class="pic big">${vfig(e,vi,true)}</div>
- <div class="row" style="justify-content:space-between;margin-top:12px"><div><div class="lvn">${L.DOM[e.d]}</div><h2>${esc(e.n)}</h2></div>${heart(e.id,'big')}</div>
- <div class="row" style="gap:8px;margin-top:6px">${chili(v.c)}<span class="small mut">${esc(v.n)}</span></div>
- ${e.v.length>1?`<p class="lbl">Varianten</p>${vBtns(e,vi,'data-xvv',e.id)}`:''}
- <p class="small" style="margin:10px 0 0">${esc(v.d)}</p>
- <div class="tip" style="margin-top:12px"><b>Uitvoering</b><br>${esc(e.cue)}</div>
- <p class="lbl">Spieren</p><div class="mchips">${mus.map(([k,w])=>`<span class="${w>=1?'p':''}">${k}</span>`).join('')}</div>
- <p class="lbl">Dosering en materiaal</p><p class="small" style="margin:0">${e.lo===e.hi?e.lo:e.lo+'–'+e.hi} ${esc(uTxt(e.u))} · ${e.eq.map(o=>o.map(k=>L.EQ[k]).join(' + ')).join(' of ')}</p>
- <div class="evb"><span class="tier t${e.tier}">${e.tier} · ${TIER[e.tier]}</span><p>${esc(e.ev)}</p>${e.cite?`<cite>${esc(e.cite)}</cite>`:''}</div>
+let XC={tab:'ev'};
+function evOf(e){const out=[{t:e.tier,x:e.ev,c:e.cite}];(window.WEVX?WEVX(e):[]).forEach(x=>{if(!out.some(o=>o.x===x.x))out.push(x)});return out}
+function openX(id,vi,keepFlip){const e=LBY[id];if(!e)return;vi=vi||0;const v=e.v[Math.min(vi,e.v.length-1)],ps=MEd().programs||[];
+ const mus=Object.entries(e.m).sort((a,b)=>b[1]-a[1]),M={};mus.forEach(([k,w])=>M[k]=w);
+ const flipped=keepFlip&&$('#fc')&&$('#fc').classList.contains('flip');
+ const evs=evOf(e);
+ const back=XC.tab==='mu'?`<div data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'>${anatHTML(M)}</div>`
+  :`<div class="evl">${evs.map(o=>`<div class="evb"><span class="tier t${o.t}">${TIER[o.t]||'Praktijk'}</span><p>${esc(o.x)}</p>${o.c?`<cite>${esc(o.c)}</cite>`:''}</div>`).join('')}</div>`;
+ $('#xdB').innerHTML=`<div class="fc${flipped?' flip':''}" id="fc"><div class="fc-in">
+ <section class="fc-f" aria-label="Voorkant">
+  <div class="fc-top"><span class="lvn">${L.DOM[e.d]}</span>${chili(v.c)}</div>
+  <div class="fc-name"><h2>${esc(e.n)}</h2>${heart(e.id,'big')}</div>
+  <button class="pic fc-pic" data-zoom="${e.id}:${vi}" aria-label="Vergroot">${vfig(e,vi,true)}<span class="zm" aria-hidden="true">⤢</span></button>
+  ${e.v.length>1?vBtns(e,vi,'data-xvv',e.id):''}
+  <p class="fc-d">${esc(v.d)}</p>
+  <p class="fc-cue">${esc(e.cue)}</p>
+  <div class="fc-stats"><span><b>${e.lo===e.hi?e.lo:e.lo+'–'+e.hi}</b> ${esc(uTxt(e.u))}</span><span>${e.eq.map(o=>o.map(k=>L.EQ[k]).join(' + ')).join(' / ')}</span><span class="mchips">${mus.slice(0,3).map(([k,w])=>`<span class="${w>=1?'p':''}">${k}</span>`).join('')}</span></div>
+  <button class="fc-turn" data-flip aria-label="Draai de kaart">Evidentie en spieren ↻</button>
+ </section>
+ <section class="fc-b" aria-label="Achterkant">
+  <div class="fc-top"><span class="lvn">${esc(e.n)}</span><button class="fc-x" data-flip aria-label="Terug naar voorkant">↺</button></div>
+  <div class="seg2 fc-tabs"><button data-xtab="ev" aria-pressed="${XC.tab==='ev'}">Evidentie</button><button data-xtab="mu" aria-pressed="${XC.tab==='mu'}">Spiergroepen</button></div>
+  <div class="fc-scroll">${back}</div>
+ </section></div></div>
  <div id="simBox" data-simfor="${e.id}"></div>${(()=>{const tp=TPL.filter(t=>t.items.includes(e.id));return tp.length?`<p class="lbl">Zit in</p><div class="favs">${tp.map(t=>`<button class="favc tp" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div>`:''})()}
  ${ps.length?`<p class="lbl">Toevoegen aan programma</p><div class="row">${ps.flatMap(p=>p.days.map((d,di)=>`<button data-addto="${esc(p.id)}:${di}" data-x="${e.id}" data-i="${vi}">${esc(p.name)} · ${esc(d.n)}</button>`)).join('')}</div>`:''}`;
- $('#xd').hidden=false;$('#xd .sh-in').scrollTop=0;TS=null;renderSimBox(e.id)}
+ XC.id=id;XC.vi=vi;
+ $('#xd').hidden=false;if(!keepFlip)$('#xd .sh-in').scrollTop=0;TS=null;renderSimBox(e.id)}
+function zoomItem(e){const z=$('#zoom'),x=LBY[e.id],o=EXBY[e.id];z.innerHTML=`<div class="zin"><div class="pic">${e.pic}</div><h2>${esc(e.n)}</h2><p>${esc(e.vname||'')}</p><p class="mut">${esc(x?x.cue:(o&&o.cues||[]).join(' · '))}</p></div>`;z.hidden=false}
+$('#zoom').onclick=()=>{$('#zoom').hidden=true};
+function zoomFig(id,vi){const e=LBY[id];if(!e)return;const z=$('#zoom');z.innerHTML=`<div class="zin"><div class="pic">${vfig(e,vi,true)}</div><h2>${esc(e.n)}</h2><p>${esc(e.v[vi].d)}</p><p class="mut">${esc(e.cue)}</p></div>`;z.hidden=false}
 function openPicker(title,dom,cb,eqLimit){PK={cb,f:{q:'',dom,eq:'all',ch:0},eq:eqLimit};renderPicker(title)}
 function renderPicker(title){const f=PK.f;if(title)PK.title=title;
  $('#xdB').innerHTML=`<h2>${esc(PK.title)}</h2><input type="search" class="tin" id="pkq" placeholder="Zoek een oefening of spier" value="${esc(f.q)}">
@@ -1037,7 +1088,10 @@ function renderPicker(title){const f=PK.f;if(title)PK.title=title;
  $('#pkq').oninput=e=>{f.q=e.target.value;const pos=e.target.selectionStart;renderPicker();const n=$('#pkq');n.focus();n.setSelectionRange(pos,pos)}}
 $('#xd').onclick=ev=>{
  if(ev.target.id==='xd'||ev.target.closest('#xdX')){$('#xd').hidden=true;PK=null;TS=null;return}
- const vv=ev.target.closest('[data-xvv]');if(vv){openX(vv.dataset.xvv,+vv.dataset.i);return}
+ const fl=ev.target.closest('[data-flip]');if(fl){$('#fc').classList.toggle('flip');return}
+ const xt=ev.target.closest('[data-xtab]');if(xt){XC.tab=xt.dataset.xtab;openX(XC.id,XC.vi,true);return}
+ const zm=ev.target.closest('[data-zoom]');if(zm){const[i,v]=zm.dataset.zoom.split(':');zoomFig(i,+v);return}
+ const vv=ev.target.closest('[data-xvv]');if(vv){openX(vv.dataset.xvv,+vv.dataset.i,true);return}
  const sx=ev.target.closest('[data-simx]');if(sx){openX(sx.dataset.simx,0);return}
  const tp=ev.target.closest('[data-tpl]');if(tp){openTpl(tp.dataset.tpl);return}
  const xv=ev.target.closest('[data-xv]');if(xv&&TS){openX(xv.dataset.xv,+xv.dataset.i);return}
@@ -1071,12 +1125,12 @@ function renderSimBox(id){const el=$('#simBox');if(!el)return;const s=similar([i
 // ---- Anatomie ----
 function anatW(M){const W={},mx=Math.max(1,...Object.values(M));for(const k in M){(WANAT.MAP[k]||[]).forEach(a=>{W[a]=Math.max(W[a]||0,M[k]/mx)})}return W}
 function anatHTML(M,sel){if(!window.WANAT)return '';const W=anatW(M),list=Object.entries(W).filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1]);
- const sm=sel&&W[sel]?sel:(list[0]||[])[0];const m=sm&&WANAT.M[sm];
+ const sm=sel&&WANAT.M[sel]?sel:(list[0]||[])[0];const m=sm&&WANAT.M[sm];
  return `<div class="anat" data-anat><div class="an-two">${WANAT.view('f',W,sm)}${WANAT.view('b',W,sm)}</div>
  <div class="an-leg small mut"><span><i class="sw on"></i> sterk belast</span><span><i class="sw mid"></i> minder belast</span><span><i class="dot o"></i> origo</span><span><i class="dot i"></i> insertie</span></div>
  ${m?`<div class="an-info"><b>${esc(m.n)}</b><dl><dt>Origo</dt><dd>${esc(m.O)}</dd><dt>Insertie</dt><dd>${esc(m.I)}</dd><dt>Functie</dt><dd>${esc(m.f)}</dd></dl></div>`:''}
  <div class="an-list">${list.map(([k,w])=>`<button data-mu="${k}" aria-pressed="${k===sm}"><span class="bar"><i style="width:${Math.round(w*100)}%"></i></span>${esc(WANAT.M[k].n)}</button>`).join('')}</div>
- <p class="small mut" style="margin:8px 0 0">Schematische weergave. De markers tonen de ligging van origo en insertie bij benadering; de tekst geeft de exacte aanhechting. Diepe spieren zijn gestippeld.</p></div>`}
+ </div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-anat] [data-mu]');if(!b)return;const box=b.closest('[data-anat]'),M=JSON.parse(box.parentElement.dataset.m||'{}');box.outerHTML=anatHTML(M,b.dataset.mu)});
 
 // ---- 10 programma's ----
@@ -1100,7 +1154,7 @@ function instTpl(t,o){const {min,ch,eq}=o,W={goal:t.goal,ch};
  return{id:'p'+Date.now().toString(36),tpl:t.id,name:t.name,goal:t.goal,rest,min,ch,eq,notes:[],created:iso(new Date()),days:[{n:'Sessie A',items:warm.concat(A)},{n:'Sessie B',items:warm.concat(B)}]}}
 function strReps(e){if(e.u!=='reps'&&e.u!=='reps per kant')return[e.lo,e.hi];const load=e.eq.some(o=>o.some(k=>k==='db'||k==='gym'));return load&&compound(e)?[3,6]:[Math.max(e.lo,5),Math.min(e.hi,10)]}
 let TS=null;
-function openTpl(id){const t=TPL.find(x=>x.id===id);if(!t)return;const me=MEd();TS={t,min:t.mins[1],ch:suggestChili(),eq:TS&&TS.eq||['db','band'],tab:'ex'};renderTpl();$('#xd').hidden=false;$('#xd .sh-in').scrollTop=0}
+function openTpl(id){const t=TPL.find(x=>x.id===id);if(!t)return;const me=MEd();TS={t,min:t.mins[Math.floor(t.mins.length/2)],ch:suggestChili(),eq:TS&&TS.eq||['db','band'],tab:'ex'};renderTpl();$('#xd').hidden=false;$('#xd .sh-in').scrollTop=0}
 function renderTpl(){const {t}=TS,p=instTpl(t,TS),M=progVol(p),L=likes();
  const tabs=[['ex','Oefeningen'],['mu','Spiergroepen'],['ev','Evidentie']];
  const dayHTML=d=>`<div class="tday"><b>${esc(d.n)}</b>${d.items.map(it=>{const e=LBY[it.x],v=e.v[Math.min(it.vi,e.v.length-1)];return `<div class="it sm${it.w?' warm':''}"><button class="th" data-xv="${e.id}" data-i="${it.vi}" aria-label="Bekijk ${esc(e.n)}">${vfig(e,it.vi,false)}</button><div class="itx"><b>${esc(e.n)}${L.includes(e.id)?' <span class="lk">♥</span>':''}</b><span class="small mut">${it.w?'Warming-up · ':''}${esc(v.n)}</span>${chili(v.c)}</div><div class="itc"><span class="small"><b>${it.int?it.sets+' × '+it.wk+' s':it.sets+' × '+(it.lo===it.hi?it.lo:it.lo+'–'+it.hi)}</b></span><span class="small mut">${it.int?'rust '+it.rs+' s':esc(uTxt(e.u))}</span></div></div>`}).join('')}</div>`;
@@ -1109,7 +1163,7 @@ function renderTpl(){const {t}=TS,p=instTpl(t,TS),M=progVol(p),L=likes();
  if(TS.tab==='mu')body=`<div data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'>${anatHTML(M)}</div>`;
  if(TS.tab==='ev')body=`<div class="evl">${t.ev.map(([tier,txt,src])=>`<div class="evb"><span class="tier t${tier}">${tier} · ${TIER[tier]||'Praktijkadvies'}</span><p>${esc(txt)}</p>${src?`<cite>${esc(src)}</cite>`:''}</div>`).join('')}
   <div class="evb"><span class="tier">Dosering in deze app</span><p>${t.style==='int'?`${esc(t.rpe)}. Werk en rust worden bepaald door je moeilijkheid: ${[1,2,3,4,5].map(c=>`${c} 🌶 = ${t.wr[c][0]}/${t.wr[c][1]} s`).join(' · ')}.`:{hyp:'6–15 herhalingen tot 1–2 herhalingen voor falen, 2–4 sets per oefening, circuitvorm.',str:'3–6 herhalingen bij belastbare oefeningen, moeilijkere varianten bij lichaamsgewicht, 2–4 sets, langere rust.',pos:'10–15 herhalingen of korte houdingen, rustig tempo, 2–3 sets.',fit:'Gemengd volume en tempo.'}[t.goal]} Frequentie: ${esc(t.freq)}.</p></div></div>`;
- $('#xdB').innerHTML=`<div class="lvn">${esc(t.theme)}</div><h2>${esc(t.name)}</h2><p class="small" style="margin:6px 0 0">${esc(t.tag)}</p>
+ $('#xdB').innerHTML=`<h2>${esc(t.name)}</h2><p class="small" style="margin:6px 0 0">${esc(t.tag)}</p>
  ${t.note?`<div class="tip warn" style="margin-top:10px">${esc(t.note)}</div>`:''}
  <p class="lbl">Duur</p><div class="seg2">${t.mins.map(m=>`<button data-tm="${m}" aria-pressed="${TS.min===m}">${m} min</button>`).join('')}</div>
  <p class="lbl">Pittigheid</p><div class="seg2 chs">${[1,2,3,4,5].map(c=>`<button data-tc="${c}" aria-pressed="${TS.ch===c}" aria-label="${c} pepers">${chili(c)}</button>`).join('')}</div>
