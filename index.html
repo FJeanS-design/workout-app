@@ -8,14 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Workout">
+<meta name="apple-mobile-web-app-title" content="Daily Workout">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <script src="config.js"></script>
-<title>Home workout logboek</title>
+<title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a training app for a group of friends, direct, a physio's eye.
    IDEA: a phone fitness app: app bar, cards, a bottom tab bar, level pickers you tap.
@@ -46,7 +46,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 .appbar{flex:none;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.appbar h1{font-size:21px}.appbar h1 span{opacity:.7;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;font-size:inherit}
+.mark{width:34px;height:34px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.w1{font-size:24px;font-weight:800;letter-spacing:-.045em;text-transform:lowercase;font-style:italic;transform:skewX(-4deg)}
+.w2{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
 .tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
@@ -55,7 +59,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
 main{padding-bottom:28px}
 </style>
-<header class="appbar"><div class="wrap"><h1>Workout <span id="sub">· ma wo vr</span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
+<header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="none" stroke="#fff" stroke-width="3.2"/><polyline points="10,20.5 18,12.5 26,20.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10,27.5 18,19.5 26,27.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span class="wm"><span class="w1">daily workout</span><span class="w2">ma · wo · vr — 08:00</span></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
 <nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
 <a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
 <a href="#ploeg"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg>Ploeg</a>

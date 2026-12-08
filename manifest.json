@@ -1,6 +1,6 @@
 {
-  "name": "Home workout logboek",
-  "short_name": "Workout",
+  "name": "daily workout",
+  "short_name": "Daily Workout",
   "start_url": "./#vandaag",
   "scope": "./",
   "display": "standalone",
