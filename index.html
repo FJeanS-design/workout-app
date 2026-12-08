@@ -193,7 +193,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 </style>
 <section class="v" id="v-oefeningen">
 <h2>Oefeningen</h2>
-<p class="mut small" style="margin:6px 0 0">Tik op een niveau om de oefening te bekijken. Je ziet welke spieren het werk doen en wat het onderzoek daarover zegt. EMG-activatie meet hoe hard een spier werkt, niet hoeveel hij groeit (Vigotsky e.a., 2018). Waar groeistudies bestaan, staan die erbij.</p>
+<p class="mut small" style="margin:6px 0 0">Tik op een niveau om de oefening te bekijken. De figuur beweegt op het juiste tempo. De groene stippellijn toont wat recht moet blijven, de oranje pijl de bewegingsrichting. Je ziet welke spieren het werk doen en wat het onderzoek daarover zegt. EMG-activatie meet hoe hard een spier werkt, niet hoeveel hij groeit (Vigotsky e.a., 2018). Waar groeistudies bestaan, staan die erbij.</p>
 <div id="lib"></div>
 </section>
 
@@ -207,8 +207,8 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div class="fab" id="fab"><div class="wrap"><span id="msg" role="status"></span><button class="pri play" id="play">▶ Start workout</button><button id="save">✓ Opslaan</button></div></div>
 
 <style>
-.pl{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.pl[hidden]{display:none}
+.player{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.player[hidden]{display:none}
 .plh{display:flex;align-items:center;gap:10px;padding:10px 16px}
 .plh button{min-height:40px;width:40px;padding:0;border-radius:50%}
 .plh .t{flex:1;font-size:14px;font-weight:600;color:var(--mut);text-align:center}
@@ -232,7 +232,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .sv{min-height:48px;min-width:58px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:18px;font-weight:600}.sv.ph{color:var(--mut);font-weight:400}
 .sets .sl{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
 </style>
-<div class="pl" id="pl" hidden role="dialog" aria-modal="true" aria-label="Workout">
+<div class="player" id="pl" hidden role="dialog" aria-modal="true" aria-label="Workout">
 <div class="plh"><button id="plX" aria-label="Sluiten">✕</button><div class="t" id="plT"></div><button id="plS" aria-label="Rusttijd">⏱</button></div>
 <div class="prog"><i id="plP"></i></div>
 <div id="plBody" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
@@ -289,7 +289,7 @@ const EX=[
  ev:[['De hip thrust gaf een hogere EMG-activatie van de gluteus maximus dan de back squat.','Contreras e.a., 2015'],['Toch gaven 9 weken hip thrusts en 9 weken squats een vergelijkbare groei van de bilspieren. Squats deden ook de quadriceps groeien. Bridges en squats vullen elkaar dus aan.','Plotkin e.a., 2023'],['Met de voeten dichter bij de billen werkt de bilspier relatief harder en de hamstrings minder.','Lehecka e.a., 2017']],
  cues:['Hielen dicht bij je billen, op heupbreedte','Bekken licht kantelen, heupen omhoog tot een rechte lijn','Niet overstrekken in de onderrug']},
 {id:'row',n:'Rows',sets:4,lo:10,hi:12,u:'reps',dose:'4 sets × 10–12, met rugzak, waterbidon of dumbbells',m:{Rug:1,Biceps:.5,'Achterste schouder':.5},
- lad:[['Eenarmige row met steun','Eén hand en knie op een stoel of bank, met de andere hand een waterbidon of tas. De steun spaart je onderrug: ideaal om te starten.',svg(`<polyline points="84,104 88,80 90,60"/><polyline points="90,60 136,46"/><polyline points="134,47 158,72"/><polyline points="118,51 106,56 112,76"/>${hd(148,40)}`,bx(140,74,50,6)+bx(144,80,6,28)+bx(180,80,6,28)+`<rect x="102" y="76" width="18" height="24" rx="5" fill="#ff5b2e"/>`)],
+ lad:[['Eenarmige row met steun','Steun met één hand op een stoel of bank, met de andere hand een waterbidon of tas. De steun spaart je onderrug: ideaal om te starten.',svg(`<polyline points="84,104 88,80 90,60"/><polyline points="90,60 136,46"/><polyline points="134,47 158,72"/><polyline points="118,51 106,56 112,76"/>${hd(148,40)}`,bx(140,74,50,6)+bx(144,80,6,28)+bx(180,80,6,28)+`<rect x="102" y="76" width="18" height="24" rx="5" fill="#ff5b2e"/>`)],
   ['Bent-over row met rugzak','Rugzak met boeken aan beide handvatten. Buig voorover vanuit de heupen met een rechte rug en trek de rugzak naar je buik.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="114" y="72" width="24" height="28" rx="5" fill="#ff5b2e"/>`)],
   ['Zwaardere rugzak of dumbbells','Meer boeken, een volle jerrycan of dumbbells. Zelfde techniek, meer gewicht: dat is de klassieke progressie.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,96,'+kg'))],
   ['Row met tempo en pauze','Trek in 1 s op, houd 1 s vast met je schouderbladen samengeknepen en laat in 3 s zakken. Meer tijd onder spanning met hetzelfde gewicht.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,24,'1-1-3'))]],
@@ -304,6 +304,69 @@ const EX=[
  mus:[['p','Rechte buikspier','Gaat doorzakken van de onderrug tegen'],['p','Schuine buikspieren en transversus','Verstijven de romp'],['s','Bilspieren en quadriceps','Houden bekken en benen in lijn'],['s','Serratus anterior','Houdt de schouderbladen stabiel']],
  ev:[['De RKC-plank gaf ongeveer dubbel zoveel activatie van de rechte en schuine buikspieren als een gewone plank.','Schoenfeld e.a., 2014'],['Stabilisatie-oefeningen zoals de plank trainen het uithoudingsvermogen van de romp met een lage belasting voor de wervelkolom. Meerdere korte, goed uitgevoerde houdingen zijn beter dan één lange.','McGill, 2010']],
  cues:['Ellebogen onder de schouders','Bilspieren en buik aanspannen, bekken licht gekanteld','Rustig doorademen, niet doorzakken']}];
+
+// ---- Bewegende figuren: twee houdingen (A = start, B = eindpunt), vloeiend geanimeerd ----
+const PZ=s=>Object.fromEntries(s.trim().split(/\s+/).map(t=>{const[k,v]=t.split(':');return[k,v.split(',').map(Number)]}));
+const OV=(b,s)=>({...b,...PZ(s)});
+const SEG=[[['hp','kn2','an2','to2'],8,.32],[['sh','el2','ha2'],7,.32],[['hp','sh'],14,1],[['hp','kn','an','to'],9.5,1],[['sh','el','ha'],8,1]];
+const rc=(x,y,w,h)=>({r:[x,y,w,h]});
+const chair=(x,y)=>[rc(x,y,48,6),rc(x+2,y+6,5,128-y-6),rc(x+41,y+6,5,128-y-6)];
+function fig(v,anim){
+ const A=v.A,B=v.B||v.A,seq=v.seq||[['A',0],['B',.45],['B',.55],['A',1]],dur=(v.dur||3)+'s';
+ const kt=seq.map(s=>s[1]).join(';'),ks=seq.slice(1).map(()=>'.45 0 .55 1').join(';'),P=k=>k==='A'?A:B;
+ const ani=(at,f)=>anim&&v.B?`<animate attributeName="${at}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${ks}" values="${seq.map(s=>f(P(s[0]))).join(';')}"/>`:'';
+ const pts=(p,k)=>k.map(x=>p[x].join(',')).join(' ');
+ let g=`<ellipse cx="${(A.hp[0]+A.an[0])/2}" cy="129" rx="70" ry="4" fill="currentColor" opacity=".07"/><line x1="4" y1="129" x2="236" y2="129" stroke="currentColor" stroke-width="2" opacity=".3"/>`;
+ (v.pr||[]).forEach(p=>{if(p.r)g+=`<rect x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="3" fill="currentColor" opacity=".22"/>`;
+  if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="5" fill="#ff5b2e">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
+ g+='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">';
+ SEG.forEach(([k,w,o])=>{g+=`<polyline points="${pts(A,k)}" stroke-width="${w}" opacity="${o}">${ani('points',q=>pts(q,k))}</polyline>`});
+ g+='</g>';
+ g+=`<circle r="4.5" fill="currentColor" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
+ g+=`<circle r="11" fill="currentColor" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
+ if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#ff5b2e" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-dasharray="4 5"/><polyline points="${a-5},${b+6} ${a},${b} ${a+5},${b+6}"/><polyline points="${c-5},${d-6} ${c},${d} ${c+5},${d-6}"/></g>`}
+ if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-9}" x2="${A[c][0]}" y2="${A[c][1]-9}" stroke="#0b9a5f" stroke-width="2.5" stroke-dasharray="3 5">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-9)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-9)}</line>`}
+ if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="17" font-weight="800" fill="#ff5b2e" font-family="Archivo,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
+ return `<svg viewBox="0 -14 240 150" aria-hidden="true" style="color:var(--ink)">${g}</svg>`;
+}
+const PU_A=PZ('hd:192,78 sh:178,86 el:179,107 ha:180,128 el2:184,107 ha2:186,128 hp:100,105 kn:66,115 an:32,124 to:26,128 kn2:66,117 an2:34,125 to2:28,128');
+const PU_B=PZ('hd:190,104 sh:176,112 el:162,104 ha:180,128 el2:167,105 ha2:186,128 hp:100,118 kn:66,121 an:32,124 to:26,128 kn2:66,122 an2:34,125 to2:28,128');
+const SQ_A=PZ('hd:122,14 sh:120,30 el:142,32 ha:164,34 el2:144,35 ha2:166,37 hp:118,74 kn:122,100 an:120,128 to:132,128 kn2:125,101 an2:124,128 to2:136,128');
+const SQ_B=PZ('hd:140,46 sh:130,60 el:152,60 ha:174,60 el2:154,62 ha2:176,62 hp:104,100 kn:140,98 an:124,128 to:136,128 kn2:143,99 an2:128,128 to2:140,128');
+const RO_A=PZ('hd:160,50 sh:146,58 el:147,80 ha:148,100 el2:151,80 ha2:152,100 hp:92,78 kn:104,104 an:100,128 to:112,128 kn2:108,104 an2:104,128 to2:116,128');
+const RO_B=OV(RO_A,'el:124,54 ha:130,78 el2:128,56 ha2:134,80');
+const LU_A=PZ('hd:144,14 sh:144,28 el:156,48 ha:148,68 el2:134,48 ha2:142,68 hp:144,70 kn:145,99 an:146,128 to:158,128 kn2:141,99 an2:140,128 to2:152,128');
+const LU_B=PZ('hd:127,36 sh:126,50 el:138,70 ha:130,88 el2:114,70 ha2:122,88 hp:124,92 kn:152,96 an:146,128 to:158,128 kn2:104,122 an2:78,120 to2:72,128');
+const BR_A=PZ('hd:26,116 sh:42,122 el:70,126 ha:96,127 el2:70,127 ha2:94,128 hp:102,122 kn:136,96 an:144,126 to:156,128 kn2:139,97 an2:147,126 to2:159,128');
+const BR_B=OV(BR_A,'hp:102,96 kn:138,82 kn2:141,83');
+const PL_A=PZ('hd:184,84 sh:170,92 el:170,128 ha:196,128 el2:174,128 ha2:200,128 hp:110,106 kn:74,115 an:36,124 to:30,128 kn2:74,117 an2:38,125 to2:32,128');
+const PL_B=OV(PL_A,'hp:110,104 kn:74,114');
+const LAD={
+ push:[{A:PZ('hd:190,40 sh:178,48 el:180,68 ha:182,88 el2:185,68 ha2:188,88 hp:106,88 kn:73,106 an:40,124 to:34,128 kn2:73,107 an2:42,125 to2:36,128'),B:PZ('hd:186,66 sh:174,74 el:160,66 ha:182,88 el2:165,67 ha2:188,88 hp:104,100 kn:72,112 an:40,124 to:34,128 kn2:72,113 an2:42,125 to2:36,128'),pr:[rc(166,88,64,40)],ar:[214,40,214,76],ln:['an','sh']},
+  {A:PU_A,B:PU_B,ar:[214,74,214,112],ln:['an','sh']},
+  {A:PZ('hd:192,77 sh:178,84 el:179,106 ha:180,128 el2:184,106 ha2:186,128 hp:108,89 kn:74,92 an:42,94 to:36,96 kn2:74,93 an2:44,95 to2:38,96'),B:PZ('hd:189,104 sh:176,110 el:162,102 ha:180,128 el2:167,103 ha2:186,128 hp:108,102 kn:74,98 an:42,94 to:36,96 kn2:74,99 an2:44,95 to2:38,96'),pr:[rc(8,96,48,32)],ar:[214,72,214,110]},
+  {A:OV(PU_A,'el2:202,107 ha2:224,128'),B:OV(PU_B,'el2:202,121 ha2:224,128'),ar:[214,74,214,112]}],
+ squat:[{A:SQ_A,B:SQ_B,ar:[200,40,200,92]},
+  {A:SQ_A,B:SQ_B,seq:[['A',0],['B',.5],['B',.62],['A',.8],['A',1]],dur:5,tx:[168,12,'3 s ↓']},
+  {A:PZ('hd:140,12 sh:140,28 el:146,50 ha:148,72 el2:134,50 ha2:132,72 hp:140,72 kn:146,100 an:148,128 to:160,128 kn2:110,94 an2:74,98 to2:66,98'),B:PZ('hd:138,40 sh:134,56 el:140,78 ha:142,100 el2:128,78 ha2:126,100 hp:128,98 kn:160,100 an:150,128 to:162,128 kn2:106,122 an2:74,98 to2:66,98'),pr:[rc(20,100,58,28)],dur:3.4,ar:[200,40,200,92]},
+  {A:PZ('hd:124,12 sh:122,28 el:144,32 ha:166,34 el2:146,34 ha2:168,36 hp:118,70 kn:121,99 an:120,128 to:132,128 kn2:140,86 an2:162,98 to2:170,96'),B:PZ('hd:128,44 sh:120,58 el:144,58 ha:166,58 el2:146,60 ha2:168,60 hp:100,92 kn:134,94 an:122,128 to:134,128 kn2:134,88 an2:170,82 to2:178,78'),pr:[...chair(56,94),rc(56,52,5,42)],dur:3.6}],
+ row:[{A:PZ('hd:166,58 sh:152,66 el:151,88 ha:150,108 el2:160,80 ha2:168,94 hp:100,78 kn:98,104 an:92,128 to:104,128 kn2:104,104 an2:100,128 to2:112,128'),B:PZ('hd:166,58 sh:152,66 el:132,56 ha:138,80 el2:160,80 ha2:168,94 hp:100,78 kn:98,104 an:92,128 to:104,128 kn2:104,104 an2:100,128 to2:112,128'),pr:[...chair(156,96),{at:'ha',w:16,h:22,dx:-8,dy:-2}]},
+  {A:RO_A,B:RO_B,pr:[{at:'ha',w:22,h:26,dx:-11,dy:-2}],ar:[178,64,178,98],ln:['hp','sh']},
+  {A:RO_A,B:RO_B,pr:[{at:'ha',w:28,h:32,dx:-14,dy:-2}],tx:[176,24,'+kg'],ln:['hp','sh']},
+  {A:RO_A,B:RO_B,pr:[{at:'ha',w:28,h:32,dx:-14,dy:-2}],seq:[['A',0],['B',.2],['B',.4],['A',1]],dur:5,tx:[170,24,'1-1-3']}],
+ lunge:[{A:LU_A,B:LU_B,ar:[200,34,200,78]},
+  {A:LU_A,B:LU_B,seq:[['A',0],['B',.35],['B',.62],['A',.9],['A',1]],dur:4.2,tx:[176,24,'pauze']},
+  {A:PZ('hd:146,0 sh:146,14 el:158,34 ha:150,54 el2:136,34 ha2:144,54 hp:146,56 kn:148,85 an:150,114 to:162,114 kn2:144,85 an2:146,114 to2:158,114'),B:PZ('hd:128,30 sh:127,44 el:139,64 ha:131,82 el2:115,64 ha2:123,82 hp:124,86 kn:154,84 an:150,114 to:162,114 kn2:104,122 an2:78,120 to2:72,128'),pr:[rc(130,114,46,14)],dur:3.4},
+  {A:LU_A,B:LU_B,pr:[{at:'sh',w:14,h:28,dx:-21,dy:0}],ar:[200,34,200,78]}],
+ bridge:[{A:BR_A,B:BR_B,ar:[102,58,102,94],ln:['sh','kn']},
+  {A:BR_A,B:BR_B,seq:[['A',0],['B',.25],['B',.75],['A',1]],dur:5,tx:[88,54,'3 s']},
+  {A:OV(BR_A,'kn2:136,98 an2:170,76 to2:176,70'),B:OV(BR_B,'kn2:138,82 an2:178,66 to2:184,60'),ar:[102,58,102,94]},
+  {A:PZ('hd:44,82 sh:58,94 el:50,104 ha:40,96 el2:52,104 ha2:42,96 hp:94,120 kn:134,98 an:144,126 to:156,128 kn2:134,98 an2:170,80 to2:176,74'),B:PZ('hd:44,80 sh:58,92 el:50,102 ha:40,94 el2:52,102 ha2:42,94 hp:100,90 kn:136,84 an:144,126 to:156,128 kn2:138,84 an2:176,80 to2:182,76'),pr:[rc(8,96,54,32)],ln:['sh','kn']}],
+ plank:[{A:PL_A,B:PL_B,dur:4,ln:['an','sh']},
+  {A:PZ('hd:170,86 sh:156,94 el:178,128 ha:204,128 el2:182,128 ha2:208,128 hp:100,108 kn:68,116 an:36,124 to:30,128 kn2:68,117 an2:38,125 to2:32,128'),B:PZ('hd:170,86 sh:156,94 el:178,128 ha:204,128 el2:182,128 ha2:208,128 hp:100,106 kn:68,115 an:36,124 to:30,128 kn2:68,117 an2:38,125 to2:32,128'),dur:4,ln:['an','sh']},
+  {A:PL_A,B:PL_B,dur:1.2,tx:[86,70,'100%']},
+  {A:PL_A,B:OV(PL_A,'kn:74,104 an:38,98 to:32,94'),seq:[['A',0],['B',.3],['B',.55],['A',.85],['A',1]],dur:3.4}]};
+EX.forEach(e=>e.lad.forEach((v,i)=>{const s=LAD[e.id][i];v[2]=fig(s,true);v[3]=fig(s,false)}));
 EX.sort((a,b)=>['push','squat','row','lunge','bridge','plank'].indexOf(a.id)-['push','squat','row','lunge','bridge','plank'].indexOf(b.id));
 const DEF={push:1,squat:0,lunge:0,bridge:0,row:1,plank:0};
 const FACTS=[
@@ -375,7 +438,7 @@ function advice(e,l,lv){
  if(top(a))return `<b>Bijna:</b> nog één sessie met ${e.hi} ${e.u} in elke set, daarna ga je een niveau hoger.`;
  return `<b>Doel:</b> +1 ${e.u==='sec'?'tot 5 s':'herhaling'} per set ten opzichte van vorige keer (totaal ${tot(a)} → ${tot(a)+(e.u==='sec'?5*e.sets:e.sets)}), tot ${e.hi} ${e.u} per set.`;
 }
-const lvBtns=(e,sel,attr)=>`<div class="lv" role="group" aria-label="Niveau ${e.n}">${e.lad.map((v,i)=>`<button type="button" ${attr}="${e.id}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Niveau ${i+1}: ${v[0]}">${v[2]}Niv. ${i+1}</button>`).join('')}</div>`;
+const lvBtns=(e,sel,attr)=>`<div class="lv" role="group" aria-label="Niveau ${e.n}">${e.lad.map((v,i)=>`<button type="button" ${attr}="${e.id}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Niveau ${i+1}: ${v[0]}">${v[3]}Niv. ${i+1}</button>`).join('')}</div>`;
 
 let DRAFT={d:'',s:{}};
 function loadDraft(force){const d=$('#dt').value;if(!force&&DRAFT.d===d)return;
