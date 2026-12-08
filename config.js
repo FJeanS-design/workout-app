@@ -1,7 +1,6 @@
-// Vul hier de gegevens van je Supabase-project in
-// (Supabase > Project Settings > API: Project URL en anon public key).
-// De anon key mag publiek staan: de toegang wordt geregeld door de regels in supabase.sql.
+// Supabase-project "Workout App". De anon key mag publiek staan:
+// schrijven kan alleen via functies die de pincode controleren (zie supabase.sql).
 window.WORKOUT_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://jvpcezxkpvutatdulvzt.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2cGNlenhrcHZ1dGF0ZHVsdnp0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTM5NjksImV4cCI6MjExMjMyOTk2OX0.xyC_e7VKaZ5xXMFrHC1IojgGI6CA8SzLwIhqbfoh3dg"
 };

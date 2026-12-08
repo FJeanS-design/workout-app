@@ -69,15 +69,22 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .dlg{background:var(--sf);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-width:520px;width:100%}
 @media(min-width:600px){.ov{align-items:center}.dlg{border-radius:24px}}
 .dlg input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:18px;background:var(--card);margin:12px 0}
-.dlg .row{justify-content:flex-end}
+.dlg .row{justify-content:flex-end}#claim{justify-content:flex-start}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);padding:4px;border-radius:12px;margin:14px 0 6px}
+.seg button{border:0;background:none;min-height:40px;font-size:14px}.seg button[aria-pressed=true]{background:var(--sf);box-shadow:var(--sh)}
+#claim button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dlg .pin{letter-spacing:.5em;text-align:center;font-size:24px;font-weight:800}
 </style>
-<div class="ov" id="ov" hidden><form class="dlg" id="nameForm">
+<div class="ov" id="ov" hidden><form class="dlg" id="nameForm" autocomplete="off">
 <h2 id="ovT">Wie traint er mee?</h2>
-<p class="mut small">Kies een naam, bijvoorbeeld je voornaam. Die naam zien de anderen in de ploeg. Een wachtwoord is niet nodig.</p>
-<label for="nm" class="small">Jouw naam</label>
-<input id="nm" maxlength="24" autocomplete="nickname" required>
-<div id="claim"></div>
-<div class="row" style="margin-top:14px"><button type="button" id="ovX">Annuleren</button><button class="pri" type="submit">Opslaan</button></div>
+<div class="seg" id="seg" role="tablist"><button type="button" data-m="new" aria-pressed="true">Nieuw</button><button type="button" data-m="old" aria-pressed="false">Ik heb al een naam</button></div>
+<div id="mNew"><label for="nm" class="small">Jouw naam</label><input id="nm" maxlength="24" autocomplete="nickname"></div>
+<div id="mOld" hidden><p class="small mut" style="margin:12px 0 6px">Tik op je naam:</p><div class="row" id="claim"></div></div>
+<label for="pin" class="small" id="pinL">Kies een pincode van 4 cijfers</label>
+<input id="pin" class="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="• • • •">
+<p class="small mut" id="pinH" style="margin:0">Met die code log je in op een ander toestel. Zonder code kan niemand anders jouw sessies aanpassen.</p>
+<p class="small" id="ovErr" style="color:var(--acc);margin:8px 0 0" role="alert"></p>
+<div class="row" style="margin-top:14px"><button type="button" id="ovX">Annuleren</button><button class="pri" type="submit" id="ovOk">Starten</button></div>
 </form></div>
 
 <style>
@@ -350,7 +357,7 @@ $('#exlist').onclick=ev=>{const b=ev.target.closest('[data-lv]');if(!b)return;co
  const lv={...cleanLv(me.lv),[b.dataset.lv]:+b.dataset.i};save({name:me.name||'',sessions:clean(me),lv},'Niveau '+(+b.dataset.i+1)+' gekozen');};
 $('#fill').onclick=()=>document.querySelectorAll('#exlist input').forEach(i=>{if(!i.value&&i.placeholder!=='–')i.value=i.placeholder});
 $('#save').onclick=()=>{
- if(db&&ME!=='local'&&!ALL[ME]){askName(true);return}
+ if(SB&&!AUTH){askName(true);return}
  const d=$('#dt').value;if(!okD(d))return;const s={},me=MEd(),lvl={};
  document.querySelectorAll('#exlist input').forEach(i=>{const n=parseInt(i.value,10);if(n>=0&&n<1000){(s[i.dataset.e]=s[i.dataset.e]||[])[+i.dataset.i]=n}});
  for(const k in s){s[k]=s[k].filter(v=>v!=null);lvl[k]=lvOf(me,k)}
@@ -465,14 +472,51 @@ $('#lib').onclick=ev=>{const p=ev.target.closest('[data-pv]');if(p){prevLv[p.dat
  const s=ev.target.closest('[data-set]');if(s){const me=MEd();delete prevLv[s.dataset.set];save({name:me.name||'',sessions:clean(me),lv:{...cleanLv(me.lv),[s.dataset.set]:+s.dataset.i}},'Niveau '+(+s.dataset.i+1)+' gekozen')}};
 $('#facts').innerHTML=FACTS.map(f=>`<div class="fact"><b>${f[0]}</b>${f[1]}<cite>${f[2]}</cite></div>`).join('');
 
+let mode='new',claimId=null;
+function setMode(m){mode=m;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ $('#mNew').hidden=m!=='new';$('#mOld').hidden=m!=='old';$('#ovErr').textContent='';
+ $('#pinL').textContent=m==='new'?'Kies een pincode van 4 cijfers':'Jouw pincode';$('#pinH').hidden=m!=='new';$('#ovOk').textContent=m==='new'?'Starten':'Inloggen';renderClaim()}
 function askName(first){
- $('#ovT').textContent=first&&!ALL[ME]?'Wie traint er mee?':'Naam wijzigen';
- $('#nm').value=ALL[ME]&&ALL[ME].name||'';$('#ov').hidden=false;$('#ovX').hidden=!!first&&!ALL[ME]&&!!db;setTimeout(()=>$('#nm').focus(),50);
+ const logged=!!AUTH;$('#ovErr').textContent='';$('#pin').value='';
+ $('#ovT').textContent=logged?'Naam wijzigen':'Wie traint er mee?';
+ $('#seg').hidden=logged||!SB;$('#nm').value=logged&&ALL[ME]?ALL[ME].name:'';
+ $('#pinL').hidden=!SB;$('#pin').hidden=!SB;$('#pinH').hidden=!SB||logged;
+ if(logged){$('#pinL').textContent='Bevestig met je pincode';$('#mNew').hidden=false;$('#mOld').hidden=true;$('#ovOk').textContent='Opslaan';
+  $('#ovX').textContent='Annuleren';$('#ovX').dataset.out='';}
+ else setMode('new');
+ $('#ov').hidden=false;$('#ovX').hidden=!logged&&!!SB&&first;setTimeout(()=>$('#nm').focus(),50);
+ if(logged){const o=$('#logout');if(!o){const x=document.createElement('button');x.type='button';x.id='logout';x.textContent='Uitloggen';x.onclick=logout;$('#ovX').before(x)}}
+ else{const o=$('#logout');if(o)o.remove()}
 }
+function logout(){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local={name:'',sessions:[],lv:{}};$('#ov').hidden=true;renderAll();askName(true)}
+$('#seg').onclick=ev=>{const b=ev.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
 $('#ovX').onclick=()=>{$('#ov').hidden=true};
 $('#meBtn').onclick=()=>askName(false);
-$('#nameForm').onsubmit=ev=>{ev.preventDefault();const v=$('#nm').value.trim().slice(0,24);if(!v)return;
- const src=ALL[ME]||ALL.local||{};$('#ov').hidden=true;save({name:v,sessions:clean(src),lv:cleanLv(src.lv)},'Welkom, '+v+'!');};
+function renderClaim(){
+ const ids=Object.keys(ALL).filter(id=>id!=='local');
+ $('#claim').innerHTML=ids.length?ids.map(id=>`<button type="button" data-claim="${esc(id)}" aria-pressed="${id===claimId}">${esc(nm(id))}</button>`).join(''):'<span class="small mut">Nog niemand ingeschreven.</span>';
+}
+$('#claim').onclick=ev=>{const b=ev.target.closest('[data-claim]');if(b){claimId=b.dataset.claim;renderClaim();$('#pin').focus()}};
+$('#pin').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
+const err=t=>{$('#ovErr').textContent=t};
+const sbMsg=e=>{const m=String(e&&e.message||e);return m.includes('name_taken')?'Deze naam bestaat al. Kies "Ik heb al een naam" of een andere naam.':m.includes('locked')?'Te veel foute pogingen. Probeer over 10 minuten opnieuw.':m.includes('pin')?'De pincode moet uit 4 cijfers bestaan.':'Er ging iets mis. Controleer je verbinding.'};
+$('#nameForm').onsubmit=async ev=>{ev.preventDefault();err('');
+ const v=$('#nm').value.trim().slice(0,24),pin=$('#pin').value;
+ if(!SB){if(!v)return err('Vul een naam in.');$('#ov').hidden=true;const src=ALL.local;save({name:v,sessions:clean(src),lv:cleanLv(src.lv)},'Welkom, '+v+'!');return}
+ if(!/^\d{4}$/.test(pin))return err('Vul een pincode van 4 cijfers in.');
+ $('#ovOk').disabled=true;
+ try{
+  if(AUTH){const me=MEd();if(!v)return err('Vul een naam in.');
+   const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:pin,p_name:v,p_data:{sessions:clean(me),lv:cleanLv(me.lv)}});
+   if(!ok)return err('Pincode klopt niet.');ALL[ME].name=v;$('#ov').hidden=true;renderAll();flash('Naam gewijzigd');pull();return}
+  if(mode==='new'){if(!v)return err('Vul een naam in.');const src=ALL.local||{};
+   const id=await rpc('create_athlete',{p_name:v,p_pin:pin,p_data:{sessions:clean(src),lv:cleanLv(src.lv)}});
+   setAuth({id,pin});$('#ov').hidden=true;await pull();flash('Welkom, '+v+'!')}
+  else{if(!claimId)return err('Tik eerst op je naam.');
+   const ok=await rpc('login_athlete',{p_id:claimId,p_pin:pin});
+   if(!ok)return err('Pincode klopt niet.');setAuth({id:claimId,pin});$('#ov').hidden=true;await pull();flash('Welkom terug, '+nm(ME)+'!')}
+ }catch(e){err(sbMsg(e))}finally{$('#ovOk').disabled=false}
+};
 
 const views=['vandaag','ploeg','progressie','spiermassa','oefeningen','wetenschap'];
 const view=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'vandaag'};
@@ -485,36 +529,33 @@ function route(){const v=view();
  $('#fab').hidden=v!=='vandaag';renderView();scrollTo(0,0)}
 addEventListener('hashchange',route);
 renderHead();route();
-// ---- Supabase-opslag (geen login: elk toestel krijgt een eigen id) ----
+// ---- Supabase-opslag: naam + pincode van 4 cijfers ----
 const CFG=window.WORKOUT_CONFIG||{};
 const SB=CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY?{url:CFG.SUPABASE_URL.replace(/\/$/,''),key:CFG.SUPABASE_ANON_KEY}:null;
 const hdr=()=>({apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'});
-let myId=null;try{myId=localStorage.getItem('hw-id')}catch(e){}
-if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem('hw-id',myId)}catch(e){}}
-db=SB?{doc:p=>({set:doc=>fetch(SB.url+'/rest/v1/athletes?on_conflict=id',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:p.split('/')[1],name:doc.name,data:{sessions:doc.sessions,lv:doc.lv},updated_at:new Date().toISOString()})}).then(r=>{if(!r.ok)throw new Error(r.status)})})}:null;
+async function rpc(fn,args){const r=await fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(args)});
+ const t=await r.text();if(!r.ok){let m=t;try{const j=JSON.parse(t);m=(j.message||'')+' '+(j.hint||'')}catch(e){}throw new Error(m)}return t?JSON.parse(t):null}
+var AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('hw-auth')||'null')}catch(e){}
+function setAuth(a){AUTH=a;ME=a.id;VIEW=a.id;try{localStorage.setItem('hw-auth',JSON.stringify(a))}catch(e){}delete ALL.local}
+if(SB&&AUTH&&AUTH.id){ME=AUTH.id;VIEW=ME}
+db=SB?{doc:()=>({set:async doc=>{if(!AUTH)throw new Error('auth');
+ const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:AUTH.pin,p_name:doc.name||nm(ME),p_data:{sessions:doc.sessions,lv:doc.lv}});
+ if(!ok){logout();throw new Error('pin')}}})}:null;
 async function pull(){
  if(!SB)return;
  try{
-  const r=await fetch(SB.url+'/rest/v1/athletes?select=id,name,data,updated_at',{headers:hdr()});if(!r.ok)throw new Error(r.status);
+  const r=await fetch(SB.url+'/rest/v1/athletes?select=id,name,data,updated_at&order=name',{headers:hdr()});if(!r.ok)throw new Error(r.status);
   const rows=await r.json(),fresh={};
   rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),u:Date.parse(v.updated_at)||0}});
-  const keepLocal=ALL.local;ALL=fresh;if(!ALL[ME])ALL.local=keepLocal;
-  if(!ready){ready=true;if(!ALL[ME])askName(true)}
-  $('#store').textContent='Gedeeld logboek: iedereen met de link ziet de namen en sessies van de ploeg.';
-  const typing=document.activeElement&&document.activeElement.matches('#exlist input,#nm');
-  renderHead();if(!(typing&&view()==='vandaag'))renderView();renderClaim();
- }catch(e){$('#store').textContent='Kon de ploeg niet laden. Wat je opslaat, blijft op dit toestel.'}
+  const keepLocal=ALL.local;ALL=fresh;if(!AUTH&&keepLocal)ALL.local=keepLocal;
+  if(AUTH&&!ALL[AUTH.id]){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local=keepLocal||{name:'',sessions:[],lv:{}}}
+  if(!ready){ready=true;if(!AUTH)askName(true)}
+  $('#store').textContent='Gedeeld logboek: iedereen in de app ziet namen en sessies. Alleen jij kunt jouw sessies aanpassen, met je pincode.';
+  const typing=document.activeElement&&document.activeElement.matches('#exlist input,#nm,#pin');
+  renderHead();if(!(typing&&view()==='vandaag'))renderView();if(!$('#ov').hidden)renderClaim();
+ }catch(e){$('#store').textContent='Kon de ploeg niet laden. Controleer je verbinding.'}
 }
-// Op een nieuw toestel: kies je bestaande naam om verder te gaan
-function renderClaim(){
- const box=$('#claim');if(!box)return;
- const ids=Object.keys(ALL).filter(id=>id!=='local'&&id!==ME);
- box.innerHTML=ids.length&&!ALL[ME]?'<p class="small mut" style="margin:14px 0 6px">Al eerder getraind op een ander toestel? Tik op je naam:</p><div class="row">'+ids.map(id=>`<button type="button" data-claim="${esc(id)}">${esc(nm(id))}</button>`).join('')+'</div>':'';
-}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-claim]');if(!b)return;
- ME=b.dataset.claim;VIEW=ME;try{localStorage.setItem('hw-id',ME)}catch(e){}
- delete ALL.local;$('#ov').hidden=true;renderAll();flash('Welkom terug, '+nm(ME)+'!')});
-if(SB){ME=myId;VIEW=ME;$('#store').textContent='Verbinden met de ploeg…';pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+if(SB){$('#store').textContent='Verbinden met de ploeg…';pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
 else{$('#store').textContent='Nog geen database ingesteld: je logboek blijft op dit toestel.';if(!clean(ALL.local).length&&!ALL.local.name)askName(true)}
 }
 </script>
