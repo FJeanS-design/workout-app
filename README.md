@@ -24,3 +24,12 @@ Inloggen gaat met een naam en een pincode van 4 cijfers. Iedereen in de app ziet
 - **Muziek**: knoppen voor Spotify en Apple Music. Vul `SPOTIFY_CLIENT_ID` in `config.js` in om te tonen wat er speelt (Spotify-app met redirect URI `https://fjeans-design.github.io/workout-app/`).
 - **10 programma's** (`templates.js`): Torso Turbo, Abs & Arms Avenue, Back on Track, Desk Detox, Leg Legacy, Total Body Titan, Core Club, HIIT & Run, Cardio Cruise, Rotator Rescue. Met keuze voor duur, pittigheid en materiaal, sessie A/B voor variatie, een tabblad Spiergroepen (2D-anatomie met origo en insertie, `anatomy.js`) en een tabblad Evidentie.
 - **Favorieten**: hartjes op oefeningen geven gelijkaardige oefeningen en programma's met je favorieten.
+
+## Workout buddies en meldingen
+- **Buddies-tab**: feed met sessies, persoonlijke records en teamrecords, afgeleid uit de gedeelde sessies (met tijdstip vanaf nu). Uit te zetten in Instellingen.
+- **Progressie**: tabellen voor de klassiekers (vandaag/week/maand/beste set/ooit), sets per spiergroep per week (6 weken) en team-highscores.
+- **Pushmeldingen** (`sw.js` + Supabase edge function `push` in `supabase/functions/push`):
+  - dagelijkse herinnering op gekozen dagen en uur, alleen als je die dag nog niet trainde (pg_cron, elk kwartier);
+  - meldingen bij records of sessies van buddies (trigger op tabel `events`, gevuld via RPC `post_event` met pincode).
+  - Op iPhone werken meldingen alleen als de app via Safari op het beginscherm staat (iOS 16.4+).
+- VAPID-sleutels en de functiesleutel staan in de privétabel `app_secrets` (niet in deze repo).
