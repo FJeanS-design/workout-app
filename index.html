@@ -29,7 +29,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;position:fixed;inset:0;height:auto;width:100%}
 .sc{flex:1;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:800}h2{font-size:clamp(24px,5vw,30px)}h3{font-size:18px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -48,11 +48,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 
 <style>
 .appbar{flex:none;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
-.appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{display:flex;align-items:center;font-size:inherit}
 .wm{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1}
-.w1{font-family:Archivo,"DM Sans",sans-serif;font-size:24px;font-weight:800;letter-spacing:-.035em;font-style:italic;color:#fff}.w1 .dot{color:#EFD3C5}
-.db{width:100%;height:8px;margin-top:5px;fill:none;stroke:#EFD3C5;stroke-width:1;vector-effect:non-scaling-stroke}
+.w1{display:block;white-space:nowrap;font-family:Archivo,"DM Sans",sans-serif;font-size:24px;font-weight:800;letter-spacing:-.035em;font-style:italic;color:#fff;-webkit-font-smoothing:antialiased;font-synthesis:none;padding-right:.06em}.w1 .wdot{color:#EFD3C5;margin:0 .01em}
+.db{display:block;width:100%;height:8px;margin-top:4px;overflow:visible;fill:none;stroke:#EFD3C5;stroke-width:1;vector-effect:non-scaling-stroke}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
 .tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
 main{padding-bottom:28px}
 </style>
-<header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><span class="wm"><span class="w1">daily<span class="dot">.</span>workout</span><svg class="db" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><line x1="5" y1="5" x2="155" y2="5"/><rect x="1" y="1" width="2.4" height="8" rx="1"/><rect x="4.4" y="2.5" width="1.6" height="5" rx=".6"/><rect x="156.6" y="1" width="2.4" height="8" rx="1"/><rect x="154" y="2.5" width="1.6" height="5" rx=".6"/></svg></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
+<header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><span class="wm"><span class="w1">daily<span class="wdot">.</span>workout</span><svg class="db" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><line x1="5" y1="5" x2="155" y2="5"/><rect x="1" y="1" width="2.4" height="8" rx="1"/><rect x="4.4" y="2.5" width="1.6" height="5" rx=".6"/><rect x="156.6" y="1" width="2.4" height="8" rx="1"/><rect x="154" y="2.5" width="1.6" height="5" rx=".6"/></svg></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
 <nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
 <a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
 <a href="#plannen"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6M9 10h6M9 14h6M9 18h3"/></svg>Plannen</a>
