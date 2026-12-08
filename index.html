@@ -16,6 +16,7 @@
 <script src="library.js"></script>
 <script src="anatomy.js"></script>
 <script src="templates.js"></script>
+<script src="evidence.js"></script>
 <title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:opsz,wght@9..144,300..500&display=swap" rel="stylesheet">
@@ -66,7 +67,7 @@ main{padding-bottom:28px}
 <a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
 <a href="#plannen"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6M9 10h6M9 14h6M9 18h3"/></svg>Plannen</a>
 <a href="#buddies"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg><span class="tbl">Buddies<i class="bdot" id="bdot" hidden></i></span></a>
-<a href="#progressie"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,7"/><polyline points="15,7 21,7 21,13"/></svg>Progressie</a>
+<a href="#lab"><svg viewBox="0 0 24 24"><polyline points="2,12 6,12 9,5 13,19 16,10 18,12 22,12"/></svg>Lab</a>
 
 <a href="#oefeningen"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Oefenen</a>
 <a href="#wetenschap"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/></svg>Weetjes</a>
@@ -199,8 +200,24 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .del{min-height:34px;padding:0 10px;font-size:13px}
 .lg{display:inline-flex;align-items:center;gap:5px;margin-right:10px}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
 </style>
-<section class="v" id="v-progressie">
-<div class="row" style="justify-content:space-between"><h2>Progressie</h2><a class="lnk" href="#spiermassa">Spieren en volume →</a><select id="pick" aria-label="Van wie"></select></div>
+<style>
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rg{background:var(--sf);border-radius:22px;padding:16px 12px 14px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.rg svg{width:96px;height:96px}.rgv{position:absolute;left:50%;top:16px;width:96px;height:96px;margin-left:-48px;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif}.rgl{margin-top:8px}.rgv b{font-size:22px;font-weight:400}.rgv span{font-size:12px;color:var(--mut)}
+.rgl b{display:block;font-weight:500;font-size:14px;line-height:1.2}.rgl span{font-size:12px;color:var(--mut);line-height:1.25;display:block;margin-top:2px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.mini div{background:var(--sf);border-radius:16px;padding:10px 8px;box-shadow:0 0 0 1px var(--line);text-align:center}
+.mini span{display:block;font-size:11.5px;color:var(--mut)}.mini b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:20px;margin:2px 0}.mini small{font-size:10.5px;color:var(--mut)}
+.bars{width:100%;height:auto;color:var(--ink);display:block}
+.act{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.act:last-child{border:0}.aico{font-size:22px;text-align:center}.act b{display:block;font-weight:500}
+.filebtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--sf);font-weight:500;cursor:pointer;font-size:15px}
+.actt{display:flex!important;flex-wrap:wrap;gap:8px}.actt .opt{min-height:42px;padding:0 14px;width:auto;border-radius:999px}.actt .opt b{font-size:14px;font-weight:500}
+</style>
+<section class="v" id="v-lab">
+<div class="row" style="justify-content:space-between"><h2>Lab</h2><select id="pick" aria-label="Van wie"></select></div>
+<div id="labTop" style="margin-top:12px"></div>
+<div class="box"><h3>Minuten per week</h3><div id="labBars" style="margin-top:10px"></div></div>
+<div class="box"><h3>Sport en activiteiten</h3><div id="labActs" style="margin-top:8px"></div></div>
+<div class="box"><h3>Check-ins na je sessie</h3><div class="scroll"><table id="labCk" class="tight"></table></div></div>
+<div class="row" style="justify-content:space-between;margin-top:26px"><h3>Progressie</h3><a class="lnk" href="#spiermassa">Spieren en volume →</a></div>
 <div class="chips" id="chips"></div>
 <div class="box" style="margin-top:4px"><div class="tip" id="advice" style="margin-top:0"></div>
 <div class="fig" style="margin-top:12px"><svg id="ch" role="img" aria-label="Grafiek van totaal per sessie"></svg></div>
@@ -220,7 +237,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .big{font-size:clamp(32px,8vw,46px);font-weight:800;line-height:1;margin-top:8px}
 </style>
 <section class="v" id="v-spiermassa">
-<a class="lnk" href="#progressie">← Progressie</a>
+<a class="lnk" href="#lab">← Lab</a>
 <div class="row" style="justify-content:space-between"><h2>Wat doet het met de spieren?</h2><select id="pick2" aria-label="Van wie"></select></div>
 <div class="box"><h3>Sets per spiergroep, laatste 7 dagen</h3>
 <p class="small mut" style="margin:4px 0 6px">Een hoofdspier telt als 1 set, een meewerkende spier als ½ set (fractionele telling, Pelland e.a., 2024, preprint). De oranje lijn staat op 10 sets per week. Vanaf dat volume zie je gemiddeld meer spiergroei (Schoenfeld e.a., 2017).</p>
@@ -288,6 +305,13 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .rest .cd{font-size:84px;font-weight:800;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
 .rest .pic{width:min(70%,240px);margin-top:10px}
 .sum{width:100%;margin-top:12px;text-align:left}
+.cks{width:100%;text-align:left;margin-top:14px;display:grid;gap:12px}.ck{background:var(--sf);border-radius:18px;padding:12px;box-shadow:0 0 0 1px var(--line)}
+.ckh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}.ckh span{color:var(--mut);font-size:13px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin-top:8px}.scale button{min-height:36px;padding:0;border-radius:10px;font-size:13px;border:1px solid var(--line);background:var(--card)}
+.scale button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.vit{background:var(--sf);border-radius:18px;padding:12px;box-shadow:0 0 0 1px var(--line)}.vit summary{cursor:pointer;font-size:15px;font-weight:500}
+.vgrid{display:grid;gap:10px;margin-top:10px}.vgrid label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;gap:2px 8px}.vgrid small{grid-column:2;text-align:right;color:var(--mut);font-size:12px}
+.vgrid span{display:flex;align-items:center;gap:4px}.vgrid input{width:62px;height:40px;margin:0;padding:0 6px;text-align:center;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:none}
 .sv{min-height:48px;min-width:58px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:18px;font-weight:600}.sv.ph{color:var(--mut);font-weight:400}
 .sets .sl{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
 </style>
@@ -579,6 +603,8 @@ EX.forEach(e=>e.lad.forEach((v,i)=>{const s=LAD[e.id][i];v[2]=fig(s,true);v[3]=f
 EX.sort((a,b)=>['push','squat','row','lunge','bridge','plank'].indexOf(a.id)-['push','squat','row','lunge','bridge','plank'].indexOf(b.id));
 const DEF={push:1,squat:0,lunge:0,bridge:0,row:1,plank:0};
 const FACTS=[
+['Een uur per week maakt verschil','30 tot 60 minuten krachttraining per week hing samen met 10–20% minder kans op vroegtijdig overlijden, hart- en vaatziekten en kanker.','Momma e.a., 2022'],
+['Sterker in je hoofd','Krachttraining verminderde depressieve klachten duidelijk, ook als je weinig kracht wint.','Gordon e.a., 2018'],
 ['Push-ups doen niet onder voor de bankdrukbank','Bij vergelijkbare inspanning gaven push-ups en bankdrukken evenveel spier- en krachtwinst in de borst.','Kikuchi & Nakazato, 2017; Calatayud e.a., 2015'],
 ['Licht gewicht werkt, als je dicht bij falen komt','Sets met lichte belasting tot falen gaven vergelijkbare hypertrofie als zware sets.','Schoenfeld e.a., 2015; Morton e.a., 2016'],
 ['…maar niet eindeloos licht','Bij zeer lichte belasting (±20% 1RM) was de groei kleiner. Vuistregel in deze app: haal je ruim meer dan 25–30 herhalingen per set, ga dan een niveau hoger.','Lasevicius e.a., 2018'],
@@ -599,7 +625,12 @@ let ALL={},ME='local',VIEW='local',db=null,ready=false,writing=Promise.resolve()
 const seed=(local&&local.u>(embedded.u||0))?local:embedded;
 const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
 const cleanLv=o=>{const r={};if(o&&typeof o==='object')for(const k in o){const v=o[k];if(/^[a-z_0-9]{2,20}$/.test(k)&&Number.isInteger(v)&&v>=0&&v<10)r[k]=v}return r};
-const clean=a=>(Array.isArray(a&&a.sessions)?a.sessions:[]).filter(s=>s&&okD(s.d)&&s.s&&typeof s.s==='object').map(s=>({d:s.d,s:s.s,l:cleanLv(s.l),p:typeof s.p==='string'?s.p.slice(0,20):'og',dn:Math.max(0,Math.min(6,+s.dn||0)),...(Number.isFinite(s.t)&&s.t>0?{t:Math.round(s.t)}:{})}));
+const XR={rpe:[0,10],pain:[0,10],sys:[70,250],dia:[40,150],hr:[30,220],rr:[4,60],min:[1,300]};
+const cleanX=x=>{const r={};if(x&&typeof x==='object')for(const k in XR){const v=Number(x[k]);if(x[k]!==''&&x[k]!=null&&Number.isFinite(v)&&v>=XR[k][0]&&v<=XR[k][1])r[k]=Math.round(v)}return Object.keys(r).length?r:null};
+const ATYPES={run:['Lopen','v'],walk:['Wandelen','m'],bike:['Fietsen','m'],swim:['Zwemmen','v'],team:['Teamsport','v'],racket:['Racketsport','v'],hike:['Wandeltocht','m'],other:['Andere','m']};
+const cleanActs=a=>(Array.isArray(a)?a:[]).filter(x=>x&&okD(x.d)&&ATYPES[x.type]&&+x.min>0&&+x.min<=1440).slice(-500).map(x=>({id:String(x.id||'').slice(0,40)||('a'+Math.random().toString(36).slice(2,9)),d:x.d,type:x.type,min:Math.round(+x.min),...(+x.km>0&&+x.km<1000?{km:Math.round(+x.km*100)/100}:{}),...(+x.hr>=30&&+x.hr<=230?{hr:Math.round(+x.hr)}:{}),int:x.int==='v'?'v':'m',src:['hand','gpx','tcx','fit','strava'].includes(x.src)?x.src:'hand'}));
+const payload=d=>({sessions:clean(d),lv:cleanLv(d.lv),programs:d.programs||[],likes:d.likes||[],acts:cleanActs(d.acts)});
+const clean=a=>(Array.isArray(a&&a.sessions)?a.sessions:[]).filter(s=>s&&okD(s.d)&&s.s&&typeof s.s==='object').map(s=>({d:s.d,s:s.s,l:cleanLv(s.l),p:typeof s.p==='string'?s.p.slice(0,20):'og',dn:Math.max(0,Math.min(6,+s.dn||0)),...(Number.isFinite(s.t)&&s.t>0?{t:Math.round(s.t)}:{}),...(cleanX(s.x)?{x:cleanX(s.x)}:{})}));
 ALL.local={name:'',sessions:clean(seed),lv:cleanLv(seed&&seed.lv),programs:[]};
 window.__seedProgs=seed&&seed.programs;
 const MEd=()=>ALL[ME]||{name:'',sessions:[],lv:{},programs:[]};
@@ -655,8 +686,8 @@ const dKey=()=>pidOf()+':'+dnOf();
 const sameS=(x,d,p,dn)=>x.d===d&&(x.p||'og')===p&&(x.dn||0)===dn;
 function loadDraft(force){const d=$('#dt').value,k=dKey();if(!force&&DRAFT.d===d&&DRAFT.k===k&&DRAFT.w===ME)return;
  let saved=null;try{const x=JSON.parse(localStorage.getItem('hw-draft')||'null');if(x&&x.d===d&&x.who===ME&&(x.k||'og:0')===k)saved=x}catch(e){}
- const ex=clean(MEd()).find(s=>sameS(s,d,pidOf(),dnOf()));DRAFT={d,k,w:ME,s:saved?saved.s:(ex?JSON.parse(JSON.stringify(ex.s)):{}),dirty:!!saved}}
-function keepDraft(){DRAFT.dirty=true;try{localStorage.setItem('hw-draft',JSON.stringify({d:DRAFT.d,k:DRAFT.k,s:DRAFT.s,who:ME}))}catch(e){}}
+ const ex=clean(MEd()).find(s=>sameS(s,d,pidOf(),dnOf()));DRAFT={d,k,w:ME,s:saved?saved.s:(ex?JSON.parse(JSON.stringify(ex.s)):{}),x:saved?saved.x:(ex&&ex.x?{...ex.x}:undefined),t0:saved?saved.t0:undefined,dirty:!!saved}}
+function keepDraft(){DRAFT.dirty=true;try{localStorage.setItem('hw-draft',JSON.stringify({d:DRAFT.d,k:DRAFT.k,s:DRAFT.s,x:DRAFT.x,t0:DRAFT.t0,who:ME}))}catch(e){}}
 const prevOf=(id,d)=>{const p=sortS(clean(MEd())).filter(s=>s.d<d&&Array.isArray(s.s[id])&&s.s[id].length);return p[p.length-1]};
 function renderPsel(){
  const ps=MEd().programs||[],P=curProg();
@@ -689,7 +720,7 @@ function saveDraft(){
  const d=DRAFT.d;if(!okD(d))return;const s={},lvl={},items=curItems(),pid=pidOf(),dn=dnOf();
  for(const k in DRAFT.s){const a=(DRAFT.s[k]||[]).filter(v=>v!=null&&v>=0&&v<1000).map(Number);const it=items.find(x=>x.id===k);if(a.length){s[k]=a;lvl[k]=it?it.lv:0}}
  if(!Object.keys(s).length){flash('Nog geen sets ingevuld');return}
- const all0=clean(MEd()),old=all0.find(x=>sameS(x,d,pid,dn)),l=all0.filter(x=>!sameS(x,d,pid,dn)),ns={d,s,l:lvl,p:pid,dn,t:Date.now()};l.push(ns);
+ const all0=clean(MEd()),old=all0.find(x=>sameS(x,d,pid,dn)),l=all0.filter(x=>!sameS(x,d,pid,dn)),ns={d,s,l:lvl,p:pid,dn,t:Date.now()};if(DRAFT.t0&&!(DRAFT.x&&DRAFT.x.min)){const m=Math.round((Date.now()-DRAFT.t0)/6e4);if(m>=1&&m<=300){DRAFT.x=DRAFT.x||{};DRAFT.x.min=m}}const xx=cleanX(DRAFT.x);if(xx)ns.x=xx;l.push(ns);
  DRAFT.dirty=false;try{localStorage.removeItem('hw-draft')}catch(e){}
  save({sessions:sortS(l)},'Opgeslagen ✓ '+nl(d)+' afgevinkt');
  announce(ns,!old);
@@ -700,7 +731,7 @@ $('#save').onclick=saveDraft;
 const STEPS=()=>{const r=[],it=curItems(),mx=Math.max(0,...it.map(e=>e.sets));for(let k=0;k<mx;k++)it.forEach(e=>{if(k<e.sets)r.push({e,i:k,round:k})});return r};
 let PI=0,buf='',sw=null,swStart=0,restT=null,REST=30;
 try{REST=+localStorage.getItem('hw-rest')||30}catch(e){}
-function openPlayer(i){if(SB&&!AUTH){askName(true);return}loadDraft();const st=STEPS();if(!st.length){flash('Deze dag heeft nog geen oefeningen');return}
+function openPlayer(i){if(SB&&!AUTH){askName(true);return}loadDraft();if(!DRAFT.t0){DRAFT.t0=Date.now()}const st=STEPS();if(!st.length){flash('Deze dag heeft nog geen oefeningen');return}
  const P=curProg();if(P&&!localStorage.getItem('hw-rest-set'))REST=P.rest;
  if(i==null||i<0){i=st.findIndex(s=>!(DRAFT.s[s.e.id]&&DRAFT.s[s.e.id][s.i]!=null));if(i<0)i=st.length}
  $('#pl').hidden=false;INTAUTO=false;renderMusic();showStep(i)}
@@ -739,17 +770,28 @@ function showRest(nx){const st=STEPS(),n=st[nx];PI=nx;phdr();let left=REST;
  <div class="row" style="justify-content:center;margin-top:14px"><button id="add">+15 s</button><button class="pri" id="go">Start nu</button></div></div>`;
  $('#go').onclick=()=>showStep(nx);$('#add').onclick=()=>{left+=15;$('#cd').textContent=left};
  restT=setInterval(()=>{left--;const c=$('#cd');if(c)c.textContent=Math.max(0,left);if(left<=0){try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}showStep(nx)}},1000)}
+const RPEL=['Rust','Heel licht','Licht','Matig','Wat zwaar','Zwaar','Zwaar','Heel zwaar','Heel zwaar','Heel zwaar','Maximaal'];
+function checkHTML(){const x=DRAFT.x||{},sc=(k,lab)=>`<div class="ck"><div class="ckh"><b>${lab}</b><span id="${k}L">${x[k]!=null?(k==='rpe'?x[k]+' · '+RPEL[x[k]]:x[k]+'/10'):''}</span></div><div class="scale" data-ck="${k}">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" aria-pressed="${x[k]===n}">${n}</button>`).join('')}</div></div>`;
+ return `<div class="cks">${sc('rpe','Hoe zwaar was het?')}${sc('pain','Pijn')}
+ <details class="vit"${x.sys||x.hr||x.rr?' open':''}><summary>Bloeddruk, hartslag en ademhaling</summary><div class="vgrid">
+ <label>Bloeddruk<span><input inputmode="numeric" data-v="sys" placeholder="120" value="${x.sys||''}"> / <input inputmode="numeric" data-v="dia" placeholder="80" value="${x.dia||''}"></span><small>mmHg</small></label>
+ <label>Hartslag in rust<span><input inputmode="numeric" data-v="hr" placeholder="60" value="${x.hr||''}"></span><small>slagen/min</small></label>
+ <label>Ademhaling in rust<span><input inputmode="numeric" data-v="rr" placeholder="14" value="${x.rr||''}"></span><small>per min</small></label></div></details></div>`}
+function wireCheck(){const b=$('#plBody');b.querySelectorAll('[data-ck]').forEach(g=>g.onclick=ev=>{const t=ev.target.closest('[data-n]');if(!t)return;const k=g.dataset.ck,n=+t.dataset.n;DRAFT.x=DRAFT.x||{};DRAFT.x[k]=n;keepDraft();
+  g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===t));$('#'+k+'L').textContent=k==='rpe'?n+' · '+RPEL[n]:n+'/10'});
+ b.querySelectorAll('[data-v]').forEach(i=>i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,3);DRAFT.x=DRAFT.x||{};DRAFT.x[i.dataset.v]=i.value;keepDraft()})}
 function showSummary(){phdr();const its=curItems(),rows=its.map(e=>{const v=(DRAFT.s[e.id]||[]).filter(x=>x!=null);return `<tr><td>${esc(e.n)}</td><td class="n">${v.length}/${e.sets}</td><td class="n">${v.length?v.join(' · '):'–'}</td></tr>`}).join('');
  const n=Object.values(DRAFT.s).reduce((a,x)=>a+(x||[]).filter(v=>v!=null).length,0);
  $('#plBody').innerHTML=`<div class="plb"><svg viewBox="0 0 60 60" width="64" height="64" style="margin-top:10px" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="var(--bt)" stroke-width="1.5"/><polyline points="19,31 27,39 42,22" fill="none" stroke="var(--bt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="margin-top:8px">Workout klaar</h2><p class="mut" style="margin:6px 0 0">${n} van ${STEPS().length} sets gedaan.</p>
  <table class="sum"><tbody>${rows}</tbody></table>
+ ${checkHTML()}
  <div class="row" style="justify-content:center;margin:18px 0"><button id="edit">Aanpassen</button><button class="pri" id="fin">✓ Opslaan en afvinken</button></div></div>`;
- $('#edit').onclick=()=>showStep(0);$('#fin').onclick=()=>{saveDraft();closePlayer()};
+ wireCheck();$('#edit').onclick=()=>showStep(0);$('#fin').onclick=()=>{saveDraft();closePlayer()};
 }
 let mt;
 function flash(t){$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',3500)}
 function save(part,ok){
- const me=MEd(),doc={name:me.name||'',sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],likes:me.likes||[],...part};
+ const me=MEd(),doc={name:me.name||'',sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],likes:me.likes||[],acts:cleanActs(me.acts),...part};
  doc.u=Date.now();ALL[ME]=doc;
  try{localStorage.setItem('hw-log',JSON.stringify(doc))}catch(e){}
  renderAll();
@@ -771,7 +813,7 @@ function renderBoard(){
  lineChart($('#cmp'),ser,'Totaal '+e.u+' per sessie','cmp');
  $('#legend').innerHTML=ser.filter(s=>s.pts.length).map(s=>`<span class="lg"><i style="background:${s.c}"></i>${esc(s.name)}</span>`).join('');
 }
-$('#board').onclick=ev=>{const b=ev.target.closest('[data-a]');if(b){VIEW=b.dataset.a;location.hash='progressie'}};
+$('#board').onclick=ev=>{const b=ev.target.closest('[data-a]');if(b){VIEW=b.dataset.a;location.hash='lab'}};
 $('#cchips').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b){ccur=b.dataset.c;renderBoard()}};
 
 const obs={};
@@ -1047,7 +1089,7 @@ $('#fch').innerHTML='<option value="0">Alle moeilijkheden</option>'+[1,2,3,4,5].
 $('#feq').onchange=e=>{XF.eq=e.target.value;renderX()};$('#fch').onchange=e=>{XF.ch=+e.target.value;renderX()};
 $('#fdom').onclick=ev=>{const b=ev.target.closest('[data-fd]');if(b){XF.dom=b.dataset.fd;renderX()}};
 $('#xg').onclick=ev=>{const b=ev.target.closest('[data-x]');if(b)openX(b.dataset.x,0)};
-const TIER={A:'Groeistudie of RCT',B:'EMG- of biomechanisch onderzoek',C:'Biomechanische redenering'};
+const TIER={A:'Groeistudie of RCT',B:'EMG- of biomechanisch onderzoek',C:'Biomechanische redenering',O:'Bevolkingsonderzoek'};
 let XC={tab:'ev'};
 function evOf(e){const out=[{t:e.tier,x:e.ev,c:e.cite}];(window.WEVX?WEVX(e):[]).forEach(x=>{if(!out.some(o=>o.x===x.x))out.push(x)});return out}
 function openX(id,vi,keepFlip){const e=LBY[id];if(!e)return;vi=vi||0;const v=e.v[Math.min(vi,e.v.length-1)],ps=MEd().programs||[];
@@ -1236,10 +1278,10 @@ $('#nameForm').onsubmit=async ev=>{ev.preventDefault();err('');
  $('#ovOk').disabled=true;
  try{
   if(AUTH){const me=MEd();if(!v)return err('Vul een naam in.');
-   const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:pin,p_name:v,p_data:{sessions:clean(me),lv:cleanLv(me.lv),programs:me.programs||[],likes:me.likes||[]}});
+   const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:pin,p_name:v,p_data:payload(me)});
    if(!ok)return err('Pincode klopt niet.');ALL[ME].name=v;$('#ov').hidden=true;renderAll();flash('Naam gewijzigd');pull();return}
   if(mode==='new'){if(!v)return err('Vul een naam in.');const src=ALL.local||{};
-   const id=await rpc('create_athlete',{p_name:v,p_pin:pin,p_data:{sessions:clean(src),lv:cleanLv(src.lv),programs:src.programs||[],likes:src.likes||[]}});
+   const id=await rpc('create_athlete',{p_name:v,p_pin:pin,p_data:payload(src)});
    setAuth({id,pin});$('#ov').hidden=true;await pull();flash('Welkom, '+v+'!')}
   else{if(!claimId)return err('Tik eerst op je naam.');
    const ok=await rpc('login_athlete',{p_id:claimId,p_pin:pin});
@@ -1342,14 +1384,101 @@ $('#sOut').onclick=async()=>{await disablePush();$('#sov').hidden=true;logout()}
 $('#sOk').onclick=()=>{$('#sov').hidden=true;if(NP.on){clearTimeout(syncT);syncPush()}};
 $('#sov').onclick=ev=>{if(ev.target.id==='sov')$('#sOk').click()};
 
-const views=['vandaag','plannen','buddies','progressie','spiermassa','oefeningen','wetenschap'];
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg'?'buddies':views.includes(h)?h:'vandaag'};
+// ---- Lab: fitheid, activiteiten en metingen ----
+const wkStart=k=>{const d=pd(monday(new Date()));d.setDate(d.getDate()-7*k);return iso(d)};
+function labWeeks(doc,n){const acts=cleanActs(doc.acts),l=clean(doc),W=[];
+ for(let k=n-1;k>=0;k--){const a=wkStart(k),b=iso(new Date(pd(a).getTime()+6*864e5));
+  const A=acts.filter(x=>x.d>=a&&x.d<=b),S=l.filter(s=>s.d>=a&&s.d<=b);
+  const mod=A.reduce((t,x)=>t+(x.int==='v'?2:1)*x.min,0),cardio=A.reduce((t,x)=>t+x.min,0);
+  const str=S.reduce((t,s)=>t+((s.x&&s.x.min)||30),0);
+  W.push({a,mod,cardio,str,days:new Set(S.map(s=>s.d)).size,n:S.length})}
+ return W}
+function ring(v,max,lab,sub,col){const p=Math.max(0,Math.min(1,v/max)),r=34,c=2*Math.PI*r;
+ return `<div class="rg"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}" fill="none" stroke="var(--card)" stroke-width="7"/>${p>0?`<circle cx="40" cy="40" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/>`:''}</svg><div class="rgv"><b>${v}</b><span>/${max}</span></div><div class="rgl"><b>${lab}</b><span>${sub}</span></div></div>`}
+function bars(W){const mx=Math.max(150,...W.map(w=>w.mod+w.str)),H=110;
+ return `<svg viewBox="0 0 ${W.length*40} ${H+22}" class="bars" aria-label="Minuten per week">${W.map((w,i)=>{const h1=w.str/mx*H,h2=w.mod/mx*H,x=i*40+8;
+  return `<rect x="${x}" y="${H-h1}" width="24" height="${h1}" rx="5" fill="var(--blue)"/><rect x="${x}" y="${H-h1-h2}" width="24" height="${h2}" rx="5" fill="#8FC7A4"/><text x="${x+12}" y="${H+15}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">${pd(w.a).getDate()}/${pd(w.a).getMonth()+1}</text>`}).join('')}<line x1="0" x2="${W.length*40}" y1="${H-150/mx*H}" y2="${H-150/mx*H}" stroke="#B86F5A" stroke-dasharray="3 3" stroke-width="1"/></svg>
+ <div class="row small mut" style="gap:14px;margin-top:4px"><span class="lg"><i style="background:var(--blue)"></i>Kracht</span><span class="lg"><i style="background:#8FC7A4"></i>Cardio</span><span class="lg"><i style="background:#B86F5A;height:2px;border-radius:0"></i>150 min</span></div>`}
+function renderLab(){const doc=ALL[VIEW]||{},mine=VIEW===ME,W=labWeeks(doc,8),cur=W[W.length-1],l=sortS(clean(doc));
+ const xs=l.filter(s=>s.x),last=k=>{const s=[...xs].reverse().find(s=>s.x[k]!=null);return s?s.x[k]:null};
+ const avg=(k,n)=>{const v=xs.slice(-n).map(s=>s.x[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null};
+ const bp=last('sys')?`${last('sys')}/${last('dia')||'–'}`:'–',f=v=>v==null?'–':String(v).replace('.',',');
+ $('#labTop').innerHTML=`<div class="rings">${ring(cur.mod,150,'Beweegminuten','deze week','#8FC7A4')}${ring(cur.days,2,'Krachtdagen','deze week','var(--blue)')}</div>
+ <div class="mini">${[['RPE',f(avg('rpe',5)),'gem. laatste 5'],['Pijn',f(avg('pain',5)),'gem. laatste 5'],['Bloeddruk',bp,'mmHg'],['Rusthartslag',f(last('hr')),'slagen/min']].map(k=>`<div><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>`;
+ $('#labBars').innerHTML=bars(W);
+ const acts=cleanActs(doc.acts).sort((a,b)=>a.d<b.d?1:-1).slice(0,12);
+ $('#labActs').innerHTML=(mine?`<div class="row" style="gap:8px;margin:4px 0 8px"><button class="pri" data-act="new">＋ Activiteit</button><label class="filebtn">Bestand importeren<input type="file" id="actFile" accept=".gpx,.tcx,.fit" hidden></label>${stravaId()?`<button data-act="strava">${STRAVA_ON()?'Strava synchroniseren':'Koppel Strava'}</button>`:''}</div>`:'')+
+  (acts.length?acts.map(a=>`<div class="act"><span class="aico">${({run:'🏃',walk:'🚶',bike:'🚴',swim:'🏊',team:'⚽',racket:'🎾',hike:'🥾',other:'✨'})[a.type]}</span><div><b>${ATYPES[a.type][0]}</b><span class="small mut">${nl(a.d)} · ${a.min} min${a.km?' · '+String(a.km).replace('.',',')+' km':''}${a.hr?' · '+a.hr+' bpm':''}${a.int==='v'?' · intensief':''}</span></div>${mine?`<button class="del" data-adel="${esc(a.id)}" aria-label="Verwijder">✕</button>`:''}</div>`).join(''):'<p class="small mut" style="margin:6px 0 0">Nog geen sportactiviteiten.</p>');
+ const ck=l.filter(s=>s.x).reverse().slice(0,8);
+ $('#labCk').innerHTML=ck.length?`<tr><th>Datum</th><th class="n">RPE</th><th class="n">Pijn</th><th class="n">BD</th><th class="n">HR</th><th class="n">Adem</th><th class="n">Belasting</th></tr>`+ck.map(s=>{const x=s.x;return `<tr><td>${nl(s.d)}</td><td class="n">${f(x.rpe)}</td><td class="n">${f(x.pain)}</td><td class="n">${x.sys?x.sys+'/'+(x.dia||'–'):'–'}</td><td class="n">${f(x.hr)}</td><td class="n">${f(x.rr)}</td><td class="n">${x.rpe!=null&&x.min?x.rpe*x.min:'–'}</td></tr>`}).join(''):'<tr><td class="mut">Nog geen check-ins.</td></tr>'}
+function openAct(a){a=a||{d:iso(new Date()),type:'run',min:30,int:'v'};
+ $('#xdB').innerHTML=`<h2>Activiteit</h2><div class="opts actt">${Object.entries(ATYPES).map(([k,v])=>`<button type="button" class="opt sm" data-at="${k}" aria-pressed="${a.type===k}"><b>${v[0]}</b></button>`).join('')}</div>
+ <div class="vgrid" style="margin-top:14px"><label>Datum<span><input type="date" id="aD" value="${a.d}" style="width:auto"></span></label>
+ <label>Duur<span><input inputmode="numeric" id="aM" value="${a.min||''}" placeholder="30"></span><small>minuten</small></label>
+ <label>Afstand<span><input inputmode="decimal" id="aK" value="${a.km||''}" placeholder="–"></span><small>km</small></label>
+ <label>Gem. hartslag<span><input inputmode="numeric" id="aH" value="${a.hr||''}" placeholder="–"></span><small>bpm</small></label></div>
+ <p class="lbl">Intensiteit</p><div class="seg2"><button type="button" data-ai="m" aria-pressed="${a.int!=='v'}">Matig</button><button type="button" data-ai="v" aria-pressed="${a.int==='v'}">Intensief</button></div>
+ <button class="pri" style="width:100%;margin-top:16px" id="aSave">Opslaan</button>`;
+ const S={...a};$('#xd').hidden=false;
+ $('#xdB').onclick=ev=>{const t=ev.target.closest('[data-at]');if(t){S.type=t.dataset.at;S.int=ATYPES[S.type][1];$('#xdB').querySelectorAll('[data-at]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#xdB').querySelectorAll('[data-ai]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ai===S.int));return}
+  const i=ev.target.closest('[data-ai]');if(i){S.int=i.dataset.ai;$('#xdB').querySelectorAll('[data-ai]').forEach(b=>b.setAttribute('aria-pressed',b===i));return}
+  if(ev.target.id==='aSave'){S.d=$('#aD').value;S.min=+$('#aM').value;S.km=+String($('#aK').value).replace(',','.')||0;S.hr=+$('#aH').value||0;S.src=S.src||'hand';
+   if(!okD(S.d)||!(S.min>0)){flash('Vul datum en duur in');return}addActs([S]);$('#xdB').onclick=null;$('#xd').hidden=true}}}
+function addActs(list){const me=MEd(),cur=cleanActs(me.acts),ids=new Set(cur.map(a=>a.id));
+ const nw=cleanActs(list.map(a=>({...a,id:a.id||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5))}))).filter(a=>!ids.has(a.id));
+ if(!nw.length){flash('Niets nieuws om toe te voegen');return}
+ save({acts:cur.concat(nw)},nw.length===1?'Activiteit opgeslagen 💪':nw.length+' activiteiten opgeslagen');
+ if(SB&&AUTH){const a=nw[nw.length-1],age=(Date.now()-pd(a.d).getTime())/864e5;if(age<=2)writing=writing.then(()=>rpc('post_event',{p_id:AUTH.id,p_pin:AUTH.pin,p_kind:'session',p_body:`${nm(ME)}: ${ATYPES[a.type][0].toLowerCase()}, ${a.min} min${a.km?', '+a.km+' km':''} 🏃`})).catch(()=>{})}}
+// GPX / TCX / FIT
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const guessType=s=>{s=String(s||'').toLowerCase();return /run|lopen|loop/.test(s)?'run':/bik|cycl|fiets|ride/.test(s)?'bike':/swim|zwem/.test(s)?'swim':/hik/.test(s)?'hike':/walk|wandel/.test(s)?'walk':'other'};
+function parseGPX(t){const x=new DOMParser().parseFromString(t,'application/xml'),pts=[...x.getElementsByTagName('trkpt')];if(!pts.length)return null;
+ let km=0,hr=[];const tm=pts.map(p=>{const e=p.getElementsByTagName('time')[0];return e?Date.parse(e.textContent):NaN}).filter(Number.isFinite);
+ for(let i=1;i<pts.length;i++)km+=hav([+pts[i-1].getAttribute('lat'),+pts[i-1].getAttribute('lon')],[+pts[i].getAttribute('lat'),+pts[i].getAttribute('lon')]);
+ pts.forEach(p=>{const h=[...p.getElementsByTagName('*')].find(e=>/(^|:)hr$/i.test(e.tagName));if(h)hr.push(+h.textContent)});
+ const ty=(x.getElementsByTagName('type')[0]||x.getElementsByTagName('name')[0]||{}).textContent;
+ if(tm.length<2)return null;return{d:iso(new Date(tm[0])),min:Math.round((tm[tm.length-1]-tm[0])/6e4),km:Math.round(km*100)/100,hr:hr.length?Math.round(hr.reduce((a,b)=>a+b,0)/hr.length):0,type:guessType(ty),src:'gpx',id:'g'+tm[0]}}
+function parseTCX(t){const x=new DOMParser().parseFromString(t,'application/xml'),A=x.getElementsByTagName('Activity')[0];if(!A)return null;
+ const laps=[...A.getElementsByTagName('Lap')],sum=(tag)=>laps.reduce((s,l)=>{const e=[...l.children].find(c=>c.localName===tag);return s+(e?+e.textContent:0)},0);
+ const st=Date.parse((laps[0]&&laps[0].getAttribute('StartTime'))||(A.getElementsByTagName('Id')[0]||{}).textContent);if(!Number.isFinite(st))return null;
+ const hv=[...A.getElementsByTagName('AverageHeartRateBpm')].map(e=>+e.textContent.trim()).filter(Boolean);
+ return{d:iso(new Date(st)),min:Math.round(sum('TotalTimeSeconds')/60),km:Math.round(sum('DistanceMeters')/10)/100,hr:hv.length?Math.round(hv.reduce((a,b)=>a+b,0)/hv.length):0,type:guessType(A.getAttribute('Sport')),src:'tcx',id:'t'+st}}
+function parseFIT(buf){const v=new DataView(buf),hs=v.getUint8(0),end=Math.min(buf.byteLength,hs+v.getUint32(4,true));if(String.fromCharCode(v.getUint8(8),v.getUint8(9),v.getUint8(10),v.getUint8(11))!=='.FIT')return null;
+ let p=hs;const defs={};let ses=null;
+ const rd=(o,s,le)=>s===1?v.getUint8(o):s===2?v.getUint16(o,le):s===4?v.getUint32(o,le):null;
+ while(p<end){const h=v.getUint8(p++);
+  if(h&0x80){const lt=(h>>5)&3,d=defs[lt];if(!d)return ses;p+=d.len;continue}
+  const lt=h&15;
+  if(h&0x40){const le=v.getUint8(p+1)===0,g=v.getUint16(p+2,le),n=v.getUint8(p+4);p+=5;const f=[];let len=0;for(let i=0;i<n;i++){f.push([v.getUint8(p),v.getUint8(p+1)]);len+=v.getUint8(p+1);p+=3}
+   if(h&0x20){const nd=v.getUint8(p++);for(let i=0;i<nd;i++){len+=v.getUint8(p+1);p+=3}}defs[lt]={g,f,le,len};continue}
+  const d=defs[lt];if(!d)return ses;
+  if(d.g===18){let o=p;const r={};d.f.forEach(([num,sz])=>{r[num]=rd(o,sz,d.le);o+=sz});ses=ses||r}
+  p+=d.len}
+ if(!ses||ses[2]==null)return null;const st=(ses[2]+631065600)*1000,sp=ses[5];
+ return{d:iso(new Date(st)),min:Math.round((ses[7]||ses[8]||0)/60000),km:ses[9]&&ses[9]!==0xFFFFFFFF?Math.round(ses[9]/1000)/100:0,hr:ses[16]&&ses[16]<255?ses[16]:0,type:sp===1?'run':sp===2?'bike':sp===5?'swim':sp===11?'walk':sp===17?'hike':'other',src:'fit',id:'f'+st}}
+async function importFile(f){try{let a=null;const n=f.name.toLowerCase();
+  if(n.endsWith('.fit'))a=parseFIT(await f.arrayBuffer());else{const t=await f.text();a=n.endsWith('.tcx')?parseTCX(t):parseGPX(t)}
+  if(!a||!(a.min>0)){flash('Dit bestand kon ik niet lezen');return}a.int=ATYPES[a.type][1];addActs([a])}catch(e){flash('Dit bestand kon ik niet lezen')}}
+document.addEventListener('change',ev=>{if(ev.target.id==='actFile'&&ev.target.files[0]){importFile(ev.target.files[0]);ev.target.value=''}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act],[data-adel]');if(!b||!b.closest('#labActs'))return;
+ if(b.dataset.adel){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Zeker?';return}save({acts:cleanActs(MEd().acts).filter(a=>a.id!==b.dataset.adel)},'Activiteit verwijderd');return}
+ if(b.dataset.act==='new'){if(SB&&!AUTH){askName(true);return}openAct()}
+ if(b.dataset.act==='strava')stravaGo()});
+// Strava (actief zodra STRAVA_CLIENT_ID in config.js staat en de sleutels in Supabase zitten)
+const stravaId=()=>(window.WORKOUT_CONFIG||{}).STRAVA_CLIENT_ID||'';
+const STRAVA_ON=()=>{try{return localStorage.getItem('hw-strava')==='1'}catch(e){return false}};
+async function stravaCall(body){const r=await fetch(SB.url+'/functions/v1/strava',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},body:JSON.stringify({p_id:AUTH.id,p_pin:AUTH.pin,...body})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
+async function stravaGo(){if(!SB||!AUTH){askName(true);return}
+ if(!STRAVA_ON()){location.href='https://www.strava.com/oauth/authorize?'+new URLSearchParams({client_id:stravaId(),redirect_uri:location.origin+location.pathname,response_type:'code',approval_prompt:'auto',scope:'activity:read_all',state:'strava'});return}
+ flash('Strava synchroniseren…');try{const j=await stravaCall({action:'sync'});await pull();flash(j.added?j.added+' nieuwe activiteiten 🚴':'Alles is al bijgewerkt')}catch(e){if(String(e.message).includes('not_linked')){try{localStorage.removeItem('hw-strava')}catch(x){}flash('Koppel Strava opnieuw')}else flash('Strava lukte niet')}}
+const views=['vandaag','plannen','buddies','lab','spiermassa','oefeningen','wetenschap'];
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg'?'buddies':h==='progressie'?'lab':views.includes(h)?h:'vandaag'};
 function renderView(){fillPick();const v=view();
- if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed()}else updDot();if(v==='progressie'){renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan()}
+ if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed()}else updDot();if(v==='lab'){renderLab();renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan()}
 function renderAll(){renderHead();renderView();updDot()}
 function route(){const v=view();
  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
- document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='spiermassa'?'progressie':v)));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='spiermassa'?'lab':v)));
  $('#fab').hidden=v!=='vandaag';renderView();$('#sc').scrollTop=0}
 addEventListener('hashchange',route);
 renderHead();route();
@@ -1363,14 +1492,14 @@ var AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('hw-auth')||'null')}catch
 function setAuth(a){AUTH=a;ME=a.id;VIEW=a.id;try{localStorage.setItem('hw-auth',JSON.stringify(a))}catch(e){}delete ALL.local}
 if(SB&&AUTH&&AUTH.id){ME=AUTH.id;VIEW=ME}
 db=SB?{doc:()=>({set:async doc=>{if(!AUTH)throw new Error('auth');
- const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:AUTH.pin,p_name:doc.name||nm(ME),p_data:{sessions:doc.sessions,lv:doc.lv,programs:doc.programs||[],likes:doc.likes||[]}});
+ const ok=await rpc('save_athlete',{p_id:AUTH.id,p_pin:AUTH.pin,p_name:doc.name||nm(ME),p_data:payload(doc)});
  if(!ok){logout();throw new Error('pin')}}})}:null;
 async function pull(){
  if(!SB)return;
  try{
   const r=await fetch(SB.url+'/rest/v1/athletes?select=id,name,data,updated_at&order=name',{headers:hdr()});if(!r.ok)throw new Error(r.status);
   const rows=await r.json(),fresh={};
-  rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),programs:cleanProg(d.programs),likes:Array.isArray(d.likes)?d.likes.filter(x=>typeof x==='string'&&LBY[x]).slice(-200):[],u:Date.parse(v.updated_at)||0}});
+  rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),programs:cleanProg(d.programs),likes:Array.isArray(d.likes)?d.likes.filter(x=>typeof x==='string'&&LBY[x]).slice(-200):[],acts:cleanActs(d.acts),u:Date.parse(v.updated_at)||0}});
   const keepLocal=ALL.local;ALL=fresh;if(!AUTH&&keepLocal)ALL.local=keepLocal;
   if(AUTH&&!ALL[AUTH.id]){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local=keepLocal||{name:'',sessions:[],lv:{}}}
   if(!ready){ready=true;if(!AUTH)askName(true)}
@@ -1403,12 +1532,16 @@ function musicHTML(compact){
  return `<div class="np"><span class="npi">♪</span><span class="npt"><b>Muziek tijdens je workout</b><span>${spId()?'Verbind Spotify om te zien wat er speelt.':'Open je muziekapp en start je workout.'}</span></span><span class="npc">${spId()?'<button class="npb" data-sp="login">Verbind</button>':''}<a class="npb" href="https://open.spotify.com/">Spotify</a><a class="npb" href="music://">Apple Music</a></span></div>`}
 function renderMusic(){const a=document.getElementById('music'),b=document.getElementById('plMus');if(a)a.innerHTML=musicHTML(false);if(b)b.innerHTML=musicHTML(true)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sp]');if(!b)return;const c=b.dataset.sp;if(c==='login')spLogin();else spCmd(c)});
-(async()=>{const q=new URLSearchParams(location.search),code=q.get('code');
+(async()=>{const q=new URLSearchParams(location.search),code=q.get('state')==='strava'?null:q.get('code');
  if(code&&spId()){let v='',h='';try{v=localStorage.getItem('hw-spv')||'';h=localStorage.getItem('hw-sph')||''}catch(e){}
   try{await spTok({grant_type:'authorization_code',code,redirect_uri:spRU(),code_verifier:v})}catch(e){}
   history.replaceState(null,'',location.pathname+h);route()}
  if(q.get('error'))history.replaceState(null,'',location.pathname+location.hash);
  renderMusic();if(SPT){spPoll();setInterval(()=>{if(!document.hidden&&SPT)spPoll()},10000)}})();
+
+(async()=>{const q=new URLSearchParams(location.search);if(q.get('state')!=='strava')return;history.replaceState(null,'',location.pathname+'#lab');
+ const code=q.get('code');if(!code||!SB||!AUTH){flash('Strava koppelen geannuleerd');return}
+ try{await stravaCall({action:'exchange',code});try{localStorage.setItem('hw-strava','1')}catch(e){}const j=await stravaCall({action:'sync'});await pull();flash('Strava gekoppeld · '+(j.added||0)+' activiteiten')}catch(e){flash('Strava koppelen lukte niet')}})();
 
 }
 </script>
