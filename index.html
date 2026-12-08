@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Home workout logboek voor vrienden: 3x per week, niveaus, progressie en ploeg.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2448ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<script src="config.js"></script>
+<title>Home workout logboek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a training app for a group of friends, direct, a physio's eye.
+   IDEA: a phone fitness app: app bar, cards, a bottom tab bar, level pickers you tap.
+   PICTURE: today's workout cards with the drawn posture for your current level.
+   COLOUR and TYPE: cool app grey ground, white cards, cobalt app bar, signal orange accent; Archivo.
+   LAYOUT: sticky app bar, one column of cards up to 760px, fixed tab bar at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070a16);--sf:light-dark(#ffffff,#121831);--ink:light-dark(#0d1224,#eef1fb);--mut:light-dark(#5a6280,#9aa3c4);--line:light-dark(#dfe3ef,#262d4a);--card:light-dark(#f3f5fb,#1a2140);--blue:#2448ff;--blue2:light-dark(#e6ebff,#1c2660);--bt:light-dark(#2448ff,#8ea2ff);--acc:#ff5b2e;--ok:light-dark(#0b7a4b,#46d39a);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:800}h2{font-size:clamp(24px,5vw,30px)}h3{font-size:18px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut)}.small{font-size:13.5px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);padding:0 16px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.box{background:var(--sf);border-radius:20px;box-shadow:var(--sh);padding:16px;margin-top:14px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.appbar{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.appbar h1{font-size:21px}.appbar h1 span{opacity:.7;font-weight:600}
+.me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;min-height:56px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
+main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+</style>
+<header class="appbar"><div class="wrap"><h1>Workout <span id="sub">· ma wo vr</span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
+<nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
+<a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
+<a href="#ploeg"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg>Ploeg</a>
+<a href="#progressie"><svg viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,7"/><polyline points="15,7 21,7 21,13"/></svg>Progressie</a>
+<a href="#spiermassa"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Spieren</a>
+<a href="#oefeningen"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Oefenen</a>
+<a href="#wetenschap"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/></svg>Weetjes</a>
+</div></nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(8,12,30,.6);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.dlg{background:var(--sf);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-width:520px;width:100%}
+@media(min-width:600px){.ov{align-items:center}.dlg{border-radius:24px}}
+.dlg input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font-size:18px;background:var(--card);margin:12px 0}
+.dlg .row{justify-content:flex-end}
+</style>
+<div class="ov" id="ov" hidden><form class="dlg" id="nameForm">
+<h2 id="ovT">Wie traint er mee?</h2>
+<p class="mut small">Kies een naam, bijvoorbeeld je voornaam. Die naam zien de anderen in de ploeg. Een wachtwoord is niet nodig.</p>
+<label for="nm" class="small">Jouw naam</label>
+<input id="nm" maxlength="24" autocomplete="nickname" required>
+<div id="claim"></div>
+<div class="row" style="margin-top:14px"><button type="button" id="ovX">Annuleren</button><button class="pri" type="submit">Opslaan</button></div>
+</form></div>
+
+<style>
+section.v{display:none;padding:18px 0 0}section.v.on{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hello{font-size:clamp(26px,6vw,34px);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:10px 12px}.stat b{display:block;font-size:22px;line-height:1.15}.stat span{font-size:12px;color:var(--mut)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
+.ex.done{box-shadow:var(--sh),inset 0 0 0 2px var(--ok)}
+.pic{background:var(--blue2);border-radius:14px;aspect-ratio:5/3;display:flex}.pic svg{width:100%;height:100%}
+.lvn{font-size:13px;font-weight:600;color:var(--bt)}
+.dose{font-size:14px;color:var(--mut)}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.lv button{padding:4px 4px 2px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:0;border-radius:12px;background:var(--card);border-color:transparent;font-size:11.5px;color:var(--mut)}
+.lv button svg{width:100%;height:34px}
+.lv button[aria-pressed=true]{border-color:var(--blue);background:var(--blue2);color:var(--bt)}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sets label{display:flex;flex-direction:column;font-size:12px;color:var(--mut)}
+.sets input{width:64px;height:48px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:18px;font-weight:600;background:var(--card)}
+.tip{margin-top:10px;font-size:14px;padding:9px 11px;border-radius:12px;background:var(--card)}.tip b{color:var(--acc)}
+.fab{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9;pointer-events:none}
+.fab .wrap{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:10px}
+.fab button{pointer-events:auto;min-height:52px;border-radius:999px;padding:0 26px;box-shadow:0 8px 24px rgba(36,72,255,.35);font-size:16px}
+.fab span{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px}.fab span:empty{display:none}
+input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sf);font-size:16px}
+@media(max-width:420px){.exh{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<main class="wrap">
+<section class="v" id="v-vandaag">
+<h2 class="hello" id="hello">Klaar voor je workout?</h2>
+<div class="stats" id="kpis"></div>
+<div class="row" style="margin-top:16px"><input type="date" id="dt" aria-label="Datum"><button id="fill">Vorige keer overnemen</button></div>
+<p class="small mut" style="margin:10px 0 0">Tik op een niveau om de oefening te wisselen. Vul per set je herhalingen in (bij de plank seconden). Het grijze getal is wat je vorige keer deed.</p>
+<div id="exlist"></div>
+</section>
+
+<style>
+.ath{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:var(--sf);box-shadow:var(--sh);border-radius:18px;padding:12px 14px;margin-top:10px;text-align:left;font-weight:400;min-height:72px}
+.ath.mine{box-shadow:var(--sh),inset 0 0 0 2px var(--blue)}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px}
+.ath b{font-size:17px}.ath .wk{display:flex;gap:4px;margin-top:5px}
+.ath .wk i{width:22px;height:8px;border-radius:4px;background:var(--card)}.ath .wk i.y{background:var(--ok)}
+.ath .sc{text-align:right;font-variant-numeric:tabular-nums}.ath .sc b{display:block;font-size:22px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:2px}
+.chips button{flex:none;border-radius:999px;min-height:38px;font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="v" id="v-ploeg">
+<h2>De ploeg</h2>
+<p class="mut small" style="margin:6px 0 0">Gerangschikt op sessies deze week, daarna op weken op rij. Tik op iemand voor zijn of haar progressie.</p>
+<div id="board"></div>
+<div class="box"><h3>Samen vergeleken</h3>
+<div class="chips" id="cchips"></div>
+<div class="fig"><svg id="cmp" role="img" aria-label="Vergelijking van de ploeg"></svg></div>
+<div class="row small" id="legend" style="margin-top:8px"></div></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal div{aspect-ratio:1;border-radius:7px;background:var(--card);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.cal .pl{box-shadow:inset 0 0 0 1.5px var(--blue)}.cal .dn{background:var(--ok);color:#fff}.cal .ex2{background:var(--blue);color:#fff}
+.del{min-height:34px;padding:0 10px;font-size:13px}
+.lg{display:inline-flex;align-items:center;gap:5px;margin-right:10px}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+<section class="v" id="v-progressie">
+<div class="row" style="justify-content:space-between"><h2>Progressie</h2><select id="pick" aria-label="Van wie"></select></div>
+<div class="chips" id="chips"></div>
+<div class="box" style="margin-top:4px"><div class="tip" id="advice" style="margin-top:0"></div>
+<div class="fig" style="margin-top:12px"><svg id="ch" role="img" aria-label="Grafiek van totaal per sessie"></svg></div>
+<div class="small mut" id="lvleg" style="margin-top:6px"></div></div>
+<div class="box"><h3>Trainingsdagen, laatste 8 weken</h3><p class="small mut" style="margin:4px 0 0">Blauwe rand: geplande dag (ma/wo/vr). Groen: gedaan. Blauw gevuld: extra dag.</p><div class="cal" id="cal"></div><p id="adh" class="small" style="margin-bottom:0"></p></div>
+<div class="box"><h3>Logboek</h3><div class="scroll"><table id="hist"></table></div></div>
+</section>
+
+<style>
+.meter{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:9px 0;font-size:14.5px}
+.track{position:relative;height:14px;background:var(--card);border-radius:7px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:7px}.track i.hi{background:var(--ok)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
+.big{font-size:clamp(32px,8vw,46px);font-weight:800;line-height:1;margin-top:8px}
+</style>
+<section class="v" id="v-spiermassa">
+<div class="row" style="justify-content:space-between"><h2>Wat doet het met de spieren?</h2><select id="pick2" aria-label="Van wie"></select></div>
+<div class="box"><h3>Sets per spiergroep, laatste 7 dagen</h3>
+<p class="small mut" style="margin:4px 0 6px">Een hoofdspier telt als 1 set, een meewerkende spier als ½ set (fractionele telling, Pelland e.a., 2024). De oranje lijn staat op 10 sets per week. Vanaf dat volume zie je gemiddeld meer spiergroei (Schoenfeld e.a., 2017).</p>
+<div id="meters"></div></div>
+<div class="box"><h3>Geschatte winst aan vetvrije massa</h3>
+<div class="big" id="lean">0 kg</div>
+<p class="small mut" id="leanx"></p>
+<div class="scroll"><table id="wk"></table></div>
+<p class="small mut">Dit is een schatting op basis van afgevinkte sessies, geen meting. Ongetrainde volwassenen winnen in 8–12 weken krachttraining gemiddeld ongeveer 1–2 kg vetvrije massa (o.a. Benito e.a., 2020). De winst per sessie neemt af naarmate je langer traint. Eiwitinname, slaap en genetica bepalen waar je binnen de marge uitkomt. De eerste 3–4 weken komt de krachtwinst vooral uit het zenuwstelsel. Daarna wordt spiergroei meetbaar (Seynnes e.a., 2007; DeFreitas e.a., 2011).</p></div>
+</section>
+
+<style>
+.vd{margin-top:12px;padding:12px;border-radius:14px;background:var(--card)}.vd b{display:block}
+.mt{width:100%;margin-top:6px;font-size:14px}.mt td{white-space:normal;padding:7px 6px;vertical-align:top}
+.role{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--blue);color:#fff;white-space:nowrap}.role.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ev{font-size:14px;margin-top:12px}.ev p{margin:5px 0}.ev cite{color:var(--mut);font-style:normal;font-size:12.5px}
+.card ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.fact{background:var(--sf);box-shadow:var(--sh);border-radius:18px;padding:14px;border-top:4px solid var(--acc)}
+.fact b{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}.fact cite{display:block;font-size:12.5px;color:var(--mut);font-style:normal;margin-top:6px}
+</style>
+<section class="v" id="v-oefeningen">
+<h2>Oefeningen</h2>
+<p class="mut small" style="margin:6px 0 0">Tik op een niveau om de oefening te bekijken. Je ziet welke spieren het werk doen en wat het onderzoek daarover zegt. EMG-activatie meet hoe hard een spier werkt, niet hoeveel hij groeit (Vigotsky e.a., 2018). Waar groeistudies bestaan, staan die erbij.</p>
+<div id="lib"></div>
+</section>
+
+<section class="v" id="v-wetenschap">
+<h2>Waarom dit werkt</h2>
+<p class="mut small" style="margin:6px 0 0">De regels in deze app en wat het onderzoek erover zegt.</p>
+<div class="facts" id="facts"></div>
+</section>
+<p class="small mut" id="store" style="margin:24px 0 0"></p>
+</main>
+<div class="fab" id="fab"><div class="wrap"><span id="msg" role="status"></span><button class="pri" id="save">✓ Dag afvinken en opslaan</button></div></div>
+
+<script id="st" type="application/json">{"v":1,"u":0,"sessions":[]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F='fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+const fl='<line x1="6" y1="108" x2="194" y2="108" stroke="currentColor" stroke-width="2" opacity=".35"/>';
+const svg=(b,x='')=>`<svg viewBox="0 0 200 120" aria-hidden="true" style="color:var(--ink)">${fl}${x}<g ${F}>${b}</g></svg>`;
+const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="currentColor" stroke="none"/>`;
+const bx=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="currentColor" opacity=".25"/>`;
+const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="17" font-weight="800" fill="#ff5b2e" font-family="Archivo,sans-serif">${t}</text>`;
+const tbl='<g stroke="currentColor" stroke-width="4" opacity=".45"><line x1="70" y1="26" x2="196" y2="26"/><line x1="186" y1="26" x2="186" y2="108"/></g>';
+const P={push:`<polyline points="32,101 146,70"/><polyline points="146,70 150,104"/>${hd(162,62)}`,
+ squat:`<polyline points="112,104 124,76 88,76"/><polyline points="88,76 104,36"/><polyline points="104,42 150,48"/>${hd(110,24)}`,
+ lunge:`<polyline points="100,64 134,66 134,104"/><polyline points="100,64 84,100 58,104"/><polyline points="100,64 100,28"/><polyline points="100,34 112,52 100,62"/>${hd(100,16)}`,
+ bridge:`<polyline points="44,101 104,72 136,62 144,104"/><polyline points="44,101 96,104"/>${hd(28,98)}`,
+ plank:`<polyline points="34,101 146,76"/><polyline points="146,76 148,104 176,104"/>${hd(160,70)}`};
+const EX=[
+{id:'push',n:'Push-ups',sets:4,lo:0,hi:0,u:'reps',dose:'4 sets tot (bijna) falen',m:{Borst:1,Triceps:.5,Schouders:.5},
+ lad:[['Push-up op verhoging','Handen op een bank, tafel of aanrecht. Hoe hoger, hoe lichter: ideaal om te starten met nette techniek.',svg(`<polyline points="32,104 150,42"/><polyline points="150,42 152,72"/>${hd(163,34)}`,bx(136,72,54,36))],
+  ['Push-up','De standaard: handen op de grond, lichaam één rechte lijn.',svg(P.push)],
+  ['Voeten verhoogd','Voeten op een stoel of bank: meer lichaamsgewicht op je armen en meer nadruk op de bovenkant van de borst.',svg(`<polyline points="36,74 146,70"/><polyline points="146,70 150,104"/>${hd(160,63)}`,bx(12,78,42,30))],
+  ['Archer push-up','Eén arm buigt, de andere staat gestrekt opzij. Bijna al het werk komt op één arm.',svg(`<polyline points="32,101 146,70"/><polyline points="146,70 150,104"/><polyline points="146,70 188,104"/>${hd(160,60)}`)]],
+ mus:[['p','Grote borstspier (pectoralis major)','Duwt de armen naar voren (horizontale adductie), vooral het borstbeengedeelte'],['p','Triceps brachii','Strekt de elleboog'],['s','Voorste deltaspier','Helpt de arm naar voren te brengen'],['s','Serratus anterior','Houdt het schouderblad tegen de borstkas'],['s','Buik- en bilspieren','Houden de romp stijf als een plank']],
+ ev:[['Push-ups en bankdrukken gaven bij vergelijkbare belasting een vergelijkbare spieractivatie én krachtwinst na 5 weken.','Calatayud e.a., 2015'],['Na 8 weken gaven push-ups evenveel groei van de borstspier en triceps als bankdrukken.','Kikuchi & Nakazato, 2017'],['Met de handen dichter bij elkaar werken de borstspier en vooral de triceps harder.','Cogley e.a., 2005']],
+ cues:['Handen iets breder dan schouders, ellebogen ±45° van je romp','Lichaam één rechte lijn: bilspieren en buik aanspannen','Borst tot vlak boven de grond']},
+{id:'squat',n:'Squats',sets:4,lo:15,hi:20,u:'reps',dose:'4 sets × 15–20',m:{Quadriceps:1,Bilspieren:.5,Adductoren:.5},
+ lad:[['Squat','Voeten op schouderbreedte, zak zo diep als je met een neutrale rug kunt.',svg(P.squat)],
+  ['Tempo-squat','3 s zakken, 1 s pauze onderaan, daarna krachtig omhoog. Meer tijd onder spanning, zonder extra gewicht.',svg(P.squat,tx(144,26,'3 s ↓'))],
+  ['Bulgarian split squat','Achterste voet op een bank of stoel. Het voorste been draagt bijna al het gewicht.',svg(`<polyline points="100,66 132,70 132,104"/><polyline points="100,66 82,96 50,78"/><polyline points="100,66 100,30"/>${hd(100,18)}`,bx(12,80,50,28))],
+  ['Pistol squat naar stoel','Op één been zakken tot je zit, het andere been gestrekt naar voren.',svg(`<polyline points="108,104 114,72 82,72"/><polyline points="82,72 148,62"/><polyline points="82,72 98,34"/><polyline points="98,40 146,44"/>${hd(104,22)}`,bx(28,74,52,6)+bx(30,80,6,28)+bx(72,80,6,28))]],
+ mus:[['p','Quadriceps (vooral de vasti)','Strekken de knie; doen het meeste werk'],['p','Gluteus maximus','Strekt de heup, vooral diep in de squat'],['s','Adductor magnus','Helpt de heup strekken onderin'],['s','Kuiten en rugstrekkers','Stabiliseren enkel en romp'],['s','Rectus femoris','Werkt mee, maar groeit weinig van squats']],
+ ev:[['Na 10 weken groeiden de vasti even sterk bij een halve als bij een diepe squat. Bilspieren en adductoren groeiden duidelijk méér bij de diepe squat. De rectus femoris groeide in geen van beide groepen.','Kubo e.a., 2019'],['De rectus femoris wordt bij squats relatief weinig belast. Voor die kop zijn kniestrekkingen beter.','Zabaleta-Korta e.a., 2021']],
+ cues:['Voeten op schouderbreedte, tenen licht naar buiten','Knieën volgen de richting van je tenen','Dieper zakken betekent meer werk voor de bilspieren']},
+{id:'lunge',n:'Reverse lunges',sets:3,lo:10,hi:12,u:'reps/been',dose:'3 sets × 10 per been',m:{Quadriceps:1,Bilspieren:1,Adductoren:.5},
+ lad:[['Reverse lunge','Stap naar achter en zak tot de achterste knie net boven de grond hangt.',svg(P.lunge)],
+  ['Lunge met pauze','1–2 s stilhouden onderaan, zonder te veren. Dat traint de stabiliteit.',svg(P.lunge,tx(140,30,'pauze'))],
+  ['Deficit reverse lunge','Voorste voet op een step of dik boek: je zakt dieper en de bilspier werkt harder.',svg(`<polyline points="100,58 134,62 134,90"/><polyline points="100,58 82,98 56,104"/><polyline points="100,58 100,24"/><polyline points="100,30 112,46 100,56"/>${hd(100,12)}`,bx(116,92,40,16))],
+  ['Lunge met rugzak','Een rugzak met boeken of flessen geeft extra gewicht.',svg(P.lunge,`<rect x="78" y="28" width="16" height="28" rx="4" fill="#ff5b2e"/>`)]],
+ mus:[['p','Gluteus maximus (voorste been)','Strekt de heup bij het omhoog duwen'],['p','Quadriceps (voorste been)','Strekt de knie'],['s','Gluteus medius','Houdt het bekken horizontaal en de knie in lijn'],['s','Adductoren','Helpen de heup strekken en stabiliseren'],['s','Hamstrings','Werken beperkt mee']],
+ ev:[['Hoe meer je romp licht voorover helt, hoe harder de gluteus maximus en de hamstrings werken. Met een rechte romp ligt de nadruk meer op de quadriceps.','Farrokhi e.a., 2008'],['Een lange pas met meer heupbuiging verschuift het werk naar de heupstrekkers, een korte pas naar de knie.','Riemann e.a., 2011']],
+ cues:['Stap ver genoeg naar achter; licht voorover = meer bilspier','Achterste knie net boven de grond','Duw terug via de hiel, knie boven de voet']},
+{id:'bridge',n:'Glute bridges',sets:3,lo:15,hi:20,u:'reps',dose:'3 sets × 15–20',m:{Bilspieren:1,Hamstrings:.5},
+ lad:[['Glute bridge','Op je rug, hielen dicht bij je billen, heupen omhoog tot een rechte lijn.',svg(P.bridge)],
+  ['Bridge met 3 s hold','Bovenaan 3 s vasthouden en je bilspieren aanspannen.',svg(P.bridge,tx(92,40,'3 s'))],
+  ['Eenbenige bridge','Eén been gestrekt in de lucht, het andere duwt. Dubbele belasting per kant.',svg(`<polyline points="44,101 104,72 136,62 144,104"/><polyline points="104,72 176,50"/><polyline points="44,101 96,104"/>${hd(28,98)}`)],
+  ['Eenbenige hip thrust','Schouders op een bank, één been. Dit geeft het grootste bewegingsbereik voor de bilspier.',svg(`<polyline points="50,68 102,66 136,60 144,104"/><polyline points="102,66 172,46"/>${hd(36,62)}`,bx(14,72,44,36))]],
+ mus:[['p','Gluteus maximus','Strekt de heup; werkt het hardst bovenaan'],['s','Hamstrings','Helpen de heup strekken; meer als de voeten verder van de billen staan'],['s','Rugstrekkers en buikspieren','Houden het bekken neutraal']],
+ ev:[['De hip thrust gaf een hogere EMG-activatie van de gluteus maximus dan de back squat.','Contreras e.a., 2015'],['Toch gaven 9 weken hip thrusts en 9 weken squats een vergelijkbare groei van de bilspieren. Squats deden ook de quadriceps groeien. Bridges en squats vullen elkaar dus aan.','Plotkin e.a., 2023'],['Met de voeten dichter bij de billen werkt de bilspier relatief harder en de hamstrings minder.','Lehecka e.a., 2017']],
+ cues:['Hielen dicht bij je billen, op heupbreedte','Bekken licht kantelen, heupen omhoog tot een rechte lijn','Niet overstrekken in de onderrug']},
+{id:'row',n:'Rows',sets:4,lo:10,hi:12,u:'reps',dose:'4 sets × 10–12, met rugzak, waterbidon of dumbbells',m:{Rug:1,Biceps:.5,'Achterste schouder':.5},
+ lad:[['Eenarmige row met steun','Eén hand en knie op een stoel of bank, met de andere hand een waterbidon of tas. De steun spaart je onderrug: ideaal om te starten.',svg(`<polyline points="84,104 88,80 90,60"/><polyline points="90,60 136,46"/><polyline points="134,47 158,72"/><polyline points="118,51 106,56 112,76"/>${hd(148,40)}`,bx(140,74,50,6)+bx(144,80,6,28)+bx(180,80,6,28)+`<rect x="102" y="76" width="18" height="24" rx="5" fill="#ff5b2e"/>`)],
+  ['Bent-over row met rugzak','Rugzak met boeken aan beide handvatten. Buig voorover vanuit de heupen met een rechte rug en trek de rugzak naar je buik.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="114" y="72" width="24" height="28" rx="5" fill="#ff5b2e"/>`)],
+  ['Zwaardere rugzak of dumbbells','Meer boeken, een volle jerrycan of dumbbells. Zelfde techniek, meer gewicht: dat is de klassieke progressie.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,96,'+kg'))],
+  ['Row met tempo en pauze','Trek in 1 s op, houd 1 s vast met je schouderbladen samengeknepen en laat in 3 s zakken. Meer tijd onder spanning met hetzelfde gewicht.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,24,'1-1-3'))]],
+ mus:[['p','Latissimus dorsi','Trekt de arm naar het lichaam: elleboog richting heup'],['p','Middelste trapezius en rhomboïden','Trekken de schouderbladen naar elkaar'],['s','Achterste deltaspier','Trekt de arm naar achter'],['s','Biceps en brachialis','Buigen de elleboog'],['s','Rugstrekkers en hamstrings','Houden je romp statisch in de voorovergebogen houding']],
+ ev:[['Bij de bent-over row werken de lats en de bovenrug sterk mee, maar de onderrug wordt ook flink belast doordat je romp voorover hangt. Met steun op een bank daalt die belasting.','Fenwick, Brown & McGill, 2009'],['De grip verschuift het accent: met de handpalmen naar achter werken de bovenrug en de achterste deltaspier meer, met de handpalmen naar voren de biceps.','Lehman e.a., 2004'],['Trekoefeningen naast push-ups houden de balans tussen duwen en trekken. Dat is belangrijk voor de schouderstand en het schouderblad.','Cools e.a., 2007']],
+ cues:['Buig voorover vanuit de heupen, knieën licht gebogen, rug neutraal','Trek de elleboog naar je heup, niet naar je oor','Schouderbladen eerst naar achter en omlaag, gecontroleerd laten zakken']},
+{id:'plank',n:'Plank',sets:3,lo:30,hi:60,u:'sec',dose:'3 sets × 30–60 s',m:{Core:1},
+ lad:[['Plank','Ellebogen onder de schouders, lichaam één rechte lijn.',svg(P.plank)],
+  ['Lange hefboom','Ellebogen 10–15 cm verder naar voren. Een langere hefboom maakt het zwaarder voor de buikspieren.',svg(`<polyline points="34,101 140,78"/><polyline points="140,78 166,104 190,104"/>${hd(154,72)}`)],
+  ['RKC-plank','Ellebogen naar je tenen trekken en alles maximaal aanspannen: bilspieren, dijen, buik. Houd 10–20 s vol.',svg(P.plank,tx(70,58,'100%'))],
+  ['Plank met beenlift','Beurtelings één been 10 cm heffen. De romp mag niet draaien.',svg(`<polyline points="34,101 146,76"/><polyline points="146,76 148,104 176,104"/><polyline points="90,88 30,82"/>${hd(160,70)}`)]],
+ mus:[['p','Rechte buikspier','Gaat doorzakken van de onderrug tegen'],['p','Schuine buikspieren en transversus','Verstijven de romp'],['s','Bilspieren en quadriceps','Houden bekken en benen in lijn'],['s','Serratus anterior','Houdt de schouderbladen stabiel']],
+ ev:[['De RKC-plank gaf ongeveer dubbel zoveel activatie van de rechte en schuine buikspieren als een gewone plank.','Schoenfeld e.a., 2014'],['Stabilisatie-oefeningen zoals de plank trainen het uithoudingsvermogen van de romp met een lage belasting voor de wervelkolom. Meerdere korte, goed uitgevoerde houdingen zijn beter dan één lange.','McGill, 2010']],
+ cues:['Ellebogen onder de schouders','Bilspieren en buik aanspannen, bekken licht gekanteld','Rustig doorademen, niet doorzakken']}];
+const DEF={push:1,squat:0,lunge:0,bridge:0,row:1,plank:0};
+const FACTS=[
+['Push-ups doen niet onder voor de bankdrukbank','Bij vergelijkbare inspanning gaven push-ups en bankdrukken evenveel spier- en krachtwinst in de borst.','Kikuchi & Nakazato, 2017; Calatayud e.a., 2015'],
+['Licht gewicht werkt, als je dicht bij falen komt','Sets met lichte belasting tot (bijna) falen gaven vergelijkbare hypertrofie als zware sets.','Schoenfeld e.a., 2015; Morton e.a., 2016'],
+['…maar niet eindeloos licht','Bij zeer lichte belasting (±20% 1RM) was de groei kleiner. Haal je ruim meer dan 25–30 herhalingen per set, ga dan een niveau hoger.','Lasevicius e.a., 2018'],
+['10+ sets per spier per week','Met 10 of meer sets per spiergroep per week groeiden spieren meer dan met minder sets.','Schoenfeld, Ogborn & Krieger, 2017'],
+['Twee keer per week per spier','Elke spiergroep minstens twee keer per week trainen gaf meer hypertrofie dan één keer. Ma/wo/vr haalt dat ruim.','Schoenfeld, Ogborn & Krieger, 2016'],
+['De 2-voor-2-regel','Haal je twee opeenvolgende sessies de bovengrens van je herhalingsbereik? Ga dan een niveau hoger. De app past die regel toe.','NSCA, Essentials of Strength Training (Haff & Triplett)'],
+['Samen trainen motiveert','Trainen met een partner of in een groep hangt samen met een betere therapietrouw en meer inspanning.','Burke e.a., 2006; Feltz e.a., 2011'],
+['Herstel duurt 24–48 uur','De spiereiwitsynthese blijft tot 1–2 dagen na een training verhoogd. Een rustdag tussen sessies is nuttig.','MacDougall e.a., 1995; Phillips e.a., 1997'],
+['Eiwit: ±1,6 g per kg per dag','Boven ongeveer 1,6 g/kg/dag leverde extra eiwit gemiddeld nauwelijks nog extra vetvrije massa op.','Morton e.a., 2018'],
+['Slaap bouwt mee','Eén nacht slaaptekort verlaagde de spiereiwitsynthese met ongeveer 18%.','Lamon e.a., 2021'],
+['Eerst het brein, dan de spier','De vroege krachtwinst komt vooral door een betere aansturing vanuit het zenuwstelsel. Spiergroei is pas na enkele weken meetbaar.','Moritani & deVries, 1979; Seynnes e.a., 2007']];
+const COL=['#2448ff','#ff5b2e','#0b9a5f','#a43be0','#e0a100','#0aa3b8','#d6336c','#5c6b8a'];
+const LVC=['#9db0ff','#2448ff','#ff5b2e','#0b9a5f'];
+
+let embedded;try{embedded=JSON.parse($('#st').textContent)}catch(e){embedded={sessions:[]}}
+let local=null;try{local=JSON.parse(localStorage.getItem('hw-log')||'null')}catch(e){}
+let ALL={},ME='local',VIEW='local',db=null,ready=false,writing=Promise.resolve();
+const seed=(local&&local.u>(embedded.u||0))?local:embedded;
+const okD=s=>/^\d{4}-\d{2}-\d{2}$/.test(s);
+const cleanLv=o=>{const r={};if(o&&typeof o==='object')for(const e of EX){const v=o[e.id];if(Number.isInteger(v)&&v>=0&&v<4)r[e.id]=v}return r};
+const clean=a=>(Array.isArray(a&&a.sessions)?a.sessions:[]).filter(s=>s&&okD(s.d)&&s.s&&typeof s.s==='object').map(s=>({d:s.d,s:s.s,l:cleanLv(s.l)}));
+ALL.local={name:'',sessions:clean(seed),lv:cleanLv(seed&&seed.lv)};
+const MEd=()=>ALL[ME]||{name:'',sessions:[],lv:{}};
+const lvOf=(doc,id)=>{const v=doc&&doc.lv&&doc.lv[id];return Number.isInteger(v)?v:DEF[id]};
+const sLv=(s,id)=>Number.isInteger(s.l&&s.l[id])?s.l[id]:DEF[id];
+let cur='push',ccur='push';const prevLv={};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const nl=s=>pd(s).toLocaleDateString('nl-BE',{weekday:'short',day:'numeric',month:'short'});
+const sortS=l=>l.slice().sort((a,b)=>a.d<b.d?-1:1);
+const tot=a=>(Array.isArray(a)?a:[]).reduce((x,y)=>x+(+y||0),0);
+const nm=id=>(ALL[id]&&String(ALL[id].name||'').trim())||'Naamloos';
+const monday=d=>{d=new Date(d);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+$('#dt').value=iso(new Date());
+
+function stats(l){
+ l=sortS(l);const wk=new Set(l.map(s=>monday(pd(s.d))));let streak=0;const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));
+ if(!wk.has(iso(m)))m.setDate(m.getDate()-7);while(wk.has(iso(m))){streak++;m.setDate(m.getDate()-7)}
+ const tw=monday(new Date()),cw=l.filter(s=>monday(pd(s.d))===tw);
+ const sets=l.reduce((a,s)=>a+Object.values(s.s).reduce((x,y)=>x+(Array.isArray(y)?y.length:0),0),0);
+ return{n:l.length,streak,thisw:cw.length,sets,wd:new Set(cw.map(s=>(pd(s.d).getDay()+6)%7))}
+}
+function lean(k){const q=Math.exp(-1/150),f=(1-q**k)/(1-q);return[.02*f,.05*f]}
+const kg=x=>x.toFixed(1).replace('.',',');
+
+function renderHead(){
+ const st=stats(clean(MEd())),has=!!(MEd().name);
+ $('#meBtn').textContent=has?MEd().name.charAt(0).toUpperCase():'?';
+ const h=new Date().getHours(),g=h<12?'Goeiemorgen':h<18?'Goeiemiddag':'Goeienavond';
+ $('#hello').textContent=has?`${g}, ${MEd().name}`:g;
+ const K=[[st.thisw+'/3','deze week'],[st.streak,st.streak===1?'week op rij':'weken op rij'],[st.n,'sessies'],['+'+kg(lean(st.n)[0])+' kg','spierwinst (min.)']];
+ $('#kpis').innerHTML=K.map(k=>`<div class="stat"><b>${esc(k[0])}</b><span>${k[1]}</span></div>`).join('');
+}
+
+function advice(e,l,lv){
+ l=sortS(l).filter(s=>Array.isArray(s.s[e.id])&&s.s[e.id].length&&sLv(s,e.id)===lv);
+ const nx=lv<3?`Tik op niveau ${lv+2} (${e.lad[lv+1][0]}) en begin weer onderaan het bereik.`:'Je zit op het hoogste niveau: voeg een pauze of trager tempo toe.';
+ if(!l.length)return `<b>Start op niveau ${lv+1}:</b> ${e.lo?'mik op '+e.lo+'–'+e.hi+' '+e.u+' per set':'nette techniek, stop 0–2 herhalingen voor falen'}. Te zwaar? Tik een niveau lager.`;
+ const a=l[l.length-1].s[e.id],b=l.length>1?l[l.length-2].s[e.id]:null;
+ if(!e.hi){const avg=tot(a)/a.length;
+  if(avg>25)return `<b>Niveau omhoog:</b> gemiddeld ${avg.toFixed(0)} herhalingen per set. Boven ±25–30 wordt de groeiprikkel kleiner. ${nx}`;
+  return `<b>Doel:</b> totaal ${tot(a)+2} of meer (vorige keer ${tot(a)}). Kleine stappen van +1–2 herhalingen per sessie zijn genoeg.`}
+ const top=x=>x&&x.length>=e.sets&&x.every(v=>+v>=e.hi);
+ if(top(a)&&top(b))return `<b>${e.id==='row'?'Zwaarder maken!':'Niveau omhoog!'}</b> Twee sessies op rij ${e.hi} ${e.u} in elke set (2-voor-2-regel). ${e.id==='row'?'Voeg ongeveer 5–10% gewicht toe (1–2 boeken of een halve liter water) en begin weer bij '+e.lo+' reps, of ':''}${nx}`;
+ if(top(a))return `<b>Bijna:</b> nog één sessie met ${e.hi} ${e.u} in elke set, daarna ga je een niveau hoger.`;
+ return `<b>Doel:</b> +1 ${e.u==='sec'?'tot 5 s':'herhaling'} per set ten opzichte van vorige keer (totaal ${tot(a)} → ${tot(a)+(e.u==='sec'?5*e.sets:e.sets)}), tot ${e.hi} ${e.u} per set.`;
+}
+const lvBtns=(e,sel,attr)=>`<div class="lv" role="group" aria-label="Niveau ${e.n}">${e.lad.map((v,i)=>`<button type="button" ${attr}="${e.id}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Niveau ${i+1}: ${v[0]}">${v[2]}Niv. ${i+1}</button>`).join('')}</div>`;
+
+function renderToday(){
+ const d=$('#dt').value,me=MEd(),l=clean(me),ex=l.find(s=>s.d===d);
+ const keep={};document.querySelectorAll('#exlist input').forEach(i=>{if(i.value)keep[i.dataset.e+i.dataset.i]=i.value});
+ const prev=id=>{const p=sortS(l).filter(s=>s.d<d&&Array.isArray(s.s[id])&&s.s[id].length);return p[p.length-1]};
+ $('#exlist').innerHTML=EX.map(e=>{const p=prev(e.id),v=ex&&Array.isArray(ex.s[e.id])?ex.s[e.id]:[],lv=lvOf(me,e.id),V=e.lad[lv];
+  return `<article class="box ex${ex?' done':''}"><div class="exh"><div class="pic">${V[2]}</div><div><div class="lvn">Niveau ${lv+1} · ${V[0]}</div><h3>${e.n}</h3><div class="dose">${e.dose}</div></div></div>
+  ${lvBtns(e,lv,'data-lv')}
+  <div class="sets">${Array.from({length:e.sets},(_,i)=>{const val=keep[e.id+i]??(v[i]!=null?+v[i]:'');return `<label>Set ${i+1}<input inputmode="numeric" pattern="[0-9]*" data-e="${e.id}" data-i="${i}" value="${esc(val)}" placeholder="${p&&p.s[e.id][i]!=null?esc(+p.s[e.id][i]):'–'}" aria-label="${e.n} set ${i+1} (${e.u})"></label>`}).join('')}</div>
+  <div class="tip">${advice(e,l,lv)}</div></article>`}).join('');
+}
+$('#dt').onchange=()=>{document.querySelectorAll('#exlist input').forEach(i=>i.value='');renderToday()};
+$('#exlist').onclick=ev=>{const b=ev.target.closest('[data-lv]');if(!b)return;const me=MEd();
+ const lv={...cleanLv(me.lv),[b.dataset.lv]:+b.dataset.i};save({name:me.name||'',sessions:clean(me),lv},'Niveau '+(+b.dataset.i+1)+' gekozen');};
+$('#fill').onclick=()=>document.querySelectorAll('#exlist input').forEach(i=>{if(!i.value&&i.placeholder!=='–')i.value=i.placeholder});
+$('#save').onclick=()=>{
+ if(db&&ME!=='local'&&!ALL[ME]){askName(true);return}
+ const d=$('#dt').value;if(!okD(d))return;const s={},me=MEd(),lvl={};
+ document.querySelectorAll('#exlist input').forEach(i=>{const n=parseInt(i.value,10);if(n>=0&&n<1000){(s[i.dataset.e]=s[i.dataset.e]||[])[+i.dataset.i]=n}});
+ for(const k in s){s[k]=s[k].filter(v=>v!=null);lvl[k]=lvOf(me,k)}
+ const l=clean(me).filter(x=>x.d!==d);l.push({d,s,l:lvl});
+ document.querySelectorAll('#exlist input').forEach(i=>i.value='');
+ save({name:me.name||'',sessions:sortS(l),lv:cleanLv(me.lv)},'Opgeslagen ✓ '+nl(d)+' afgevinkt');
+};
+let mt;
+function flash(t){$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',3500)}
+function save(doc,ok){
+ doc.u=Date.now();ALL[ME]=doc;
+ try{localStorage.setItem('hw-log',JSON.stringify(doc))}catch(e){}
+ renderAll();
+ if(!db||ME==='local'){flash(ok+' (op dit toestel)');return}
+ $('#msg').textContent='Opslaan…';
+ writing=writing.then(()=>db.doc('athletes/'+ME).set(doc)).then(()=>flash(ok)).catch(()=>flash('Lokaal bewaard; online opslaan lukte niet'));
+}
+
+function boardIds(){return Object.keys(ALL).filter(id=>id!=='local'||(ME==='local'&&clean(ALL.local).length))}
+function renderBoard(){
+ const ids=boardIds();
+ const rows=ids.map(id=>({id,...stats(clean(ALL[id]))})).sort((a,b)=>b.thisw-a.thisw||b.streak-a.streak||b.n-a.n);
+ $('#board').innerHTML=rows.length?rows.map(r=>{const c=COL[ids.indexOf(r.id)%COL.length],name=r.id==='local'?'Jij':nm(r.id);
+  return `<button class="ath${r.id===ME?' mine':''}" data-a="${esc(r.id)}"><span class="av" style="background:${c}">${esc(name.charAt(0).toUpperCase())}</span><span><b>${esc(name)}${r.id===ME&&r.id!=='local'?' (jij)':''}</b><span class="small mut" style="display:block">${r.streak} ${r.streak===1?'week':'weken'} op rij · ${r.n} sessies</span><span class="wk" aria-label="Deze week ma wo vr">${[0,2,4].map(d=>`<i class="${r.wd.has(d)?'y':''}"></i>`).join('')}</span></span><span class="sc"><b>${r.thisw}/3</b><span class="small mut">deze week</span></span></button>`}).join('')
+  :'<div class="box"><p class="mut" style="margin:0">Nog niemand heeft getraind. Wees de eerste!</p></div>';
+ $('#cchips').innerHTML=EX.map(e=>`<button aria-pressed="${e.id===ccur}" data-c="${e.id}">${e.n}</button>`).join('');
+ const e=EX.find(x=>x.id===ccur);
+ const ser=ids.map((id,i)=>({name:id==='local'?'Jij':nm(id),c:COL[i%COL.length],pts:pts(clean(ALL[id]),ccur)}));
+ lineChart($('#cmp'),ser,'Totaal '+e.u+' per sessie','cmp');
+ $('#legend').innerHTML=ser.filter(s=>s.pts.length).map(s=>`<span class="lg"><i style="background:${s.c}"></i>${esc(s.name)}</span>`).join('');
+}
+$('#board').onclick=ev=>{const b=ev.target.closest('[data-a]');if(b){VIEW=b.dataset.a;location.hash='progressie'}};
+$('#cchips').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b){ccur=b.dataset.c;renderBoard()}};
+
+const obs={};
+function lineChart(sv,series,label,key){
+ if(obs[key])obs[key].disconnect();
+ const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight,all=series.flatMap(s=>s.pts);if(!W)return;
+  if(!all.length){sv.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".55" font-size="15">Nog geen sessies voor deze oefening.</text>`;return}
+  const ds=[...new Set(all.map(p=>p.d))].sort(),l=40,r=14,t=22,b=30,mx=Math.max(...all.map(p=>p.v))*1.2||1;
+  const t0=pd(ds[0]).getTime(),t1=pd(ds[ds.length-1]).getTime();
+  const X=d=>t1===t0?(l+W-r)/2:l+(pd(d).getTime()-t0)/(t1-t0)*(W-l-r),Y=v=>t+(H-t-b)*(1-v/mx);
+  let g='';[0,.5,1].forEach(f=>{const v=Math.round(mx*f);g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${v}</text>`});
+  series.forEach(s=>{if(!s.pts.length)return;g+=`<polyline points="${s.pts.map(p=>X(p.d)+','+Y(p.v)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round"/>`;
+   g+=s.pts.map(p=>`<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="5" fill="${s.byLv?LVC[p.lv]:s.c}" stroke="var(--sf)" stroke-width="1.5"><title>${esc(s.name)} · ${nl(p.d)}: ${p.v} (niveau ${p.lv+1})</title></circle>`).join('')});
+  g+=`<text x="${l}" y="${H-8}" font-size="12" fill="currentColor" opacity=".6">${nl(ds[0])}</text>`;
+  if(ds.length>1)g+=`<text x="${W-r}" y="${H-8}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${nl(ds[ds.length-1])}</text>`;
+  g+=`<text x="${l}" y="12" font-size="12" fill="currentColor" opacity=".6">${esc(label)}</text>`;sv.innerHTML=g};
+ obs[key]=new ResizeObserver(draw);obs[key].observe(sv);
+}
+function pts(l,id){return sortS(l).filter(s=>Array.isArray(s.s[id])&&s.s[id].length).map(s=>({d:s.d,v:tot(s.s[id]),lv:sLv(s,id)}))}
+
+function fillPick(){
+ const ids=boardIds();if(!ALL[VIEW])VIEW=ALL[ME]?ME:(ids[0]||ME);
+ const o=ids.map(id=>`<option value="${esc(id)}"${id===VIEW?' selected':''}>${esc(id==='local'?'Jij':nm(id))}${id===ME&&id!=='local'?' (jij)':''}</option>`).join('')||'<option>Jij</option>';
+ $('#pick').innerHTML=o;$('#pick2').innerHTML=o;
+}
+$('#pick').onchange=e=>{VIEW=e.target.value;renderView()};
+$('#pick2').onchange=e=>{VIEW=e.target.value;renderView()};
+
+function renderProg(){
+ const doc=ALL[VIEW]||{},l=clean(doc),mine=VIEW===ME;
+ $('#chips').innerHTML=EX.map(e=>`<button aria-pressed="${e.id===cur}" data-c="${e.id}">${e.n}</button>`).join('');
+ const e=EX.find(x=>x.id===cur),lv=lvOf(doc,cur);$('#advice').innerHTML=(mine?'':`<span class="mut">${esc(nm(VIEW))} · </span>`)+advice(e,l,lv);
+ lineChart($('#ch'),[{name:VIEW==='local'?'Jij':nm(VIEW),c:'#2448ff',byLv:1,pts:pts(l,cur)}],'Totaal '+e.u+' per sessie','ch');
+ $('#lvleg').innerHTML='Kleur van de punt = niveau: '+e.lad.map((v,i)=>`<span class="lg"><i style="background:${LVC[i]}"></i>${i+1}</span>`).join('');
+ const today=new Date(),st=new Date(today);st.setDate(st.getDate()-((st.getDay()+6)%7)-49);
+ const done=new Set(l.map(s=>s.d));let c='',pl=0,dn=0;
+ ['ma','di','wo','do','vr','za','zo'].forEach(x=>c+=`<div style="background:none">${x}</div>`);
+ for(let i=0;i<56;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=iso(d),w=(d.getDay()+6)%7,p=[0,2,4].includes(w),fut=d>today;
+  if(p&&!fut){pl++;if(done.has(k))dn++}
+  c+=`<div class="${p?'pl ':''}${done.has(k)?(p?'dn':'ex2'):''}" title="${k}" style="${fut?'opacity:.35':''}">${d.getDate()}</div>`}
+ $('#cal').innerHTML=c;$('#adh').textContent=`${dn} van ${pl} geplande dagen gedaan (${pl?Math.round(dn/pl*100):0}%).`;
+ const h=sortS(l).reverse();
+ $('#hist').innerHTML=h.length?`<tr><th>Datum</th>${EX.map(e=>`<th class="n">${e.n.split(' ').pop()}</th>`).join('')}${mine?'<th></th>':''}</tr>`+h.map(s=>`<tr><td>${nl(s.d)}</td>${EX.map(e=>`<td class="n">${Array.isArray(s.s[e.id])?tot(s.s[e.id])+` <span class="mut small">N${sLv(s,e.id)+1}</span>`:'–'}</td>`).join('')}${mine?`<td><button class="del" data-del="${s.d}" aria-label="Verwijder ${s.d}">✕</button></td>`:''}</tr>`).join(''):'<tr><td class="mut">Nog geen sessies.</td></tr>';
+}
+$('#chips').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b){cur=b.dataset.c;renderProg()}};
+$('#hist').onclick=ev=>{const b=ev.target.closest('[data-del]');if(!b||VIEW!==ME)return;
+ if(b.dataset.arm){const me=MEd();save({name:me.name||'',sessions:clean(me).filter(s=>s.d!==b.dataset.del),lv:cleanLv(me.lv)},'Sessie verwijderd')}
+ else{b.dataset.arm=1;b.textContent='Zeker?'}};
+
+function renderMass(){
+ const L=clean(ALL[VIEW]||{});
+ const now=new Date(),from=new Date(now);from.setDate(now.getDate()-6);const f=iso(from),t=iso(now);
+ const M={};EX.forEach(e=>Object.keys(e.m).forEach(k=>M[k]=0));
+ L.filter(s=>s.d>=f&&s.d<=t).forEach(s=>EX.forEach(e=>{const n=Array.isArray(s.s[e.id])?s.s[e.id].length:0;for(const k in e.m)M[k]+=n*e.m[k]}));
+ const mx=Math.max(20,...Object.values(M));
+ $('#meters').innerHTML=Object.entries(M).map(([k,v])=>`<div class="meter"><span>${k}</span><div class="track"><i class="${v>=10?'hi':''}" style="width:${v/mx*100}%"></i><u style="left:${10/mx*100}%"></u></div><b style="text-align:right">${String(v).replace('.',',')}</b></div>`).join('');
+ const l=sortS(L),n=l.length,[lo,hi]=lean(n);
+ $('#lean').textContent=n?`+${kg(lo)} tot ${kg(hi)} kg`:'0 kg';
+ $('#leanx').textContent=n?`Op basis van ${n} afgevinkte sessies.`:'Vink de eerste sessie af om de schatting te starten.';
+ if(!n){$('#wk').innerHTML='';return}
+ const w0=pd(monday(pd(l[0].d)));const rows={};
+ l.forEach(s=>{const w=Math.floor((pd(s.d)-w0)/6048e5);rows[w]=(rows[w]||0)+1});
+ const lastW=Math.floor((new Date()-w0)/6048e5);let c=0,r='';
+ for(let w=0;w<=lastW;w++){c+=rows[w]||0;const[a,b]=lean(c);r+=`<tr><td>Week ${w+1}</td><td class="n">${rows[w]||0}/3</td><td class="n">${c}</td><td class="n">${a.toFixed(2).replace('.',',')}–${b.toFixed(2).replace('.',',')} kg</td></tr>`}
+ $('#wk').innerHTML='<tr><th>Week</th><th class="n">Sessies</th><th class="n">Totaal</th><th class="n">Geschat</th></tr>'+r;
+}
+
+function renderLib(){
+ const me=MEd();
+ $('#lib').innerHTML=EX.map(e=>{const mine=lvOf(me,e.id),sel=prevLv[e.id]??mine,V=e.lad[sel];
+ return `<article class="box card"><h3>${e.n}</h3><div class="dose">${e.dose}</div>
+ ${lvBtns(e,sel,'data-pv')}
+ <div class="vd"><div class="pic" style="max-width:340px">${V[2]}</div><b style="margin-top:10px">Niveau ${sel+1} · ${V[0]}${sel===mine?' <span class="role">Jouw niveau</span>':''}</b><span class="small">${V[1]}</span>
+ ${sel!==mine?`<div style="margin-top:10px"><button data-set="${e.id}" data-i="${sel}">Maak dit mijn niveau</button></div>`:''}</div>
+ <p class="small" style="margin:12px 0 0"><b>Aandachtspunten</b></p><ul>${e.cues.map(c=>`<li>${c}</li>`).join('')}</ul>
+ <p class="small" style="margin:12px 0 0"><b>Spieren</b></p><table class="mt"><tbody>${e.mus.map(m=>`<tr><td><span class="role ${m[0]==='p'?'':'s'}">${m[0]==='p'?'Hoofdspier':'Helpt mee'}</span></td><td><b>${m[1]}</b><br><span class="mut">${m[2]}</span></td></tr>`).join('')}</tbody></table>
+ <div class="ev"><b>Wat zegt het onderzoek?</b>${e.ev.map(x=>`<p>${x[0]} <cite>(${x[1]})</cite></p>`).join('')}</div></article>`}).join('');
+}
+$('#lib').onclick=ev=>{const p=ev.target.closest('[data-pv]');if(p){prevLv[p.dataset.pv]=+p.dataset.i;renderLib();return}
+ const s=ev.target.closest('[data-set]');if(s){const me=MEd();delete prevLv[s.dataset.set];save({name:me.name||'',sessions:clean(me),lv:{...cleanLv(me.lv),[s.dataset.set]:+s.dataset.i}},'Niveau '+(+s.dataset.i+1)+' gekozen')}};
+$('#facts').innerHTML=FACTS.map(f=>`<div class="fact"><b>${f[0]}</b>${f[1]}<cite>${f[2]}</cite></div>`).join('');
+
+function askName(first){
+ $('#ovT').textContent=first&&!ALL[ME]?'Wie traint er mee?':'Naam wijzigen';
+ $('#nm').value=ALL[ME]&&ALL[ME].name||'';$('#ov').hidden=false;$('#ovX').hidden=!!first&&!ALL[ME]&&!!db;setTimeout(()=>$('#nm').focus(),50);
+}
+$('#ovX').onclick=()=>{$('#ov').hidden=true};
+$('#meBtn').onclick=()=>askName(false);
+$('#nameForm').onsubmit=ev=>{ev.preventDefault();const v=$('#nm').value.trim().slice(0,24);if(!v)return;
+ const src=ALL[ME]||ALL.local||{};$('#ov').hidden=true;save({name:v,sessions:clean(src),lv:cleanLv(src.lv)},'Welkom, '+v+'!');};
+
+const views=['vandaag','ploeg','progressie','spiermassa','oefeningen','wetenschap'];
+const view=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'vandaag'};
+function renderView(){fillPick();const v=view();
+ if(v==='vandaag')renderToday();if(v==='ploeg')renderBoard();if(v==='progressie')renderProg();if(v==='spiermassa')renderMass();if(v==='oefeningen')renderLib()}
+function renderAll(){renderHead();renderView()}
+function route(){const v=view();
+ views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ $('#fab').hidden=v!=='vandaag';renderView();scrollTo(0,0)}
+addEventListener('hashchange',route);
+renderHead();route();
+// ---- Supabase-opslag (geen login: elk toestel krijgt een eigen id) ----
+const CFG=window.WORKOUT_CONFIG||{};
+const SB=CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY?{url:CFG.SUPABASE_URL.replace(/\/$/,''),key:CFG.SUPABASE_ANON_KEY}:null;
+const hdr=()=>({apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'});
+let myId=null;try{myId=localStorage.getItem('hw-id')}catch(e){}
+if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));try{localStorage.setItem('hw-id',myId)}catch(e){}}
+db=SB?{doc:p=>({set:doc=>fetch(SB.url+'/rest/v1/athletes?on_conflict=id',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:p.split('/')[1],name:doc.name,data:{sessions:doc.sessions,lv:doc.lv},updated_at:new Date().toISOString()})}).then(r=>{if(!r.ok)throw new Error(r.status)})})}:null;
+async function pull(){
+ if(!SB)return;
+ try{
+  const r=await fetch(SB.url+'/rest/v1/athletes?select=id,name,data,updated_at',{headers:hdr()});if(!r.ok)throw new Error(r.status);
+  const rows=await r.json(),fresh={};
+  rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),u:Date.parse(v.updated_at)||0}});
+  const keepLocal=ALL.local;ALL=fresh;if(!ALL[ME])ALL.local=keepLocal;
+  if(!ready){ready=true;if(!ALL[ME])askName(true)}
+  $('#store').textContent='Gedeeld logboek: iedereen met de link ziet de namen en sessies van de ploeg.';
+  const typing=document.activeElement&&document.activeElement.matches('#exlist input,#nm');
+  renderHead();if(!(typing&&view()==='vandaag'))renderView();renderClaim();
+ }catch(e){$('#store').textContent='Kon de ploeg niet laden. Wat je opslaat, blijft op dit toestel.'}
+}
+// Op een nieuw toestel: kies je bestaande naam om verder te gaan
+function renderClaim(){
+ const box=$('#claim');if(!box)return;
+ const ids=Object.keys(ALL).filter(id=>id!=='local'&&id!==ME);
+ box.innerHTML=ids.length&&!ALL[ME]?'<p class="small mut" style="margin:14px 0 6px">Al eerder getraind op een ander toestel? Tik op je naam:</p><div class="row">'+ids.map(id=>`<button type="button" data-claim="${esc(id)}">${esc(nm(id))}</button>`).join('')+'</div>':'';
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-claim]');if(!b)return;
+ ME=b.dataset.claim;VIEW=ME;try{localStorage.setItem('hw-id',ME)}catch(e){}
+ delete ALL.local;$('#ov').hidden=true;renderAll();flash('Welkom terug, '+nm(ME)+'!')});
+if(SB){ME=myId;VIEW=ME;$('#store').textContent='Verbinden met de ploeg…';pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+else{$('#store').textContent='Nog geen database ingesteld: je logboek blijft op dit toestel.';if(!clean(ALL.local).length&&!ALL.local.name)askName(true)}
+}
+</script>
+</body>
+</html>
