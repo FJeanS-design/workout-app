@@ -15,7 +15,7 @@
 <script src="config.js"></script>
 <title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:opsz,wght@9..144,300..500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a training app for a group of friends, direct, a physio's eye.
    IDEA: a phone fitness app: app bar, cards, a bottom tab bar, level pickers you tap.
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
 .brand{display:flex;align-items:center;font-size:inherit}
 .wm{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1}
-.w1{font-size:24px;font-weight:800;letter-spacing:-.035em;font-style:italic;color:#fff}.w1 .dot{color:#EFD3C5}
+.w1{font-family:Archivo,"DM Sans",sans-serif;font-size:24px;font-weight:800;letter-spacing:-.035em;font-style:italic;color:#fff}.w1 .dot{color:#EFD3C5}
 .db{width:100%;height:8px;margin-top:5px;fill:none;stroke:#EFD3C5;stroke-width:1;vector-effect:non-scaling-stroke}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
 .tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -241,6 +241,39 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div id="plBody" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
 </div>
 
+<style>
+body{font-family:"DM Sans",system-ui,sans-serif;font-weight:400;letter-spacing:-.005em}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(26px,6vw,32px)}h3{font-size:19px}
+.hello{font-weight:300;font-size:clamp(28px,7vw,36px)}
+b,strong{font-weight:500}
+.box{border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 1px 1px rgba(31,59,45,.03),0 10px 30px rgba(31,59,45,.05),0 0 0 1px var(--line)}
+.stat{border-radius:20px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}.stat b{font-family:Fraunces,serif;font-weight:400;font-size:26px}
+button{font-weight:500;border-width:1px;border-radius:14px}
+.pri{box-shadow:none}
+.fab button{font-weight:500}.fab .play{box-shadow:0 8px 24px rgba(31,59,45,.18)}
+.pic{background:var(--blue2);border-radius:18px}
+.lv button{background:var(--sf);border:1px solid var(--line);border-radius:14px}
+.lv button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue);color:var(--bt)}
+.lvn{font-weight:500;letter-spacing:.02em;font-size:12.5px;text-transform:uppercase;opacity:.85}
+.tip{border-radius:16px;background:var(--card);line-height:1.55}.tip b{font-weight:500}
+.sv{border-radius:14px;border-width:1px;font-weight:500;background:var(--sf)}
+.tabs{border-top:1px solid var(--line)}.tabs svg{stroke-width:1.5}.tabs a[aria-current] svg{stroke-width:1.9}.tabs a{font-weight:500}
+.chips button{border-width:1px;font-weight:500}
+.ath{border-radius:22px;box-shadow:0 0 0 1px var(--line)}.ath b{font-weight:500}.ath .sc b{font-family:Fraunces,serif;font-weight:400}
+.big{font-family:Fraunces,serif;font-weight:300}
+.fact{border-radius:22px;border-top:0;box-shadow:0 0 0 1px var(--line)}.fact b{font-family:Fraunces,serif;font-weight:400}
+.role{font-weight:500}
+.val{font-family:Fraunces,serif;font-weight:300;font-size:76px}
+.kp{gap:10px}.kp button{font-weight:300;font-size:26px;border-radius:20px;box-shadow:0 0 0 1px var(--line);background:var(--sf)}
+.kp .ok{background:var(--blue);box-shadow:none}
+.rest .cd{font-family:Fraunces,serif;font-weight:300;font-size:96px}
+.prog{height:3px}
+.dlg{border-radius:28px 28px 0 0}.dlg input{border-width:1px;border-radius:16px}
+.track{height:10px}.track i{border-radius:5px}
+.seg button[aria-pressed=true]{box-shadow:0 0 0 1px var(--line)}
+@media(min-width:600px){.dlg{border-radius:28px}}
+</style>
 <script id="st" type="application/json">{"v":1,"u":0,"sessions":[]}</script>
 <script>
 {
@@ -251,7 +284,7 @@ const fl='<line x1="6" y1="108" x2="194" y2="108" stroke="currentColor" stroke-w
 const svg=(b,x='')=>`<svg viewBox="0 0 200 120" aria-hidden="true" style="color:var(--ink)">${fl}${x}<g ${F}>${b}</g></svg>`;
 const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="currentColor" stroke="none"/>`;
 const bx=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="currentColor" opacity=".25"/>`;
-const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="17" font-weight="800" fill="#B86F5A" font-family="Archivo,sans-serif">${t}</text>`;
+const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="12" font-weight="500" letter-spacing=".04em" fill="#B86F5A" font-family="DM Sans,sans-serif">${t}</text>`;
 const tbl='<g stroke="currentColor" stroke-width="4" opacity=".45"><line x1="70" y1="26" x2="196" y2="26"/><line x1="186" y1="26" x2="186" y2="108"/></g>';
 const P={push:`<polyline points="32,101 146,70"/><polyline points="146,70 150,104"/>${hd(162,62)}`,
  squat:`<polyline points="112,104 124,76 88,76"/><polyline points="88,76 104,36"/><polyline points="104,42 150,48"/>${hd(110,24)}`,
@@ -311,7 +344,7 @@ const EX=[
 // ---- Bewegende figuren: twee houdingen (A = start, B = eindpunt), vloeiend geanimeerd ----
 const PZ=s=>Object.fromEntries(s.trim().split(/\s+/).map(t=>{const[k,v]=t.split(':');return[k,v.split(',').map(Number)]}));
 const OV=(b,s)=>({...b,...PZ(s)});
-const SEG=[[['hp','kn2','an2','to2'],8,.32],[['sh','el2','ha2'],7,.32],[['hp','sh'],14,1],[['hp','kn','an','to'],9.5,1],[['sh','el','ha'],8,1]];
+const SEG=[[['hp','kn2','an2','to2'],1.6,.38],[['sh','el2','ha2'],1.6,.38],[['hp','sh'],2.6,1],[['hp','kn','an','to'],2.2,1],[['sh','el','ha'],2.2,1]];
 const rc=(x,y,w,h)=>({r:[x,y,w,h]});
 const chair=(x,y)=>[rc(x,y,48,6),rc(x+2,y+6,5,128-y-6),rc(x+41,y+6,5,128-y-6)];
 function fig(v,anim){
@@ -319,17 +352,17 @@ function fig(v,anim){
  const kt=seq.map(s=>s[1]).join(';'),ks=seq.slice(1).map(()=>'.45 0 .55 1').join(';'),P=k=>k==='A'?A:B;
  const ani=(at,f)=>anim&&v.B?`<animate attributeName="${at}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keyTimes="${kt}" keySplines="${ks}" values="${seq.map(s=>f(P(s[0]))).join(';')}"/>`:'';
  const pts=(p,k)=>k.map(x=>p[x].join(',')).join(' ');
- let g=`<ellipse cx="${(A.hp[0]+A.an[0])/2}" cy="129" rx="70" ry="4" fill="currentColor" opacity=".07"/><line x1="4" y1="129" x2="236" y2="129" stroke="currentColor" stroke-width="2" opacity=".3"/>`;
- (v.pr||[]).forEach(p=>{if(p.r)g+=`<rect x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="3" fill="currentColor" opacity=".22"/>`;
-  if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="5" fill="#B86F5A">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
+ let g=`<ellipse cx="${(A.hp[0]+A.an[0])/2}" cy="129.5" rx="64" ry="3" fill="currentColor" opacity=".06"/><line x1="10" y1="129" x2="230" y2="129" stroke="currentColor" stroke-width=".8" opacity=".28"/>`;
+ (v.pr||[]).forEach(p=>{if(p.r)g+=`<rect x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="2.5" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>`;
+  if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="4" fill="#B86F5A" fill-opacity=".18" stroke="#B86F5A" stroke-width="1.2">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
  g+='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">';
  SEG.forEach(([k,w,o])=>{g+=`<polyline points="${pts(A,k)}" stroke-width="${w}" opacity="${o}">${ani('points',q=>pts(q,k))}</polyline>`});
  g+='</g>';
- g+=`<circle r="4.5" fill="currentColor" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
- g+=`<circle r="11" fill="currentColor" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
- if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#B86F5A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-dasharray="4 5"/><polyline points="${a-5},${b+6} ${a},${b} ${a+5},${b+6}"/><polyline points="${c-5},${d-6} ${c},${d} ${c+5},${d-6}"/></g>`}
- if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-9}" x2="${A[c][0]}" y2="${A[c][1]-9}" stroke="#4E8B67" stroke-width="2.5" stroke-dasharray="3 5">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-9)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-9)}</line>`}
- if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="17" font-weight="800" fill="#B86F5A" font-family="Archivo,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
+ g+=`<circle r="2" fill="currentColor" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
+ g+=`<circle r="7.5" fill="var(--sf)" stroke="currentColor" stroke-width="2" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
+ if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#B86F5A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9"><line x1="${a}" y1="${b+2}" x2="${c}" y2="${d-2}" stroke-dasharray="2 4"/><polyline points="${a-4},${b+5} ${a},${b} ${a+4},${b+5}"/><polyline points="${c-4},${d-5} ${c},${d} ${c+4},${d-5}"/></g>`}
+ if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-6}" x2="${A[c][0]}" y2="${A[c][1]-6}" stroke="#4E8B67" stroke-width="1" stroke-dasharray="1.5 3.5" stroke-linecap="round">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-6)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-6)}</line>`}
+ if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="12" font-weight="500" letter-spacing=".04em" fill="#B86F5A" font-family="DM Sans,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
  return `<svg viewBox="0 -14 240 150" aria-hidden="true" style="color:var(--ink)">${g}</svg>`;
 }
 const PU_A=PZ('hd:192,78 sh:178,86 el:179,107 ha:180,128 el2:184,107 ha2:186,128 hp:100,105 kn:66,115 an:32,124 to:26,128 kn2:66,117 an2:34,125 to2:28,128');
