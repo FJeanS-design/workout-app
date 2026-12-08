@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="description" content="Home workout logboek voor vrienden: 3x per week, niveaus, progressie en ploeg.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2448ff">
+<meta name="theme-color" content="#1F3B2D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +22,7 @@
    PICTURE: today's workout cards with the drawn posture for your current level.
    COLOUR and TYPE: cool app grey ground, white cards, cobalt app bar, signal orange accent; Archivo.
    LAYOUT: sticky app bar, one column of cards up to 760px, fixed tab bar at the bottom. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070a16);--sf:light-dark(#ffffff,#121831);--ink:light-dark(#0d1224,#eef1fb);--mut:light-dark(#5a6280,#9aa3c4);--line:light-dark(#dfe3ef,#262d4a);--card:light-dark(#f3f5fb,#1a2140);--blue:#2448ff;--blue2:light-dark(#e6ebff,#1c2660);--bt:light-dark(#2448ff,#8ea2ff);--acc:#ff5b2e;--ok:light-dark(#0b7a4b,#46d39a);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
+:root{color-scheme:light dark;--bg:light-dark(#F7EDE7,#0C1611);--sf:light-dark(#ffffff,#15231B);--ink:light-dark(#1A231E,#F3ECE8);--mut:light-dark(#6B5F5A,#B5ABA6);--line:light-dark(#EADBD2,#2B3D32);--card:light-dark(#FBF4F0,#1C2D23);--blue:#1F3B2D;--blue2:light-dark(#F3DFD4,#24382C);--bt:light-dark(#1F3B2D,#A8D5B9);--acc:#B86F5A;--ok:light-dark(#3E7A57,#6FC496);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -46,11 +46,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 <style>
 .appbar{flex:none;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{display:flex;align-items:center;gap:10px;font-size:inherit}
-.mark{width:34px;height:34px;flex:none}
-.wm{display:flex;flex-direction:column;line-height:1}
-.w1{font-size:24px;font-weight:800;letter-spacing:-.045em;text-transform:lowercase;font-style:italic;transform:skewX(-4deg)}
-.w2{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}
+.brand{display:flex;align-items:center;font-size:inherit}
+.wm{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1}
+.w1{font-size:24px;font-weight:800;letter-spacing:-.035em;font-style:italic;color:#fff}.w1 .dot{color:#EFD3C5}
+.db{width:100%;height:8px;margin-top:5px;fill:none;stroke:#EFD3C5;stroke-width:1;vector-effect:non-scaling-stroke}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
 .tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
@@ -59,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
 main{padding-bottom:28px}
 </style>
-<header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="none" stroke="#fff" stroke-width="3.2"/><polyline points="10,20.5 18,12.5 26,20.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="10,27.5 18,19.5 26,27.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg><span class="wm"><span class="w1">daily workout</span></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
+<header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><span class="wm"><span class="w1">daily<span class="dot">.</span>workout</span><svg class="db" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><line x1="5" y1="5" x2="155" y2="5"/><rect x="1" y="1" width="2.4" height="8" rx="1"/><rect x="4.4" y="2.5" width="1.6" height="5" rx=".6"/><rect x="156.6" y="1" width="2.4" height="8" rx="1"/><rect x="154" y="2.5" width="1.6" height="5" rx=".6"/></svg></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
 <nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
 <a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
 <a href="#ploeg"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg>Ploeg</a>
@@ -115,7 +114,7 @@ section.v{display:none;padding:18px 0 0}section.v.on{display:block}
 .tip{margin-top:10px;font-size:14px;padding:9px 11px;border-radius:12px;background:var(--card)}.tip b{color:var(--acc)}
 .fab{flex:none;order:2;background:var(--bg);border-top:1px solid var(--line)}.fab[hidden]{display:none}
 .fab .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px;position:relative}
-.fab button{min-height:52px;border-radius:999px;padding:0 20px;font-size:16px}.fab .play{flex:1;box-shadow:0 8px 24px rgba(36,72,255,.3)}
+.fab button{min-height:52px;border-radius:999px;padding:0 20px;font-size:16px}.fab .play{flex:1;box-shadow:0 8px 24px rgba(31,59,45,.3)}
 .fab span{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:8px;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px}.fab span:empty{display:none}
 input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sf);font-size:16px}
 @media(max-width:420px){.exh{grid-template-columns:96px minmax(0,1fr)}}
@@ -252,7 +251,7 @@ const fl='<line x1="6" y1="108" x2="194" y2="108" stroke="currentColor" stroke-w
 const svg=(b,x='')=>`<svg viewBox="0 0 200 120" aria-hidden="true" style="color:var(--ink)">${fl}${x}<g ${F}>${b}</g></svg>`;
 const hd=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="currentColor" stroke="none"/>`;
 const bx=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="currentColor" opacity=".25"/>`;
-const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="17" font-weight="800" fill="#ff5b2e" font-family="Archivo,sans-serif">${t}</text>`;
+const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="17" font-weight="800" fill="#B86F5A" font-family="Archivo,sans-serif">${t}</text>`;
 const tbl='<g stroke="currentColor" stroke-width="4" opacity=".45"><line x1="70" y1="26" x2="196" y2="26"/><line x1="186" y1="26" x2="186" y2="108"/></g>';
 const P={push:`<polyline points="32,101 146,70"/><polyline points="146,70 150,104"/>${hd(162,62)}`,
  squat:`<polyline points="112,104 124,76 88,76"/><polyline points="88,76 104,36"/><polyline points="104,42 150,48"/>${hd(110,24)}`,
@@ -280,7 +279,7 @@ const EX=[
  lad:[['Reverse lunge','Stap naar achter en zak tot de achterste knie net boven de grond hangt.',svg(P.lunge)],
   ['Lunge met pauze','1–2 s stilhouden onderaan, zonder te veren. Dat traint de stabiliteit.',svg(P.lunge,tx(140,30,'pauze'))],
   ['Deficit reverse lunge','Voorste voet op een step of dik boek: je zakt dieper en de bilspier werkt harder.',svg(`<polyline points="100,58 134,62 134,90"/><polyline points="100,58 82,98 56,104"/><polyline points="100,58 100,24"/><polyline points="100,30 112,46 100,56"/>${hd(100,12)}`,bx(116,92,40,16))],
-  ['Lunge met rugzak','Een rugzak met boeken of flessen geeft extra gewicht.',svg(P.lunge,`<rect x="78" y="28" width="16" height="28" rx="4" fill="#ff5b2e"/>`)]],
+  ['Lunge met rugzak','Een rugzak met boeken of flessen geeft extra gewicht.',svg(P.lunge,`<rect x="78" y="28" width="16" height="28" rx="4" fill="#B86F5A"/>`)]],
  mus:[['p','Gluteus maximus (voorste been)','Strekt de heup bij het omhoog duwen'],['p','Quadriceps (voorste been)','Strekt de knie'],['s','Gluteus medius','Houdt het bekken horizontaal en de knie in lijn'],['s','Adductoren','Helpen de heup strekken en stabiliseren'],['s','Hamstrings','Werken beperkt mee']],
  ev:[['Hoe meer je romp licht voorover helt, hoe harder de gluteus maximus en de hamstrings werken. Met een rechte romp ligt de nadruk meer op de quadriceps.','Farrokhi e.a., 2008'],['Een lange pas met meer heupbuiging verschuift het werk naar de heupstrekkers, een korte pas naar de knie.','Riemann e.a., 2011']],
  cues:['Stap ver genoeg naar achter; licht voorover = meer bilspier','Achterste knie net boven de grond','Duw terug via de hiel, knie boven de voet']},
@@ -293,10 +292,10 @@ const EX=[
  ev:[['De hip thrust gaf een hogere EMG-activatie van de gluteus maximus dan de back squat.','Contreras e.a., 2015'],['Toch gaven 9 weken hip thrusts en 9 weken squats een vergelijkbare groei van de bilspieren. Squats deden ook de quadriceps groeien. Bridges en squats vullen elkaar dus aan.','Plotkin e.a., 2023'],['Met de voeten dichter bij de billen werkt de bilspier relatief harder en de hamstrings minder.','Lehecka e.a., 2017']],
  cues:['Hielen dicht bij je billen, op heupbreedte','Bekken licht kantelen, heupen omhoog tot een rechte lijn','Niet overstrekken in de onderrug']},
 {id:'row',n:'Rows',sets:4,lo:10,hi:12,u:'reps',dose:'4 sets × 10–12, met rugzak, waterbidon of dumbbells',m:{Rug:1,Biceps:.5,'Achterste schouder':.5},
- lad:[['Eenarmige row met steun','Steun met één hand op een stoel of bank, met de andere hand een waterbidon of tas. De steun spaart je onderrug: ideaal om te starten.',svg(`<polyline points="84,104 88,80 90,60"/><polyline points="90,60 136,46"/><polyline points="134,47 158,72"/><polyline points="118,51 106,56 112,76"/>${hd(148,40)}`,bx(140,74,50,6)+bx(144,80,6,28)+bx(180,80,6,28)+`<rect x="102" y="76" width="18" height="24" rx="5" fill="#ff5b2e"/>`)],
-  ['Bent-over row met rugzak','Rugzak met boeken aan beide handvatten. Buig voorover vanuit de heupen met een rechte rug en trek de rugzak naar je buik.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="114" y="72" width="24" height="28" rx="5" fill="#ff5b2e"/>`)],
-  ['Zwaardere rugzak of dumbbells','Meer boeken, een volle jerrycan of dumbbells. Zelfde techniek, meer gewicht: dat is de klassieke progressie.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,96,'+kg'))],
-  ['Row met tempo en pauze','Trek in 1 s op, houd 1 s vast met je schouderbladen samengeknepen en laat in 3 s zakken. Meer tijd onder spanning met hetzelfde gewicht.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#ff5b2e"/>`+tx(150,24,'1-1-3'))]],
+ lad:[['Eenarmige row met steun','Steun met één hand op een stoel of bank, met de andere hand een waterbidon of tas. De steun spaart je onderrug: ideaal om te starten.',svg(`<polyline points="84,104 88,80 90,60"/><polyline points="90,60 136,46"/><polyline points="134,47 158,72"/><polyline points="118,51 106,56 112,76"/>${hd(148,40)}`,bx(140,74,50,6)+bx(144,80,6,28)+bx(180,80,6,28)+`<rect x="102" y="76" width="18" height="24" rx="5" fill="#B86F5A"/>`)],
+  ['Bent-over row met rugzak','Rugzak met boeken aan beide handvatten. Buig voorover vanuit de heupen met een rechte rug en trek de rugzak naar je buik.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="114" y="72" width="24" height="28" rx="5" fill="#B86F5A"/>`)],
+  ['Zwaardere rugzak of dumbbells','Meer boeken, een volle jerrycan of dumbbells. Zelfde techniek, meer gewicht: dat is de klassieke progressie.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#B86F5A"/>`+tx(150,96,'+kg'))],
+  ['Row met tempo en pauze','Trek in 1 s op, houd 1 s vast met je schouderbladen samengeknepen en laat in 3 s zakken. Meer tijd onder spanning met hetzelfde gewicht.',svg(`<polyline points="98,104 106,80 92,58"/><polyline points="92,58 140,44"/><polyline points="138,46 120,52 126,72"/>${hd(152,38)}`,`<rect x="110" y="70" width="32" height="34" rx="6" fill="#B86F5A"/>`+tx(150,24,'1-1-3'))]],
  mus:[['p','Latissimus dorsi','Trekt de arm naar het lichaam: elleboog richting heup'],['p','Middelste trapezius en rhomboïden','Trekken de schouderbladen naar elkaar'],['s','Achterste deltaspier','Trekt de arm naar achter'],['s','Biceps en brachialis','Buigen de elleboog'],['s','Rugstrekkers en hamstrings','Houden je romp statisch in de voorovergebogen houding']],
  ev:[['Bij de bent-over row werken de lats en de bovenrug sterk mee, maar de onderrug wordt ook flink belast doordat je romp voorover hangt. Met steun op een bank daalt die belasting.','Fenwick, Brown & McGill, 2009'],['De grip verschuift het accent: met de handpalmen naar achter werken de bovenrug en de achterste deltaspier meer, met de handpalmen naar voren de biceps.','Lehman e.a., 2004'],['Trekoefeningen naast push-ups houden de balans tussen duwen en trekken. Dat is belangrijk voor de schouderstand en het schouderblad.','Cools e.a., 2007']],
  cues:['Buig voorover vanuit de heupen, knieën licht gebogen, rug neutraal','Trek de elleboog naar je heup, niet naar je oor','Schouderbladen eerst naar achter en omlaag, gecontroleerd laten zakken']},
@@ -322,15 +321,15 @@ function fig(v,anim){
  const pts=(p,k)=>k.map(x=>p[x].join(',')).join(' ');
  let g=`<ellipse cx="${(A.hp[0]+A.an[0])/2}" cy="129" rx="70" ry="4" fill="currentColor" opacity=".07"/><line x1="4" y1="129" x2="236" y2="129" stroke="currentColor" stroke-width="2" opacity=".3"/>`;
  (v.pr||[]).forEach(p=>{if(p.r)g+=`<rect x="${p.r[0]}" y="${p.r[1]}" width="${p.r[2]}" height="${p.r[3]}" rx="3" fill="currentColor" opacity=".22"/>`;
-  if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="5" fill="#ff5b2e">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
+  if(p.at){const f=q=>[q[p.at][0]+p.dx,q[p.at][1]+p.dy];g+=`<rect x="${f(A)[0]}" y="${f(A)[1]}" width="${p.w}" height="${p.h}" rx="5" fill="#B86F5A">${ani('x',q=>f(q)[0])}${ani('y',q=>f(q)[1])}</rect>`}});
  g+='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">';
  SEG.forEach(([k,w,o])=>{g+=`<polyline points="${pts(A,k)}" stroke-width="${w}" opacity="${o}">${ani('points',q=>pts(q,k))}</polyline>`});
  g+='</g>';
  g+=`<circle r="4.5" fill="currentColor" cx="${A.ha[0]}" cy="${A.ha[1]}">${ani('cx',q=>q.ha[0])}${ani('cy',q=>q.ha[1])}</circle>`;
  g+=`<circle r="11" fill="currentColor" cx="${A.hd[0]}" cy="${A.hd[1]}">${ani('cx',q=>q.hd[0])}${ani('cy',q=>q.hd[1])}</circle>`;
- if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#ff5b2e" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-dasharray="4 5"/><polyline points="${a-5},${b+6} ${a},${b} ${a+5},${b+6}"/><polyline points="${c-5},${d-6} ${c},${d} ${c+5},${d-6}"/></g>`}
- if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-9}" x2="${A[c][0]}" y2="${A[c][1]-9}" stroke="#0b9a5f" stroke-width="2.5" stroke-dasharray="3 5">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-9)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-9)}</line>`}
- if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="17" font-weight="800" fill="#ff5b2e" font-family="Archivo,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
+ if(anim&&v.ar){const[a,b,c,d]=v.ar;g+=`<g stroke="#B86F5A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke-dasharray="4 5"/><polyline points="${a-5},${b+6} ${a},${b} ${a+5},${b+6}"/><polyline points="${c-5},${d-6} ${c},${d} ${c+5},${d-6}"/></g>`}
+ if(v.ln&&anim){const[a,c]=v.ln;g+=`<line x1="${A[a][0]}" y1="${A[a][1]-9}" x2="${A[c][0]}" y2="${A[c][1]-9}" stroke="#4E8B67" stroke-width="2.5" stroke-dasharray="3 5">${ani('x1',q=>q[a][0])}${ani('y1',q=>q[a][1]-9)}${ani('x2',q=>q[c][0])}${ani('y2',q=>q[c][1]-9)}</line>`}
+ if(v.tx)g+=`<text x="${v.tx[0]}" y="${v.tx[1]}" font-size="17" font-weight="800" fill="#B86F5A" font-family="Archivo,sans-serif">${v.tx[2]}${anim?'<animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>':''}</text>`;
  return `<svg viewBox="0 -14 240 150" aria-hidden="true" style="color:var(--ink)">${g}</svg>`;
 }
 const PU_A=PZ('hd:192,78 sh:178,86 el:179,107 ha:180,128 el2:184,107 ha2:186,128 hp:100,105 kn:66,115 an:32,124 to:26,128 kn2:66,117 an2:34,125 to2:28,128');
@@ -385,8 +384,8 @@ const FACTS=[
 ['Eiwit: ±1,6 g per kg per dag','Boven ongeveer 1,6 g/kg/dag leverde extra eiwit gemiddeld nauwelijks nog extra vetvrije massa op.','Morton e.a., 2018'],
 ['Slaap bouwt mee','Eén nacht slaaptekort verlaagde de spiereiwitsynthese met ongeveer 18%.','Lamon e.a., 2021'],
 ['Eerst het brein, dan de spier','De vroege krachtwinst komt vooral door een betere aansturing vanuit het zenuwstelsel. Spiergroei is pas na enkele weken meetbaar.','Moritani & deVries, 1979; Seynnes e.a., 2007']];
-const COL=['#2448ff','#ff5b2e','#0b9a5f','#a43be0','#e0a100','#0aa3b8','#d6336c','#5c6b8a'];
-const LVC=['#9db0ff','#2448ff','#ff5b2e','#0b9a5f'];
+const COL=['#1F3B2D','#B86F5A','#4E8B67','#8A6FB0','#C9A227','#4A90A4','#D07A9A','#5c6b8a'];
+const LVC=['#E2B9A7','#1F3B2D','#B86F5A','#4E8B67'];
 
 let embedded;try{embedded=JSON.parse($('#st').textContent)}catch(e){embedded={sessions:[]}}
 let local=null;try{local=JSON.parse(localStorage.getItem('hw-log')||'null')}catch(e){}
@@ -581,7 +580,7 @@ function renderProg(){
  const doc=ALL[VIEW]||{},l=clean(doc),mine=VIEW===ME;
  $('#chips').innerHTML=EX.map(e=>`<button aria-pressed="${e.id===cur}" data-c="${e.id}">${e.n}</button>`).join('');
  const e=EX.find(x=>x.id===cur),lv=lvOf(doc,cur);$('#advice').innerHTML=(mine?'':`<span class="mut">${esc(nm(VIEW))} · </span>`)+advice(e,l,lv);
- lineChart($('#ch'),[{name:VIEW==='local'?'Jij':nm(VIEW),c:'#2448ff',byLv:1,pts:pts(l,cur)}],'Totaal '+e.u+' per sessie','ch');
+ lineChart($('#ch'),[{name:VIEW==='local'?'Jij':nm(VIEW),c:'#1F3B2D',byLv:1,pts:pts(l,cur)}],'Totaal '+e.u+' per sessie','ch');
  $('#lvleg').innerHTML='Kleur van de punt = niveau: '+e.lad.map((v,i)=>`<span class="lg"><i style="background:${LVC[i]}"></i>${i+1}</span>`).join('');
  const today=new Date(),st=new Date(today);st.setDate(st.getDate()-((st.getDay()+6)%7)-49);
  const done=new Set(l.map(s=>s.d));let c='',pl=0,dn=0;

@@ -4,8 +4,8 @@
   "start_url": "./#vandaag",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef1f8",
-  "theme_color": "#2448ff",
+  "background_color": "#F7EDE7",
+  "theme_color": "#1F3B2D",
   "icons": [
     {
       "src": "icon-192.png",
