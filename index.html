@@ -25,7 +25,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070a16);--sf:light-dark(#ffffff,#121831);--ink:light-dark(#0d1224,#eef1fb);--mut:light-dark(#5a6280,#9aa3c4);--line:light-dark(#dfe3ef,#262d4a);--card:light-dark(#f3f5fb,#1a2140);--blue:#2448ff;--blue2:light-dark(#e6ebff,#1c2660);--bt:light-dark(#2448ff,#8ea2ff);--acc:#ff5b2e;--ok:light-dark(#0b7a4b,#46d39a);--sh:0 1px 2px rgba(13,18,36,.06),0 6px 20px rgba(13,18,36,.07),0 0 0 1px var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+.sc{flex:1;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:800}h2{font-size:clamp(24px,5vw,30px)}h3{font-size:18px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .mut{color:var(--mut)}.small{font-size:13.5px}
@@ -42,16 +44,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 <body>
 
 <style>
-.appbar{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.appbar{flex:none;z-index:10;background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
 .appbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
 .appbar h1{font-size:21px}.appbar h1 span{opacity:.7;font-weight:600}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;min-height:56px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
-main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+main{padding-bottom:28px}
 </style>
 <header class="appbar"><div class="wrap"><h1>Workout <span id="sub">· ma wo vr</span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
 <nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
@@ -107,19 +109,19 @@ section.v{display:none;padding:18px 0 0}section.v.on{display:block}
 .sets label{display:flex;flex-direction:column;font-size:12px;color:var(--mut)}
 .sets input{width:64px;height:48px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:18px;font-weight:600;background:var(--card)}
 .tip{margin-top:10px;font-size:14px;padding:9px 11px;border-radius:12px;background:var(--card)}.tip b{color:var(--acc)}
-.fab{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:9;pointer-events:none}
-.fab .wrap{display:flex;flex-direction:column;align-items:center;gap:4px;padding-bottom:10px}
-.fab button{pointer-events:auto;min-height:52px;border-radius:999px;padding:0 26px;box-shadow:0 8px 24px rgba(36,72,255,.35);font-size:16px}
-.fab span{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px}.fab span:empty{display:none}
+.fab{flex:none;order:2;background:var(--bg);border-top:1px solid var(--line)}.fab[hidden]{display:none}
+.fab .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px;position:relative}
+.fab button{min-height:52px;border-radius:999px;padding:0 20px;font-size:16px}.fab .play{flex:1;box-shadow:0 8px 24px rgba(36,72,255,.3)}
+.fab span{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:8px;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px}.fab span:empty{display:none}
 input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--sf);font-size:16px}
 @media(max-width:420px){.exh{grid-template-columns:96px minmax(0,1fr)}}
 </style>
-<main class="wrap">
+<div class="sc" id="sc"><main class="wrap">
 <section class="v" id="v-vandaag">
 <h2 class="hello" id="hello">Klaar voor je workout?</h2>
 <div class="stats" id="kpis"></div>
 <div class="row" style="margin-top:16px"><input type="date" id="dt" aria-label="Datum"><button id="fill">Vorige keer overnemen</button></div>
-<p class="small mut" style="margin:10px 0 0">Tik op een niveau om de oefening te wisselen. Vul per set je herhalingen in (bij de plank seconden). Het grijze getal is wat je vorige keer deed.</p>
+<p class="small mut" style="margin:10px 0 0">Druk op ▶ en doorloop de workout ronde per ronde: telkens één set per oefening. Tik op een niveau om de oefening te wisselen, of op een set om die aan te passen. Grijze getallen zijn wat je vorige keer deed.</p>
 <div id="exlist"></div>
 </section>
 
@@ -201,8 +203,40 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div class="facts" id="facts"></div>
 </section>
 <p class="small mut" id="store" style="margin:24px 0 0"></p>
-</main>
-<div class="fab" id="fab"><div class="wrap"><span id="msg" role="status"></span><button class="pri" id="save">✓ Dag afvinken en opslaan</button></div></div>
+</main></div>
+<div class="fab" id="fab"><div class="wrap"><span id="msg" role="status"></span><button class="pri play" id="play">▶ Start workout</button><button id="save">✓ Opslaan</button></div></div>
+
+<style>
+.pl{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.pl[hidden]{display:none}
+.plh{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.plh button{min-height:40px;width:40px;padding:0;border-radius:50%}
+.plh .t{flex:1;font-size:14px;font-weight:600;color:var(--mut);text-align:center}
+.prog{height:5px;background:var(--card);margin:0 16px;border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.plb{flex:1;overflow-y:auto;padding:12px 16px 0;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:520px;margin:0 auto;width:100%}
+.plb .pic{width:min(100%,300px);flex:none}
+.plb h2{margin-top:10px}
+.tgt{font-size:15px;color:var(--mut);margin-top:2px}
+.val{font-size:64px;font-weight:800;line-height:1;margin:12px 0 2px;font-variant-numeric:tabular-nums;min-height:64px}.val.ph{color:var(--line)}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.chiprow button{min-height:36px;border-radius:999px;font-size:14px;padding:0 14px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 12px;max-width:520px;margin:0 auto;width:100%}
+.kp button{min-height:58px;font-size:26px;font-weight:600;border-radius:16px;background:var(--sf);box-shadow:var(--sh);border:0}
+.kp .ok{background:var(--blue);color:#fff;font-size:22px}.kp .ok:disabled{opacity:.35}
+.plf{display:flex;justify-content:space-between;padding:0 16px 10px;max-width:520px;margin:0 auto;width:100%}
+.plf button{border:0;background:none;color:var(--mut);font-size:14px}
+.rest{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px}
+.rest .cd{font-size:84px;font-weight:800;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.rest .pic{width:min(70%,240px);margin-top:10px}
+.sum{width:100%;margin-top:12px;text-align:left}
+.sv{min-height:48px;min-width:58px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:18px;font-weight:600}.sv.ph{color:var(--mut);font-weight:400}
+.sets .sl{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}
+</style>
+<div class="pl" id="pl" hidden role="dialog" aria-modal="true" aria-label="Workout">
+<div class="plh"><button id="plX" aria-label="Sluiten">✕</button><div class="t" id="plT"></div><button id="plS" aria-label="Rusttijd">⏱</button></div>
+<div class="prog"><i id="plP"></i></div>
+<div id="plBody" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+</div>
 
 <script id="st" type="application/json">{"v":1,"u":0,"sessions":[]}</script>
 <script>
@@ -270,6 +304,7 @@ const EX=[
  mus:[['p','Rechte buikspier','Gaat doorzakken van de onderrug tegen'],['p','Schuine buikspieren en transversus','Verstijven de romp'],['s','Bilspieren en quadriceps','Houden bekken en benen in lijn'],['s','Serratus anterior','Houdt de schouderbladen stabiel']],
  ev:[['De RKC-plank gaf ongeveer dubbel zoveel activatie van de rechte en schuine buikspieren als een gewone plank.','Schoenfeld e.a., 2014'],['Stabilisatie-oefeningen zoals de plank trainen het uithoudingsvermogen van de romp met een lage belasting voor de wervelkolom. Meerdere korte, goed uitgevoerde houdingen zijn beter dan één lange.','McGill, 2010']],
  cues:['Ellebogen onder de schouders','Bilspieren en buik aanspannen, bekken licht gekanteld','Rustig doorademen, niet doorzakken']}];
+EX.sort((a,b)=>['push','squat','row','lunge','bridge','plank'].indexOf(a.id)-['push','squat','row','lunge','bridge','plank'].indexOf(b.id));
 const DEF={push:1,squat:0,lunge:0,bridge:0,row:1,plank:0};
 const FACTS=[
 ['Push-ups doen niet onder voor de bankdrukbank','Bij vergelijkbare inspanning gaven push-ups en bankdrukken evenveel spier- en krachtwinst in de borst.','Kikuchi & Nakazato, 2017; Calatayud e.a., 2015'],
@@ -342,29 +377,86 @@ function advice(e,l,lv){
 }
 const lvBtns=(e,sel,attr)=>`<div class="lv" role="group" aria-label="Niveau ${e.n}">${e.lad.map((v,i)=>`<button type="button" ${attr}="${e.id}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Niveau ${i+1}: ${v[0]}">${v[2]}Niv. ${i+1}</button>`).join('')}</div>`;
 
+let DRAFT={d:'',s:{}};
+function loadDraft(force){const d=$('#dt').value;if(!force&&DRAFT.d===d)return;
+ let saved=null;try{const x=JSON.parse(localStorage.getItem('hw-draft')||'null');if(x&&x.d===d&&x.who===ME)saved=x}catch(e){}
+ const ex=clean(MEd()).find(s=>s.d===d);DRAFT={d,s:saved?saved.s:(ex?JSON.parse(JSON.stringify(ex.s)):{}),dirty:!!saved}}
+function keepDraft(){DRAFT.dirty=true;try{localStorage.setItem('hw-draft',JSON.stringify({d:DRAFT.d,s:DRAFT.s,who:ME}))}catch(e){}}
+const prevOf=(id,d)=>{const p=sortS(clean(MEd())).filter(s=>s.d<d&&Array.isArray(s.s[id])&&s.s[id].length);return p[p.length-1]};
 function renderToday(){
- const d=$('#dt').value,me=MEd(),l=clean(me),ex=l.find(s=>s.d===d);
- const keep={};document.querySelectorAll('#exlist input').forEach(i=>{if(i.value)keep[i.dataset.e+i.dataset.i]=i.value});
- const prev=id=>{const p=sortS(l).filter(s=>s.d<d&&Array.isArray(s.s[id])&&s.s[id].length);return p[p.length-1]};
- $('#exlist').innerHTML=EX.map(e=>{const p=prev(e.id),v=ex&&Array.isArray(ex.s[e.id])?ex.s[e.id]:[],lv=lvOf(me,e.id),V=e.lad[lv];
-  return `<article class="box ex${ex?' done':''}"><div class="exh"><div class="pic">${V[2]}</div><div><div class="lvn">Niveau ${lv+1} · ${V[0]}</div><h3>${e.n}</h3><div class="dose">${e.dose}</div></div></div>
+ loadDraft();const d=DRAFT.d,me=MEd(),l=clean(me),ex=l.find(s=>s.d===d);
+ $('#exlist').innerHTML=EX.map(e=>{const p=prevOf(e.id,d),v=Array.isArray(DRAFT.s[e.id])?DRAFT.s[e.id]:[],lv=lvOf(me,e.id),V=e.lad[lv];
+  return `<article class="box ex${ex&&!DRAFT.dirty?' done':''}"><div class="exh"><div class="pic">${V[2]}</div><div><div class="lvn">Niveau ${lv+1} · ${V[0]}</div><h3>${e.n}</h3><div class="dose">${e.dose}</div></div></div>
   ${lvBtns(e,lv,'data-lv')}
-  <div class="sets">${Array.from({length:e.sets},(_,i)=>{const val=keep[e.id+i]??(v[i]!=null?+v[i]:'');return `<label>Set ${i+1}<input inputmode="numeric" pattern="[0-9]*" data-e="${e.id}" data-i="${i}" value="${esc(val)}" placeholder="${p&&p.s[e.id][i]!=null?esc(+p.s[e.id][i]):'–'}" aria-label="${e.n} set ${i+1} (${e.u})"></label>`}).join('')}</div>
+  <div class="sets">${Array.from({length:e.sets},(_,i)=>{const has=v[i]!=null,pv=p&&p.s[e.id][i]!=null?+p.s[e.id][i]:null;return `<div class="sl">Set ${i+1}<button class="sv${has?'':' ph'}" data-go="${e.id}" data-i="${i}" aria-label="${e.n} set ${i+1}">${has?esc(+v[i]):(pv!=null?esc(pv):'–')}</button></div>`}).join('')}</div>
   <div class="tip">${advice(e,l,lv)}</div></article>`}).join('');
+ const n=Object.values(DRAFT.s).reduce((a,x)=>a+(x||[]).filter(v=>v!=null).length,0);
+ $('#play').textContent=n?'▶ Verder ('+n+'/'+STEPS().length+' sets)':'▶ Start workout';
 }
-$('#dt').onchange=()=>{document.querySelectorAll('#exlist input').forEach(i=>i.value='');renderToday()};
-$('#exlist').onclick=ev=>{const b=ev.target.closest('[data-lv]');if(!b)return;const me=MEd();
+$('#dt').onchange=()=>{loadDraft(true);renderToday()};
+$('#exlist').onclick=ev=>{const g=ev.target.closest('[data-go]');if(g){openPlayer(STEPS().findIndex(s=>s.e.id===g.dataset.go&&s.i===+g.dataset.i));return}
+ const b=ev.target.closest('[data-lv]');if(!b)return;const me=MEd();
  const lv={...cleanLv(me.lv),[b.dataset.lv]:+b.dataset.i};save({name:me.name||'',sessions:clean(me),lv},'Niveau '+(+b.dataset.i+1)+' gekozen');};
-$('#fill').onclick=()=>document.querySelectorAll('#exlist input').forEach(i=>{if(!i.value&&i.placeholder!=='–')i.value=i.placeholder});
-$('#save').onclick=()=>{
+$('#fill').onclick=()=>{const d=DRAFT.d;EX.forEach(e=>{const p=prevOf(e.id,d);if(!p)return;const v=DRAFT.s[e.id]=DRAFT.s[e.id]||[];p.s[e.id].forEach((x,i)=>{if(v[i]==null&&i<e.sets)v[i]=+x})});keepDraft();renderToday()};
+function saveDraft(){
  if(SB&&!AUTH){askName(true);return}
- const d=$('#dt').value;if(!okD(d))return;const s={},me=MEd(),lvl={};
- document.querySelectorAll('#exlist input').forEach(i=>{const n=parseInt(i.value,10);if(n>=0&&n<1000){(s[i.dataset.e]=s[i.dataset.e]||[])[+i.dataset.i]=n}});
- for(const k in s){s[k]=s[k].filter(v=>v!=null);lvl[k]=lvOf(me,k)}
+ const d=DRAFT.d;if(!okD(d))return;const s={},me=MEd(),lvl={};
+ for(const k in DRAFT.s){const a=(DRAFT.s[k]||[]).filter(v=>v!=null&&v>=0&&v<1000).map(Number);if(a.length){s[k]=a;lvl[k]=lvOf(me,k)}}
+ if(!Object.keys(s).length){flash('Nog geen sets ingevuld');return}
  const l=clean(me).filter(x=>x.d!==d);l.push({d,s,l:lvl});
- document.querySelectorAll('#exlist input').forEach(i=>i.value='');
+ DRAFT.dirty=false;try{localStorage.removeItem('hw-draft')}catch(e){}
  save({name:me.name||'',sessions:sortS(l),lv:cleanLv(me.lv)},'Opgeslagen ✓ '+nl(d)+' afgevinkt');
-};
+}
+$('#save').onclick=saveDraft;
+
+// ---- Workout-speler: ronde per ronde, één set per oefening ----
+const STEPS=()=>{const r=[];for(let k=0;k<4;k++)EX.forEach(e=>{if(k<e.sets)r.push({e,i:k,round:k})});return r};
+let PI=0,buf='',sw=null,swStart=0,restT=null,REST=30;
+try{REST=+localStorage.getItem('hw-rest')||30}catch(e){}
+function openPlayer(i){if(SB&&!AUTH){askName(true);return}loadDraft();const st=STEPS();
+ if(i==null||i<0){i=st.findIndex(s=>!(DRAFT.s[s.e.id]&&DRAFT.s[s.e.id][s.i]!=null));if(i<0)i=st.length}
+ $('#pl').hidden=false;showStep(i)}
+function closePlayer(){stopSw();clearInterval(restT);$('#pl').hidden=true;renderToday()}
+$('#play').onclick=()=>openPlayer();
+$('#plX').onclick=closePlayer;
+$('#plS').onclick=()=>{REST=REST===30?45:REST===45?60:REST===60?90:REST===90?0:30;try{localStorage.setItem('hw-rest',REST)}catch(e){}flashPl(REST?'Rust tussen oefeningen: '+REST+' s':'Geen rustpauze')};
+function flashPl(t){$('#plT').textContent=t;setTimeout(()=>{if(!$('#pl').hidden)phdr()},1600)}
+function phdr(){const st=STEPS(),s=st[PI];$('#plP').style.width=(Math.min(PI,st.length)/st.length*100)+'%';
+ $('#plT').textContent=s?`Ronde ${s.round+1} · ${s.e.n} · set ${s.i+1}/${s.e.sets}`:'Klaar!'}
+function showStep(i){stopSw();clearInterval(restT);const st=STEPS();PI=Math.max(0,Math.min(i,st.length));phdr();
+ if(PI>=st.length)return showSummary();
+ const {e,i:si}=st[PI],me=MEd(),lv=lvOf(me,e.id),V=e.lad[lv],p=prevOf(e.id,DRAFT.d),pv=p&&p.s[e.id][si]!=null?+p.s[e.id][si]:null;
+ const cur=DRAFT.s[e.id]&&DRAFT.s[e.id][si];buf=cur!=null?String(cur):'';
+ const tgt=e.hi?`Doel: ${e.lo}–${e.hi} ${e.u==='sec'?'seconden':e.u==='reps/been'?'reps per been':'reps'}`:'Doel: zoveel mogelijk, stop 0–2 reps voor falen';
+ $('#plBody').innerHTML=`<div class="plb"><div class="pic">${V[2]}</div><div class="lvn" style="margin-top:8px">Niveau ${lv+1} · ${V[0]}</div><h2>${e.n}</h2><div class="tgt">${tgt}</div>
+ <div class="val" id="pv"></div><div class="small mut">${e.u==='sec'?'seconden':e.u==='reps/been'?'reps per been':'reps'}</div>
+ <div class="chiprow">${pv!=null?`<button id="same">Vorige keer: ${pv}</button>`:''}${e.u==='sec'?'<button id="swb">⏱ Start timer</button>':''}</div></div>
+ <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="del" aria-label="Wissen">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok" aria-label="Volgende">✓</button></div>
+ <div class="plf"><button id="back">← Vorige</button><button id="skip">Overslaan →</button></div>`;
+ upd();
+ $('#plBody').querySelector('.kp').onclick=ev=>{const b=ev.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+  if(k==='ok')return confirmStep();stopSw();if(k==='del')buf=buf.slice(0,-1);else if(buf.length<3)buf=(buf==='0'?'':buf)+k;upd()};
+ const sm=$('#same');if(sm)sm.onclick=()=>{stopSw();buf=String(pv);upd()};
+ const sb=$('#swb');if(sb)sb.onclick=()=>{if(sw){stopSw();return}swStart=Date.now();sb.textContent='■ Stop';sw=setInterval(()=>{buf=String(Math.floor((Date.now()-swStart)/1000));upd()},250)};
+ $('#back').onclick=()=>showStep(PI-1);$('#skip').onclick=()=>showStep(PI+1);
+}
+function stopSw(){if(sw){clearInterval(sw);sw=null;const sb=$('#swb');if(sb)sb.textContent='⏱ Start timer'}}
+function upd(){const v=$('#pv');if(!v)return;v.textContent=buf||'0';v.classList.toggle('ph',!buf);const ok=$('#plBody').querySelector('.ok');if(ok)ok.disabled=!buf}
+function confirmStep(){stopSw();if(!buf)return;const st=STEPS(),{e,i}=st[PI];
+ (DRAFT.s[e.id]=DRAFT.s[e.id]||[])[i]=Math.min(999,parseInt(buf,10));keepDraft();
+ const nx=PI+1;if(nx>=st.length||!REST)return showStep(nx);showRest(nx)}
+function showRest(nx){const st=STEPS(),n=st[nx],V=n.e.lad[lvOf(MEd(),n.e.id)];PI=nx;phdr();let left=REST;
+ $('#plBody').innerHTML=`<div class="rest"><div class="small mut">Even rusten</div><div class="cd" id="cd">${left}</div><div class="pic">${V[2]}</div><div class="small mut" style="margin-top:8px">Volgende</div><h2>${n.e.n}</h2><div class="small mut">Ronde ${n.round+1} · set ${n.i+1}</div>
+ <div class="row" style="justify-content:center;margin-top:14px"><button id="add">+15 s</button><button class="pri" id="go">Start nu</button></div></div>`;
+ $('#go').onclick=()=>showStep(nx);$('#add').onclick=()=>{left+=15;$('#cd').textContent=left};
+ restT=setInterval(()=>{left--;const c=$('#cd');if(c)c.textContent=Math.max(0,left);if(left<=0){try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}showStep(nx)}},1000)}
+function showSummary(){phdr();const rows=EX.map(e=>{const v=(DRAFT.s[e.id]||[]).filter(x=>x!=null);return `<tr><td>${e.n}</td><td class="n">${v.length}/${e.sets}</td><td class="n">${v.length?v.join(' · '):'–'}</td></tr>`}).join('');
+ const n=Object.values(DRAFT.s).reduce((a,x)=>a+(x||[]).filter(v=>v!=null).length,0);
+ $('#plBody').innerHTML=`<div class="plb"><div style="font-size:64px;line-height:1;margin-top:10px">🎉</div><h2 style="margin-top:8px">Workout klaar!</h2><p class="mut" style="margin:6px 0 0">${n} van ${STEPS().length} sets gedaan.</p>
+ <table class="sum"><tbody>${rows}</tbody></table>
+ <div class="row" style="justify-content:center;margin:18px 0"><button id="edit">Aanpassen</button><button class="pri" id="fin">✓ Opslaan en afvinken</button></div></div>`;
+ $('#edit').onclick=()=>showStep(0);$('#fin').onclick=()=>{saveDraft();closePlayer()};
+}
 let mt;
 function flash(t){$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',3500)}
 function save(doc,ok){
@@ -526,7 +618,7 @@ function renderAll(){renderHead();renderView()}
 function route(){const v=view();
  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
- $('#fab').hidden=v!=='vandaag';renderView();scrollTo(0,0)}
+ $('#fab').hidden=v!=='vandaag';renderView();$('#sc').scrollTop=0}
 addEventListener('hashchange',route);
 renderHead();route();
 // ---- Supabase-opslag: naam + pincode van 4 cijfers ----
@@ -551,7 +643,7 @@ async function pull(){
   if(AUTH&&!ALL[AUTH.id]){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local=keepLocal||{name:'',sessions:[],lv:{}}}
   if(!ready){ready=true;if(!AUTH)askName(true)}
   $('#store').textContent='Gedeeld logboek: iedereen in de app ziet namen en sessies. Alleen jij kunt jouw sessies aanpassen, met je pincode.';
-  const typing=document.activeElement&&document.activeElement.matches('#exlist input,#nm,#pin');
+  const typing=!$('#pl').hidden||(document.activeElement&&document.activeElement.matches('#nm,#pin'));
   renderHead();if(!(typing&&view()==='vandaag'))renderView();if(!$('#ov').hidden)renderClaim();
  }catch(e){$('#store').textContent='Kon de ploeg niet laden. Controleer je verbinding.'}
 }
