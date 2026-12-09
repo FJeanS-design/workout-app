@@ -1,0 +1,4 @@
+-- Kiné-module (toegepast op 2026-12-09): kiné-accounts via Supabase Auth, programma's (rx) en patiëntlogs.
+-- Patiënten hebben geen account: ze openen hun programma met een geheime link (rx.token).
+-- Volledige SQL: zie Supabase migratie "kine_module" (tabellen kines, rx, rx_logs; RLS per kiné;
+-- RPC rx_get(token) en rx_log(token,pain,rpe,comment,done), max 8 logs per dag per programma).

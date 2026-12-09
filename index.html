@@ -18,6 +18,9 @@
 <script src="templates.js"></script>
 <script src="evidence.js"></script>
 <script src="rules.js"></script>
+<script src="rehab.js"></script>
+<script src="conditions.js"></script>
+<script src="conditions2.js"></script>
 <title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:opsz,wght@9..144,300..500&display=swap" rel="stylesheet">
@@ -45,6 +48,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .xmus{margin-top:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.xmus::-webkit-scrollbar{display:none}.xmus button{flex:none;font-size:12.5px}
+body.kw main.wrap{max-width:1180px}
+body.rxonly .tabs,body.rxonly #fab{display:none!important}
 </style>
 </head>
 <body>
@@ -58,7 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .db{display:block;width:100%;height:8px;margin-top:4px;overflow:visible;fill:none;stroke:#EFD3C5;stroke-width:1;vector-effect:non-scaling-stroke}
 .me{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;font-weight:800}
 .tabs{flex:none;z-index:10;order:3;background:var(--sf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0 4px}
+.tabs .wrap{display:grid;grid-template-columns:repeat(var(--nt,6),minmax(0,1fr));padding:0 4px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;text-decoration:none;color:var(--mut);font-size:11px;font-weight:600;min-height:56px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current]{color:var(--bt)}.tabs a[aria-current] svg{stroke-width:2.6}
@@ -73,6 +78,7 @@ main{padding-bottom:28px}
 <a href="#lab"><svg viewBox="0 0 24 24"><polyline points="2,12 6,12 9,5 13,19 16,10 18,12 22,12"/></svg>Lab</a>
 
 <a href="#oefeningen"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Oefenen</a>
+<a href="#kine" id="tabKine" hidden><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-3"/><circle cx="19" cy="11" r="2"/></svg>Kiné</a>
 <a href="#wetenschap"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/></svg>Weetjes</a>
 </div></nav>
 
@@ -113,6 +119,8 @@ input.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28p
 <h2 id="sT">Instellingen</h2>
 <h3>Profiel</h3>
 <div class="tgl"><span id="sWho">–</span><span class="row"><button type="button" id="sName">Naam wijzigen</button></span></div>
+<h3>Kinesitherapie</h3>
+<div class="tgl"><span>Kiné-module<small>Programma's voorschrijven en patiënten opvolgen.</small></span><button type="button" id="sKine">Openen</button></div>
 <h3>Workout buddies</h3>
 <label class="tgl"><span>Buddies-feed tonen<small>Zie wie wat heeft gedaan en wanneer.</small></span><input type="checkbox" class="sw" id="pFeed"></label>
 <h3>Meldingen</h3>
@@ -155,6 +163,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 </style>
 <div class="sc" id="sc"><main class="wrap">
 <section class="v" id="v-vandaag">
+<div id="rxCard"></div>
 <h2 class="hello" id="hello">Klaar voor je workout?</h2>
 <div class="stats" id="kpis"></div>
 <div id="music" class="box mus"></div>
@@ -301,6 +310,8 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div class="facts" id="facts"></div>
 </section>
 <p class="small mut" id="store" style="margin:24px 0 0"></p>
+<section class="v" id="v-kine"><div id="kineB"></div></section>
+<section class="v" id="v-rx"><div id="rxB"></div></section>
 </main></div>
 <div class="zoom" id="zoom" hidden></div>
 <div class="sheet" id="xd" hidden><div class="sh-in" role="dialog" aria-modal="true"><button class="ic xdx" id="xdX" aria-label="Sluiten">✕</button><div id="xdB"></div></div></div>
@@ -738,7 +749,7 @@ function renderPsel(){
 $('#psel').onclick=ev=>{const a=ev.target.closest('[data-ps]'),b=ev.target.closest('[data-pdn]');
  if(a){setAct(a.dataset.ps,0);loadDraft(true);renderToday()}if(b){setAct(ACT.pid,+b.dataset.pdn);loadDraft(true);renderToday()}};
 function renderToday(){
- renderPsel();renderMusic();
+ renderPsel();renderMusic();if(window.KINE)KINE.todayCard();
  loadDraft();const d=DRAFT.d,me=MEd(),l=clean(me),ex=l.find(s=>sameS(s,d,pidOf(),dnOf())),items=curItems();
  $('#exlist').innerHTML=items.length?items.map(e=>{const p=prevOf(e.id,d),v=Array.isArray(DRAFT.s[e.id])?DRAFT.s[e.id]:[];
   const lvl=e.og?lvBtns(e.og,e.lv,'data-lv'):(e.lib.v.length>1?vBtns(e.lib,e.lv,'data-vv',e.ix):'');
@@ -1451,6 +1462,7 @@ $('#nBud').onchange=e=>{NP.buddies=e.target.checked;queueSync()};
 $('#nTime').onchange=e=>{if(/^\d{2}:\d{2}$/.test(e.target.value)){NP.time=e.target.value;queueSync()}};
 $('#nDays').onclick=ev=>{const b=ev.target.closest('[data-day]');if(!b)return;const v=+b.dataset.day;NP.days=NP.days.includes(v)?NP.days.filter(x=>x!==v):NP.days.concat(v);drawNP();queueSync()};
 $('#pFeed').onchange=e=>{PREF.feed=e.target.checked;savePref();renderView();updDot()};
+$('#sKine').onclick=()=>{$('#sov').hidden=true;location.hash='kine'};
 $('#sName').onclick=()=>{$('#sov').hidden=true;askName(!AUTH)};
 $('#sOut').onclick=async()=>{await disablePush();$('#sov').hidden=true;logout()};
 $('#sOk').onclick=()=>{$('#sov').hidden=true;if(NP.on){clearTimeout(syncT);syncPush()}};
@@ -1582,15 +1594,15 @@ async function addSong(){const url=$('#songUrl').value.trim();if(!url)return;if(
  try{const r=await fetch(SB.url+'/functions/v1/song',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},body:JSON.stringify({p_id:AUTH.id,p_pin:AUTH.pin,url})});const j=await r.json().catch(()=>({}));
   if(!r.ok){flash({bad_link:'Plak een link naar één nummer uit Spotify of Apple Music',no_credits:'Je hebt geen credits meer',already:'Dat nummer staat er al in',auth:'Log opnieuw in'}[j.error]||'Toevoegen lukte niet');return}
   $('#songUrl').value='';flash('🎵 '+j.title+' staat in de teamplaylist');await loadTeam()}catch(e){flash('Toevoegen lukte niet')}finally{b.disabled=false;b.textContent='Toevoegen'}}
-const views=['vandaag','plannen','buddies','lab','spiermassa','oefeningen','wetenschap'];
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg'?'buddies':h==='progressie'?'lab':views.includes(h)?h:'vandaag'};
+const views=['vandaag','plannen','buddies','lab','spiermassa','oefeningen','wetenschap','kine','rx'];
+const view=()=>{const h=location.hash.slice(1);if(/^rx(=|$)/.test(h))return 'rx';return h==='ploeg'?'buddies':h==='progressie'?'lab':views.includes(h)?h:'vandaag'};
 function renderView(){fillPick();const v=view();
- if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed();renderTeam()}else updDot();if(v==='lab'){renderLab();renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan()}
+ if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed();renderTeam()}else updDot();if(v==='lab'){renderLab();renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan();if(v==='kine'&&window.KINE)KINE.render();if(v==='rx'&&window.KINE)KINE.renderRx()}
 function renderAll(){renderHead();renderView();updDot()}
 function route(){const v=view();
  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(v==='spiermassa'?'lab':v)));
- $('#fab').hidden=v!=='vandaag';renderView();$('#sc').scrollTop=0}
+ $('#fab').hidden=v!=='vandaag';document.body.classList.toggle('kw',v==='kine');document.body.classList.toggle('rxonly',v==='rx'&&!AUTH&&!(ALL.local&&ALL.local.name));renderView();$('#sc').scrollTop=0}
 addEventListener('hashchange',route);
 renderHead();route();
 // ---- Supabase-opslag: naam + pincode van 4 cijfers ----
@@ -1613,14 +1625,14 @@ async function pull(){
   rows.forEach(v=>{const d=v.data||{};fresh[v.id]={name:String(v.name||'').slice(0,24),sessions:clean(d),lv:cleanLv(d.lv),programs:cleanProg(d.programs),likes:Array.isArray(d.likes)?d.likes.filter(x=>typeof x==='string'&&LBY[x]).slice(-200):[],acts:cleanActs(d.acts),u:Date.parse(v.updated_at)||0}});
   const keepLocal=ALL.local;ALL=fresh;if(!AUTH&&keepLocal)ALL.local=keepLocal;
   if(AUTH&&!ALL[AUTH.id]){AUTH=null;try{localStorage.removeItem('hw-auth')}catch(e){}ME='local';VIEW='local';ALL.local=keepLocal||{name:'',sessions:[],lv:{}}}
-  if(!ready){ready=true;if(!AUTH)askName(true)}
+  if(!ready){ready=true;if(!AUTH&&!['rx','kine'].includes(view()))askName(true)}
   $('#store').textContent='Gedeeld logboek: iedereen in de app ziet namen en sessies. Alleen jij kunt jouw sessies aanpassen, met je pincode.';
   const typing=!$('#pl').hidden||(document.activeElement&&document.activeElement.matches('#nm,#pin'));
   renderHead();if(!(typing&&view()==='vandaag'))renderView();if(!$('#ov').hidden)renderClaim();loadTeam();
  }catch(e){$('#store').textContent='Kon de ploeg niet laden. Controleer je verbinding.'}
 }
 if(SB){$('#store').textContent='Verbinden met de ploeg…';pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
-else{$('#store').textContent='Nog geen database ingesteld: je logboek blijft op dit toestel.';if(!clean(ALL.local).length&&!ALL.local.name)askName(true)}
+else{$('#store').textContent='Nog geen database ingesteld: je logboek blijft op dit toestel.';if(!clean(ALL.local).length&&!ALL.local.name&&!['rx','kine'].includes(view()))askName(true)}
 // ---- Muziek: Spotify "nu aan het spelen" (PKCE, geen server nodig) en Apple Music-knop ----
 var SPT=null,SPNOW=null;
 try{SPT=JSON.parse(localStorage.getItem('hw-sp')||'null')}catch(e){}
@@ -1655,7 +1667,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sp]');if
  const code=q.get('code');if(!code||!SB||!AUTH){flash('Strava koppelen geannuleerd');return}
  try{await stravaCall({action:'exchange',code});try{localStorage.setItem('hw-strava','1')}catch(e){}const j=await stravaCall({action:'sync'});await pull();flash('Strava gekoppeld · '+(j.added||0)+' activiteiten')}catch(e){flash('Strava koppelen lukte niet')}})();
 
+window.__WD={$,esc,flash,fig,L,LAD,SB,route,view,RPEL,get AUTH(){return AUTH}};
+if(window.KINE)KINE.boot();
 }
 </script>
+<script src="kine.js"></script>
 </body>
 </html>
