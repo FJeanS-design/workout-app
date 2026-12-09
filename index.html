@@ -94,7 +94,7 @@ main{padding-bottom:28px}
 <div id="mOld" hidden><p class="small mut" style="margin:12px 0 6px">Tik op je naam:</p><div class="row" id="claim"></div></div>
 <label for="pin" class="small" id="pinL">Kies een pincode van 4 cijfers</label>
 <input id="pin" class="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="• • • •">
-<p class="small mut" id="pinH" style="margin:0">Met die code log je in op een ander toestel. Zonder code kan niemand anders jouw sessies aanpassen.</p>
+<p class="small mut" id="pinH" style="margin:0">Je code om in te loggen op een ander toestel.</p>
 <p class="small" id="ovErr" style="color:var(--acc);margin:8px 0 0" role="alert"></p>
 <div class="row" style="margin-top:14px"><button type="button" id="ovX">Annuleren</button><button class="pri" type="submit" id="ovOk">Starten</button></div>
 </form></div>
@@ -129,9 +129,9 @@ input.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28p
 section.v{display:none;padding:18px 0 0}section.v.on{display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hello{font-size:clamp(26px,6vw,34px);margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .stat{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:10px 12px}.stat b{display:block;font-size:22px;line-height:1.15}.stat span{font-size:12px;color:var(--mut)}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .exh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
 .ex.done{box-shadow:var(--sh),inset 0 0 0 2px var(--ok)}
 .pic{background:var(--blue2);border-radius:14px;aspect-ratio:5/3;display:flex}.pic svg{width:100%;height:100%}
@@ -158,8 +158,8 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div class="stats" id="kpis"></div>
 <div id="music" class="box mus"></div>
 <div class="psel" id="psel"></div>
-<div class="row" style="margin-top:16px"><input type="date" id="dt" aria-label="Datum"><button id="fill">Vorige keer overnemen</button></div>
-<p class="small mut" style="margin:10px 0 0">Druk op ▶ en doorloop de workout ronde per ronde: telkens één set per oefening. Tik op een niveau of variant om te wisselen, of op een set om die aan te passen. Grijze getallen zijn wat je vorige keer deed.</p>
+<div class="row" style="margin-top:16px;flex-wrap:nowrap;gap:8px"><input type="date" id="dt" aria-label="Datum" style="flex:1;min-width:0;width:auto;margin:0"><button id="fill" style="flex:none;min-height:46px;font-size:14px;padding:0 14px">↺ Vorige keer</button></div>
+
 <div id="exlist"></div>
 </section>
 
@@ -202,13 +202,13 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <section class="v" id="v-buddies">
 <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Workout buddies</h2><span class="row" style="gap:8px;flex-wrap:nowrap"><span id="crChip" class="crc"></span><button class="ic" id="fset" type="button" aria-label="Instellingen" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:50%">⚙</button></span></div>
 <div id="lastWin"></div>
-<div class="box"><h3>Scorebord deze week</h3><div class="seg2 sm2" style="margin-top:10px"><button data-tb="score" aria-pressed="true">Weekscore</button><button data-tb="cls" aria-pressed="false">Classics</button></div><div id="board2" style="margin-top:8px"></div><p class="small mut" style="margin:10px 0 0">30 punten per workout, 1 per oefening. De winnaar krijgt elke maandag 3 credits, de classics-kampioen 1.</p></div>
+<div class="box"><h3>Scorebord deze week</h3><div class="seg2 sm2" style="margin-top:10px"><button data-tb="score" aria-pressed="true">Weekscore</button><button data-tb="cls" aria-pressed="false">Classics</button></div><div id="board2" style="margin-top:8px"></div><p class="small mut" style="margin:10px 0 0">30 pt per workout · 1 pt per oefening · winnaar +3 🎵, classics +1 🎵</p></div>
 <div class="box"><div class="row" style="justify-content:space-between"><h3>Challenges</h3><span class="small mut" id="chalT"></span></div><div id="chal"></div></div>
 <div class="box" id="plBox"><h3>Teamplaylist</h3><div id="plist" style="margin-top:8px"></div>
 <div id="songAdd" hidden><p class="small mut" id="songHint" style="margin:12px 0 6px"></p><div class="row" style="flex-wrap:nowrap;gap:8px"><input class="tin" id="songUrl" placeholder="Plak een link uit Spotify of Apple Music" style="margin:0"><button class="pri" id="songGo">Toevoegen</button></div><a class="lnk small" href="https://open.spotify.com/search" target="_blank" rel="noopener">Zoek een nummer in Spotify ↗</a></div></div>
-<div class="box" id="feedBox"><h3>Wie deed wat</h3><p class="small mut" style="margin:4px 0 0">Sessies, persoonlijke records en teamrecords van iedereen in de app.</p><div class="feed" id="feed"></div></div>
+<div class="box" id="feedBox"><h3>Wie deed wat</h3><div class="feed" id="feed"></div></div>
 <h3 style="margin-top:22px">De ploeg</h3>
-<p class="mut small" style="margin:6px 0 0">Gerangschikt op sessies deze week, daarna op weken op rij. Tik op iemand voor zijn of haar progressie.</p>
+
 <div id="board"></div>
 <div class="box"><h3>Samen vergeleken</h3>
 <div class="chips" id="cchips"></div>
@@ -245,10 +245,10 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <div class="box" style="margin-top:4px"><div class="tip" id="advice" style="margin-top:0"></div>
 <div class="fig" style="margin-top:12px"><svg id="ch" role="img" aria-label="Grafiek van totaal per sessie"></svg></div>
 <div class="small mut" id="lvleg" style="margin-top:6px"></div></div>
-<div class="box"><h3>De klassiekers</h3><p class="small mut" style="margin:4px 0 0">Alle varianten van dezelfde oefening tellen mee, op elk niveau.</p><div class="scroll"><table id="clas" class="tight"></table></div></div>
-<div class="box"><h3>Sets per spiergroep per week</h3><p class="small mut" style="margin:4px 0 0">Hoofdspier telt 1 set, meewerkende spier ½ set. Groen vanaf 10 sets per week (Schoenfeld e.a., 2017).</p><div class="scroll"><table id="mtab" class="tight"></table></div></div>
-<div class="box"><h3>Team-highscores</h3><p class="small mut" style="margin:4px 0 0">Wie zet de lat het hoogst? Records worden ook gemeld bij Workout buddies.</p><div class="scroll"><table id="hs" class="hs"></table></div></div>
-<div class="box"><h3>Trainingsdagen, laatste 8 weken</h3><p class="small mut" style="margin:4px 0 0">Blauwe rand: geplande dag (ma/wo/vr). Groen: gedaan. Blauw gevuld: extra dag.</p><div class="cal" id="cal"></div><p id="adh" class="small" style="margin-bottom:0"></p></div>
+<div class="box"><h3>De klassiekers</h3><div class="scroll"><table id="clas" class="tight"></table></div></div>
+<div class="box"><h3>Sets per spiergroep per week</h3><p class="small mut" style="margin:4px 0 0">Groen vanaf 10 sets per week.</p><div class="scroll"><table id="mtab" class="tight"></table></div></div>
+<div class="box"><h3>Team-highscores</h3><div class="scroll"><table id="hs" class="hs"></table></div></div>
+<div class="box"><h3>Trainingsdagen, laatste 8 weken</h3><div class="cal" id="cal"></div><p id="adh" class="small" style="margin-bottom:0"></p></div>
 <div class="box"><h3>Logboek</h3><div class="scroll"><table id="hist"></table></div></div>
 </section>
 
@@ -284,7 +284,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 </style>
 <section class="v" id="v-oefeningen">
 <h2>Oefeningen</h2>
-<p class="mut small" style="margin:6px 0 0">100 evidence-based basisoefeningen. Varianten van dezelfde beweging staan als niveaus bij de oefening. Tik op een oefening voor de bewegende uitleg, de spieren en de onderbouwing. EMG-activatie meet hoe hard een spier werkt, niet hoeveel hij groeit (Vigotsky e.a., 2018).</p>
+
 <div class="chips" id="fdom"></div>
 <div id="tips"></div>
 <div id="xflt"><input type="search" class="tin" id="xq" placeholder="Zoek een oefening of spier" aria-label="Zoeken">
@@ -295,7 +295,7 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 
 <section class="v" id="v-wetenschap">
 <h2>Waarom dit werkt</h2>
-<p class="mut small" style="margin:6px 0 0">De regels in deze app en wat het onderzoek erover zegt.</p>
+
 <div class="facts" id="facts"></div>
 </section>
 <p class="small mut" id="store" style="margin:24px 0 0"></p>
@@ -685,7 +685,7 @@ function renderHead(){
  $('#meBtn').textContent=has?MEd().name.charAt(0).toUpperCase():'?';
  const h=new Date().getHours(),g=h<12?'Goeiemorgen':h<18?'Goeiemiddag':'Goeienavond';
  $('#hello').textContent=has?`${g}, ${MEd().name}`:g;
- const K=[[st.thisw+'/3','deze week'],[st.streak,st.streak===1?'week op rij':'weken op rij'],[st.n,'sessies'],['+'+kg(lean(st.n)[0])+' kg','spierwinst (min.)']];
+ const cr=typeof myCredits==='function'?myCredits():null;const K=[[st.thisw+'/3','deze week'],[st.streak,st.streak===1?'week op rij':'weken op rij'],cr!=null?['🎵 '+cr,'credits']:[st.n,'sessies']];
  $('#kpis').innerHTML=K.map(k=>`<div class="stat"><b>${esc(k[0])}</b><span>${k[1]}</span></div>`).join('');
 }
 
@@ -727,7 +727,7 @@ function renderToday(){
   return `<article class="box ex${ex&&!DRAFT.dirty?' done':''}${e.warm?' warm':''}"><div class="exh"><div class="pic">${e.pic}</div><div><div class="lvn">${e.warm?'Warming-up · ':''}${esc(e.vname)}</div><h3>${esc(e.n)}</h3><div class="dose">${esc(e.dose)}</div>${e.lib?`<div class="row" style="margin-top:4px;gap:8px">${chili(e.ch)}${heart(e.id,'sm')}</div>`:''}</div></div>
   ${lvl}
   <div class="sets">${Array.from({length:e.sets},(_,i)=>{const has=v[i]!=null,pv=p&&p.s[e.id][i]!=null?+p.s[e.id][i]:null;return `<div class="sl">Set ${i+1}<button class="sv${has?'':' ph'}" data-go="${e.id}" data-i="${i}" aria-label="${esc(e.n)} set ${i+1}">${has?esc(+v[i]):(pv!=null?esc(pv):'–')}</button></div>`}).join('')}</div>
-  ${e.warm?'':e.int?`<div class="tip"><b>Intensiteit:</b> ${esc(curProg()&&curProg().rpe||'')}</div>`:`<div class="tip">${advice(e,l,e.lv)}</div>`}${e.lib?`<button class="ghost info" data-xi="${e.id}" data-i="${e.lv}">Uitleg en spieren</button>`:''}</article>`}).join(''):'<div class="box"><p class="mut" style="margin:0">Deze dag heeft nog geen oefeningen. Voeg ze toe in Plannen.</p></div>';
+  ${e.warm?'':e.int?`<div class="tip"><b>Intensiteit:</b> ${esc(curProg()&&curProg().rpe||'')}</div>`:`<div class="tip">${advice(e,l,e.lv)}</div>`}${e.lib?`<button class="ghost info" data-xi="${e.id}" data-i="${e.lv}">Uitleg ↻</button>`:''}</article>`}).join(''):'<div class="box"><p class="mut" style="margin:0">Deze dag heeft nog geen oefeningen. Voeg ze toe in Plannen.</p></div>';
  const n=Object.values(DRAFT.s).reduce((a,x)=>a+(x||[]).filter(v=>v!=null).length,0);
  $('#play').textContent=n?'▶ Verder ('+n+'/'+STEPS().length+' sets)':'▶ Start workout';
 }
@@ -1043,11 +1043,11 @@ function renderPlan(){
  ${ps.map(p=>{const v=progVol(p),n=p.days.reduce((a,d)=>a+d.items.filter(i=>!i.w).length,0);return `<article class="box pc${act===p.id?' act':''}"><div class="pch"><div><h3>${esc(p.name)}</h3><div class="small mut">${p.tpl?esc((TPL.find(t=>t.id===p.tpl)||{}).freq||''):p.days.length+'× per week'} · ±${p.min} min · ${n} oefeningen · ${p.ch} 🌶</div></div>${act===p.id?'<span class="role">Actief</span>':''}</div>
  <div class="dchips">${p.days.map(d=>`<span>${esc(d.n)}</span>`).join('')}</div>
  <div class="row" style="margin-top:12px">${act===p.id?'':`<button data-pa="${esc(p.id)}">Activeren</button>`}<button data-pe="${esc(p.id)}">Bewerken</button><button data-pd="${esc(p.id)}" class="ghost">Verwijderen</button><button class="pri" data-pgo="${esc(p.id)}">▶ Start</button></div></article>`}).join('')}
- <h3 style="margin-top:26px">Kies een thema</h3><p class="small mut" style="margin:4px 0 0">10 evidence-based programma's. Kies daarna de duur, de pittigheid en je materiaal.</p>
+ <h3 style="margin-top:26px">Kies een thema</h3>
  <div class="tg">${TPL.map(t=>{const e=LBY[t.items[0]],nf=t.items.filter(x=>likes().includes(x)).length;return `<button class="tc" data-tpl="${t.id}"><div class="pic">${vfig(e,0,false)}</div><b>${esc(t.name)}</b><span class="small mut">${t.mins[0]}–${t.mins[t.mins.length-1]} min${nf?` · ${nf} ♥`:''}</span></button>`}).join('')}</div>
  <h3 style="margin-top:26px">Of volledig zelf samenstellen</h3>
  <button class="pri big" id="newProg">＋ Nieuw programma op maat</button>
- <p class="small mut" style="margin:12px 4px 0">De generator kiest uit 100 oefeningen op basis van je doel, je materiaal, de moeilijkheid en het volume dat je nu al per spiergroep traint.</p>`;
+ `;
 }
 document.addEventListener('click',ev=>{
  const t=ev.target.closest('[data-pa],[data-pgo],[data-pe],[data-pd],[data-tpl],#newProg');if(!t||!t.closest('#plan'))return;
@@ -1068,7 +1068,7 @@ function renderWiz(box){
  <p class="lbl">Naam (optioneel)</p><input class="tin" id="wName" maxlength="40" value="${esc(W.name)}" placeholder="Bijvoorbeeld Zomerprogramma">`;
  if(s===2)body=`<h2>Welk materiaal heb je?</h2><div class="opts">${Object.entries(L.EQ).map(([k,n])=>`<button class="opt sm" data-w="eq" data-v="${k}" aria-pressed="${k==='bw'||W.eq.includes(k)}" ${k==='bw'?'disabled':''}><b>${n}</b></button>`).join('')}</div><p class="small mut">${LIBX.filter(e=>avail(e,W.eq)).length} van de 100 oefeningen zijn mogelijk met dit materiaal.</p>`;
  if(s===3){const sel=W.mus||[],Wt={};sel.forEach(g=>(WANAT.MAP[g]||[]).forEach(k=>Wt[k]=1));
-  body=`<h2>Welke spieren?</h2><p class="small mut">Tik op de spieren die je wilt trainen. Niets gekozen = volledig lichaam.</p>
+  body=`<h2>Welke spieren?</h2><p class="small mut">Tik de spieren aan. Niets gekozen = volledig lichaam.</p>
   <div class="anat pickm"><div class="an-two">${WANAT.view('f',Wt,null)}${WANAT.view('b',Wt,null)}</div></div>
   <div class="mchips mpick">${sel.length?sel.map(g=>`<button data-w="mus" data-v="${esc(g)}">${esc(g)} ✕</button>`).join(''):'<span class="small mut">Volledig lichaam</span>'}</div>`}
  if(s===4)body=`<h2>Hoe pittig mag het zijn?</h2><p class="small mut">Maximale moeilijkheid per oefening. Op basis van je logboek stellen we ${suggestChili()} pepers voor.</p><div class="opts">${[1,2,3,4,5].map(n=>`<button class="opt chopt" data-w="ch" data-v="${n}" aria-pressed="${W.ch===n}">${chili(n)}<span>${['Rustig starten of na een blessure','Beginner','Gevorderd','Ervaren','Expert'][n-1]}</span></button>`).join('')}</div>`;
@@ -1094,7 +1094,7 @@ function renderEdit(box){
  <input class="tin title" id="pName" maxlength="40" value="${esc(p.name)}" aria-label="Naam van het programma">
  <div class="small mut">${esc(GL(p.goal))} · ${p.days.length}× per week · ±${p.min} min · rust ${p.rest} s tussen oefeningen · stop 1–2 herhalingen voor falen</div>
  ${p.notes&&p.notes.length?`<div class="tip" style="margin-top:12px"><b>Afgestemd op je logboek</b><br>${p.notes.map(esc).join('<br>')}</div>`:''}
- <div class="box"><h3>Weekvolume per spier</h3><p class="small mut" style="margin:4px 0 8px">Sets per week; ½ voor meewerkende spieren. Groene zone 10–20 sets. Meer volume nodig? Kies 60 minuten of een extra dag, of voeg sets toe.</p>
+ <div class="box"><h3>Weekvolume per spier</h3><p class="small mut" style="margin:4px 0 8px">Groene zone: 10–20 sets per week.</p>
  ${Object.values(L.MUS).filter(k=>M[k]).map(k=>`<div class="meter"><span>${k}</span><div class="track"><b class="zone" style="left:${10/mx*100}%;width:${10/mx*100}%"></b><i class="${M[k]>=10?'hi':''}" style="width:${M[k]/mx*100}%"></i></div><b style="text-align:right">${String(Math.round(M[k]*10)/10).replace('.',',')}</b></div>`).join('')}</div>
  <div class="box" data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'><h3>Spiergroepen</h3>${anatHTML(M)}</div>
  ${p.days.map((d,di)=>`<div class="box day"><input class="tin dn" data-dn="${di}" value="${esc(d.n)}" aria-label="Naam van de dag">
@@ -1202,7 +1202,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-like]');
  document.querySelectorAll(`[data-like="${b.dataset.like}"]`).forEach(x=>{const on=!x.classList.contains('on');x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
  if(!$('#xd').hidden&&$('#xdB [data-simfor]'))renderSimBox($('#xdB [data-simfor]').dataset.simfor)},true);
 function renderTips(){const box=$('#tips');if(!box)return;const L=likes().filter(x=>LBY[x]);
- if(!L.length){box.innerHTML=`<div class="tipbox"><b>Tip</b><span class="small mut">Tik op het hartje bij een oefening. Je krijgt dan gelijkaardige oefeningen en programma's die erbij passen.</span></div>`;return}
+ if(!L.length){box.innerHTML='';return}
  const sim=similar(L,6),tp=tplWith(L);
  box.innerHTML=`<div class="tipbox"><div class="row" style="justify-content:space-between"><b>Op basis van je ${L.length} ${L.length===1?'favoriet':'favorieten'}</b></div>
  <div class="favs">${L.slice(-8).map(x=>`<button class="favc" data-x="${x}">♥ ${esc(LBY[x].n)}</button>`).join('')}</div>
@@ -1248,7 +1248,7 @@ function renderTpl(){const {t}=TS,p=instTpl(t,TS),M=progVol(p),L=likes();
  const tabs=[['ex','Oefeningen'],['mu','Spiergroepen'],['ev','Evidentie']];
  const dayHTML=d=>`<div class="tday"><b>${esc(d.n)}</b>${d.items.map(it=>{const e=LBY[it.x],v=e.v[Math.min(it.vi,e.v.length-1)];return `<div class="it sm${it.w?' warm':''}"><button class="th" data-xv="${e.id}" data-i="${it.vi}" aria-label="Bekijk ${esc(e.n)}">${vfig(e,it.vi,false)}</button><div class="itx"><b>${esc(e.n)}${L.includes(e.id)?' <span class="lk">♥</span>':''}</b><span class="small mut">${it.w?'Warming-up · ':''}${esc(v.n)}</span>${chili(v.c)}</div><div class="itc"><span class="small"><b>${it.int?it.sets+' × '+it.wk+' s':it.sets+' × '+(it.lo===it.hi?it.lo:it.lo+'–'+it.hi)}</b></span><span class="small mut">${it.int?'rust '+it.rs+' s':esc(uTxt(e.u))}</span></div></div>`}).join('')}</div>`;
  let body='';
- if(TS.tab==='ex')body=`${p.days.map(dayHTML).join('')}${p.days.length>1?'<p class="small mut">Je wisselt af tussen sessie A en B: dezelfde spieren, andere oefeningen, voor meer variatie.</p>':''}`;
+ if(TS.tab==='ex')body=`${p.days.map(dayHTML).join('')}${p.days.length>1?'':''}`;
  if(TS.tab==='mu')body=`<div data-m='${JSON.stringify(M).replace(/'/g,'&#39;')}'>${anatHTML(M)}</div>`;
  if(TS.tab==='ev')body=`<div class="evl">${t.ev.map(([tier,txt,src])=>`<div class="evb"><span class="tier t${tier}">${tier} · ${TIER[tier]||'Praktijkadvies'}</span><p>${esc(txt)}</p>${src?`<cite>${esc(src)}</cite>`:''}</div>`).join('')}
   <div class="evb"><span class="tier">Dosering in deze app</span><p>${t.style==='int'?`${esc(t.rpe)}. Werk en rust worden bepaald door je moeilijkheid: ${[1,2,3,4,5].map(c=>`${c} 🌶 = ${t.wr[c][0]}/${t.wr[c][1]} s`).join(' · ')}.`:{hyp:'6–15 herhalingen tot 1–2 herhalingen voor falen, 2–4 sets per oefening, circuitvorm.',str:'3–6 herhalingen bij belastbare oefeningen, moeilijkere varianten bij lichaamsgewicht, 2–4 sets, langere rust.',pos:'10–15 herhalingen of korte houdingen, rustig tempo, 2–3 sets.',fit:'Gemengd volume en tempo.'}[t.goal]} Frequentie: ${esc(t.freq)}.</p></div></div>`;
