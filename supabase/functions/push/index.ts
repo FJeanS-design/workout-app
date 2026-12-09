@@ -61,9 +61,9 @@ Deno.serve(async (req) => {
   if (body.kind === "event" && Number.isInteger(body.id)) {
     const { data: ev } = await sb.from("events").update({ sent: true }).eq("id", body.id).eq("sent", false).select("*").maybeSingle();
     if (!ev) return json({ sent: 0 });
-    const col = ev.kind === "session" ? "buddies" : "records";
-    const { data: subs } = await sb.from("push_subs").select("*").eq(col, true).neq("athlete_id", ev.athlete_id);
-    const title = ev.kind === "team_record" ? "🏆 Nieuw teamrecord!" : ev.kind === "pr" ? "🎉 Persoonlijk record" : "👟 Buddy in actie";
+    const col = ev.kind === "session" || ev.kind === "song" ? "buddies" : "records";
+    const { data: subs } = await sb.from("push_subs").select("*").eq(col, true).neq("athlete_id", ev.kind === "winner" ? "00000000-0000-0000-0000-000000000000" : ev.athlete_id);
+    const title = ({ team_record: "🏆 Nieuw teamrecord!", pr: "🎉 Persoonlijk record", winner: "🏆 Winnaar van de week", song: "🎵 Nieuw in de teamplaylist", challenge: "⚡ Challenge gehaald" } as Record<string, string>)[ev.kind] || "👟 Buddy in actie";
     return json({ sent: await send(subs || [], { title, body: ev.body, url: "./#buddies", tag: "ev" + ev.id }) });
   }
   return json({ error: "bad request" }, 400);

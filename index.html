@@ -17,6 +17,7 @@
 <script src="anatomy.js"></script>
 <script src="templates.js"></script>
 <script src="evidence.js"></script>
+<script src="rules.js"></script>
 <title>daily workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=DM+Sans:opsz,wght@9..40,300..600&family=Fraunces:opsz,wght@9..144,300..500&display=swap" rel="stylesheet">
@@ -63,6 +64,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 main{padding-bottom:28px}
 </style>
 <header class="appbar"><div class="wrap"><h1 class="brand" aria-label="daily workout"><span class="wm"><span class="w1">daily<span class="wdot">.</span>workout</span><svg class="db" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><line x1="5" y1="5" x2="155" y2="5"/><rect x="1" y="1" width="2.4" height="8" rx="1"/><rect x="4.4" y="2.5" width="1.6" height="5" rx=".6"/><rect x="156.6" y="1" width="2.4" height="8" rx="1"/><rect x="154" y="2.5" width="1.6" height="5" rx=".6"/></svg></span></h1><button class="me" id="meBtn" aria-label="Jouw naam">?</button></div></header>
+<div class="mp" id="mini" hidden></div>
 <nav class="tabs" aria-label="Tabbladen"><div class="wrap" id="tabs">
 <a href="#vandaag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8,12 11,15 16,9"/></svg>Vandaag</a>
 <a href="#plannen"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6M9 10h6M9 14h6M9 18h3"/></svg>Plannen</a>
@@ -174,6 +176,18 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 <section class="v" id="v-plannen"><div id="plan"></div></section>
 
 <style>
+.tm-h{display:flex;justify-content:flex-end;margin-top:-4px}.crc{font-size:14px;background:var(--blue2);color:var(--bt);border-radius:999px;padding:6px 12px}.crc:empty{display:none}
+.win{margin-top:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(90deg,#F3E3B5,var(--blue2));display:flex;gap:10px;align-items:center;font-size:14.5px;color:#3d3313}
+.sm2 button{min-height:34px;font-size:13px;padding:0 10px}
+.sbr{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.sbr:last-child{border:0}.sbr.mine .sbx b{color:var(--bt)}
+.sbr .av{width:36px;height:36px;font-size:15px}.rk{text-align:center;font-size:16px;color:var(--mut)}.sbx b{display:block;font-weight:500}.sbx small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.pts{font-family:Fraunces,serif;font-size:22px;text-align:right}.pts small{font-family:"DM Sans",sans-serif;font-size:11px;color:var(--mut);margin-left:3px}
+.chl{padding:12px 0;border-bottom:1px solid var(--line)}.chl:last-child{border:0}.chh{display:flex;justify-content:space-between;gap:10px;font-size:15px}.chh b{font-weight:500}.chh span{color:var(--mut);font-size:13px;white-space:nowrap}
+.chl .track{margin:8px 0 4px}.chl small{color:var(--mut);font-size:12.5px}.chl.done .track i{background:var(--ok)}.chl.done .chh span{color:var(--ok)}
+.song{border-bottom:1px solid var(--line)}.song:last-child{border:0}.sgb{display:grid;grid-template-columns:44px 1fr 32px;gap:12px;align-items:center;width:100%;border:0;background:none;padding:8px 0;text-align:left;min-height:0}
+.sgb img,.sgb .npi{width:44px;height:44px;border-radius:10px;object-fit:cover}.sgt b{display:block;font-weight:500;font-size:15px;line-height:1.25}.sgt small{color:var(--mut);font-size:12.5px}.sgp{font-size:16px;color:var(--bt);text-align:center}
+.song iframe{width:100%;border:0;border-radius:12px;margin-bottom:10px;display:block}
+.mp{flex:none;order:3;padding:0 12px 6px}.mp[hidden]{display:none}.mp .wrap{display:block;width:100%;max-width:560px;margin:0 auto;padding:0}.mini-in{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(13,30,20,.12)}.mp iframe{display:block;width:100%;border:0}#miniX{position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;font-size:12px;background:rgba(0,0,0,.35);color:#fff;border:0}
 .tbl{position:relative}.bdot{position:absolute;top:-2px;right:-9px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .feed{margin-top:4px}.fday{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 2px 2px}
 .fi{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -182,7 +196,12 @@ input[type=date],select{height:46px;border:1.5px solid var(--line);border-radius
 .badge.gold{background:#F3E3B5;color:#6b5414}
 </style>
 <section class="v" id="v-buddies">
-<div class="row" style="justify-content:space-between"><h2>Workout buddies</h2><button class="lnk" id="fset" type="button">Instellingen</button></div>
+<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Workout buddies</h2><span class="row" style="gap:8px;flex-wrap:nowrap"><span id="crChip" class="crc"></span><button class="ic" id="fset" type="button" aria-label="Instellingen" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:50%">⚙</button></span></div>
+<div id="lastWin"></div>
+<div class="box"><h3>Scorebord deze week</h3><div class="seg2 sm2" style="margin-top:10px"><button data-tb="score" aria-pressed="true">Weekscore</button><button data-tb="cls" aria-pressed="false">Classics</button></div><div id="board2" style="margin-top:8px"></div><p class="small mut" style="margin:10px 0 0">30 punten per workout, 1 per oefening. De winnaar krijgt elke maandag 3 credits, de classics-kampioen 1.</p></div>
+<div class="box"><div class="row" style="justify-content:space-between"><h3>Challenges</h3><span class="small mut" id="chalT"></span></div><div id="chal"></div></div>
+<div class="box" id="plBox"><h3>Teamplaylist</h3><div id="plist" style="margin-top:8px"></div>
+<div id="songAdd" hidden><p class="small mut" id="songHint" style="margin:12px 0 6px"></p><div class="row" style="flex-wrap:nowrap;gap:8px"><input class="tin" id="songUrl" placeholder="Plak een link uit Spotify of Apple Music" style="margin:0"><button class="pri" id="songGo">Toevoegen</button></div><a class="lnk small" href="https://open.spotify.com/search" target="_blank" rel="noopener">Zoek een nummer in Spotify ↗</a></div></div>
 <div class="box" id="feedBox"><h3>Wie deed wat</h3><p class="small mut" style="margin:4px 0 0">Sessies, persoonlijke records en teamrecords van iedereen in de app.</p><div class="feed" id="feed"></div></div>
 <h3 style="margin-top:22px">De ploeg</h3>
 <p class="mut small" style="margin:6px 0 0">Gerangschikt op sessies deze week, daarna op weken op rij. Tik op iemand voor zijn of haar progressie.</p>
@@ -363,7 +382,7 @@ button{font-weight:500;border-width:1px;border-radius:14px}
 .psel{margin-top:14px}.psel .chips{margin:6px 0}
 .chipa{flex:none;display:inline-flex;align-items:center;border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:500;color:var(--bt);text-decoration:none;border:1px dashed var(--line)}
 .chips.days button{min-height:34px;font-size:13px}
-.mus{padding:12px 14px}.np{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mus{padding:12px 14px}.np{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.npteam{width:100%;border:0;background:none;padding:0;text-align:left;flex-wrap:nowrap;min-height:0}.npteam .npt{flex:1}
 .np img,.npi{width:44px;height:44px;border-radius:10px;flex:none;object-fit:cover;background:var(--blue2);display:flex;align-items:center;justify-content:center;color:var(--bt);font-size:20px}
 .npt{flex:1;min-width:140px;display:flex;flex-direction:column;line-height:1.3}.npt b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.npt span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .npc{display:flex;gap:6px;flex-wrap:wrap}.npc button,.npb{min-height:38px;min-width:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -1471,10 +1490,49 @@ async function stravaCall(body){const r=await fetch(SB.url+'/functions/v1/strava
 async function stravaGo(){if(!SB||!AUTH){askName(true);return}
  if(!STRAVA_ON()){location.href='https://www.strava.com/oauth/authorize?'+new URLSearchParams({client_id:stravaId(),redirect_uri:location.origin+location.pathname,response_type:'code',approval_prompt:'auto',scope:'activity:read_all',state:'strava'});return}
  flash('Strava synchroniseren…');try{const j=await stravaCall({action:'sync'});await pull();flash(j.added?j.added+' nieuwe activiteiten 🚴':'Alles is al bijgewerkt')}catch(e){if(String(e.message).includes('not_linked')){try{localStorage.removeItem('hw-strava')}catch(x){}flash('Koppel Strava opnieuw')}else flash('Strava lukte niet')}}
+// ---- Team: weekscore, classics, challenges, credits en teamplaylist ----
+let TEAM=null,TBOARD='score',PLAY=null;
+async function loadTeam(){if(!SB)return;try{TEAM=await rpc('team_state',{})}catch(e){TEAM=null}if(view()==='buddies')renderTeam();renderMusic()}
+const myCredits=()=>TEAM&&TEAM.balances?(+TEAM.balances[ME]||0):null;
+const thisWeek=()=>WRULES.mondayOf(iso(new Date()));
+function teamDocs(){const o={};boardIds().forEach(id=>o[id]={sessions:clean(ALL[id]),acts:cleanActs(ALL[id].acts)});return o}
+function renderTeam(){const wk=thisWeek(),docs=teamDocs(),ids=Object.keys(docs),who=id=>esc(id==='local'?'Jij':nm(id)),c=id=>COL[Math.max(0,boardIds().indexOf(id))%COL.length];
+ const rows=ids.map(id=>({id,...WRULES.weekStats(docs[id],wk)}));
+ const key=TBOARD==='score'?r=>r.score:r=>r.classicsReps,sorted=rows.slice().sort((a,b)=>key(b)-key(a)||b.sets-a.sets);
+ const cr=myCredits();
+ $('#crChip').innerHTML=cr==null?'':`🎵 <b>${cr}</b> ${cr===1?'credit':'credits'}`;
+ $('#board2').innerHTML=sorted.map((r,i)=>`<div class="sbr${r.id===ME?' mine':''}"><span class="rk">${i===0&&key(r)>0?'🥇':i===1&&key(r)>0?'🥈':i===2&&key(r)>0?'🥉':i+1}</span><span class="av" style="background:${c(r.id)}">${esc((r.id==='local'?'J':nm(r.id)).charAt(0).toUpperCase())}</span><span class="sbx"><b>${who(r.id)}</b><small>${TBOARD==='score'?`${r.workouts} ${r.workouts===1?'workout':'workouts'} · ${r.exercises} oefeningen`:Object.entries(r.cls).filter(([,v])=>v>0).slice(0,3).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(' · ')||'nog niets'}</small></span><span class="pts">${key(r)}<small>${TBOARD==='score'?'pt':'reps'}</small></span></div>`).join('')||'<p class="small mut">Nog niemand deze week.</p>';
+ document.querySelectorAll('[data-tb]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tb===TBOARD));
+ const ch=WRULES.challengesFor(wk),me=rows.find(r=>r.id===ME)||WRULES.weekStats({sessions:[],acts:[]},wk);
+ $('#chal').innerHTML=ch.map(x=>{const v=x.v(me)||0,p=Math.min(1,v/x.goal),n=rows.filter(r=>x.v(r)>=x.goal).length;
+  return `<div class="chl${p>=1?' done':''}"><div class="chh"><b>${esc(x.n)}</b><span>${p>=1?'✓ ':''}+${x.cr} 🎵</span></div><div class="track"><i style="width:${Math.round(p*100)}%"></i></div><small>${Math.min(v,x.goal)}/${x.goal}${x.u?' '+x.u:''} · ${n} van ${rows.length} gehaald</small></div>`}).join('');
+ const days=Math.max(0,Math.ceil((WRULES.addDays(wk,7)<iso(new Date())?0:(pd(WRULES.addDays(wk,7))-new Date())/864e5)));
+ $('#chalT').textContent=`Nog ${days} ${days===1?'dag':'dagen'}`;
+ const last=TEAM&&TEAM.weeks&&TEAM.weeks[0];
+ $('#lastWin').innerHTML=last&&last.winner&&ALL[last.winner]?`<div class="win">🏆 <span>Winnaar vorige week: <b>${esc(nm(last.winner))}</b> · ${last.score} pt${last.cw&&ALL[last.cw]?` · Classics: <b>${esc(nm(last.cw))}</b>`:''}</span></div>`:'';
+ renderPlaylist()}
+function embedOf(s){return s.provider==='spotify'?`<iframe src="https://open.spotify.com/embed/track/${encodeURIComponent(s.track)}?theme=0" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(s.title)}"></iframe>`
+ :`<iframe src="${esc(s.url.replace('https://music.apple.com','https://embed.music.apple.com'))}" height="175" loading="lazy" allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" title="${esc(s.title)}"></iframe>`}
+function renderPlaylist(){const el=$('#plist');if(!el)return;
+ if(!TEAM){el.innerHTML='<p class="small mut">De teamplaylist wordt actief zodra de database-update klaarstaat.</p>';$('#songAdd').hidden=true;return}
+ $('#songAdd').hidden=!AUTH;const L=TEAM.playlist||[],cr=myCredits();
+ $('#songHint').textContent=cr>0?`Een nummer toevoegen kost 1 credit. Je hebt er ${cr}.`:'Geen credits meer: win de week of haal een challenge.';
+ el.innerHTML=L.length?L.map(s=>`<div class="song${PLAY===s.id?' on':''}"><button class="sgb" data-song="${s.id}">${/^https:\/\//.test(s.thumb||'')?`<img src="${esc(s.thumb)}" alt="">`:'<span class="npi">♪</span>'}<span class="sgt"><b>${esc(s.title)}</b><small>${esc(s.artist||'')}${s.by&&ALL[s.by]?(s.artist?' · ':'')+'door '+esc(nm(s.by)):''}</small></span><span class="sgp">${PLAY===s.id?'♫':'▶'}</span></button></div>`).join(''):'<p class="small mut">Nog leeg. Zet het eerste nummer erin!</p>'}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-tb]');if(t){TBOARD=t.dataset.tb;renderTeam();return}
+ const s=ev.target.closest('[data-song]');if(s){setPlay(+s.dataset.song);return}if(ev.target.closest('#miniX')){setPlay(null);return}
+ if(ev.target.closest('#songGo'))addSong();if(ev.target.closest('[data-gomus]')){location.hash='buddies';setTimeout(()=>{const p=$('#plBox');if(p)p.scrollIntoView({behavior:'smooth'})},200)}});
+function setPlay(id){PLAY=id;const s=TEAM&&(TEAM.playlist||[]).find(x=>x.id===id),m=$('#mini');
+ if(!s){m.hidden=true;m.innerHTML='';PLAY=null}else{m.innerHTML=`<div class="wrap"><div class="mini-in">${embedOf(s)}<button id="miniX" aria-label="Sluit speler">✕</button></div></div>`;m.hidden=false}
+ renderPlaylist();renderMusic()}
+async function addSong(){const url=$('#songUrl').value.trim();if(!url)return;if(!SB||!AUTH){askName(true);return}
+ const b=$('#songGo');b.disabled=true;b.textContent='Bezig…';
+ try{const r=await fetch(SB.url+'/functions/v1/song',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},body:JSON.stringify({p_id:AUTH.id,p_pin:AUTH.pin,url})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){flash({bad_link:'Plak een link naar één nummer uit Spotify of Apple Music',no_credits:'Je hebt geen credits meer',already:'Dat nummer staat er al in',auth:'Log opnieuw in'}[j.error]||'Toevoegen lukte niet');return}
+  $('#songUrl').value='';flash('🎵 '+j.title+' staat in de teamplaylist');await loadTeam()}catch(e){flash('Toevoegen lukte niet')}finally{b.disabled=false;b.textContent='Toevoegen'}}
 const views=['vandaag','plannen','buddies','lab','spiermassa','oefeningen','wetenschap'];
 const view=()=>{const h=location.hash.slice(1);return h==='ploeg'?'buddies':h==='progressie'?'lab':views.includes(h)?h:'vandaag'};
 function renderView(){fillPick();const v=view();
- if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed()}else updDot();if(v==='lab'){renderLab();renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan()}
+ if(v==='vandaag')renderToday();if(v==='buddies'){renderBoard();renderFeed();renderTeam()}else updDot();if(v==='lab'){renderLab();renderProg();renderClassics();renderMusTab();renderHigh()}if(v==='spiermassa')renderMass();if(v==='oefeningen')renderX();if(v==='plannen')renderPlan()}
 function renderAll(){renderHead();renderView();updDot()}
 function route(){const v=view();
  views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
@@ -1505,7 +1563,7 @@ async function pull(){
   if(!ready){ready=true;if(!AUTH)askName(true)}
   $('#store').textContent='Gedeeld logboek: iedereen in de app ziet namen en sessies. Alleen jij kunt jouw sessies aanpassen, met je pincode.';
   const typing=!$('#pl').hidden||(document.activeElement&&document.activeElement.matches('#nm,#pin'));
-  renderHead();if(!(typing&&view()==='vandaag'))renderView();if(!$('#ov').hidden)renderClaim();
+  renderHead();if(!(typing&&view()==='vandaag'))renderView();if(!$('#ov').hidden)renderClaim();loadTeam();
  }catch(e){$('#store').textContent='Kon de ploeg niet laden. Controleer je verbinding.'}
 }
 if(SB){$('#store').textContent='Verbinden met de ploeg…';pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
@@ -1529,6 +1587,7 @@ function musicHTML(compact){
  if(SPT&&SPNOW)return `<div class="np">${/^https:\/\//.test(SPNOW.img)?`<img src="${esc(SPNOW.img)}" alt="">`:'<span class="npi">♪</span>'}<span class="npt"><b>${esc(SPNOW.t)}</b><span>${esc(SPNOW.a)}</span></span><span class="npc"><button data-sp="previous" aria-label="Vorig nummer">⏮</button><button data-sp="toggle" aria-label="Afspelen of pauzeren">${SPNOW.p?'⏸':'▶'}</button><button data-sp="next" aria-label="Volgend nummer">⏭</button></span></div>`;
  if(SPT)return `<div class="np"><span class="npi">♪</span><span class="npt"><b>Spotify verbonden</b><span>Start muziek in Spotify, dan zie je hier wat er speelt.</span></span><a class="npb" href="https://open.spotify.com/">Open</a></div>`;
  if(compact)return '';
+ if(TEAM){const L=TEAM.playlist||[];return `<button class="np npteam" data-gomus><span class="npi">♪</span><span class="npt"><b>Teamplaylist</b><span>${L.length?L.length+' nummers · tik om te luisteren':'Zet het eerste nummer erin'}</span></span><span class="npb">▶</span></button>`}
  return `<div class="np"><span class="npi">♪</span><span class="npt"><b>Muziek tijdens je workout</b><span>${spId()?'Verbind Spotify om te zien wat er speelt.':'Open je muziekapp en start je workout.'}</span></span><span class="npc">${spId()?'<button class="npb" data-sp="login">Verbind</button>':''}<a class="npb" href="https://open.spotify.com/">Spotify</a><a class="npb" href="music://">Apple Music</a></span></div>`}
 function renderMusic(){const a=document.getElementById('music'),b=document.getElementById('plMus');if(a)a.innerHTML=musicHTML(false);if(b)b.innerHTML=musicHTML(true)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sp]');if(!b)return;const c=b.dataset.sp;if(c==='login')spLogin();else spCmd(c)});
