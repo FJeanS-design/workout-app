@@ -21,7 +21,7 @@
 .ksub{color:var(--mut);font-size:13px}
 .kcard{background:var(--sf);border-radius:20px;padding:16px;box-shadow:0 0 0 1px var(--line);margin-top:12px}
 .kcard h3{margin:0 0 6px;font-size:16px}
-.kauth{max-width:420px;margin:18px auto 0}.kauth input{margin:6px 0}.kauth .tabs2{grid-template-columns:repeat(3,minmax(0,1fr));position:static}
+.kauth{max-width:420px;margin:18px auto 0}.kauth input{margin:6px 0}.kauth .tabs2{grid-template-columns:repeat(3,minmax(0,1fr));position:static}.kauth #kPin{text-align:center;letter-spacing:.5em;font-size:22px}.kauth #kPin::placeholder{letter-spacing:normal;font-size:16px}.kauth .kfg{display:block;text-align:right;font-size:12.5px;color:var(--mut);margin-top:8px}
 .ksearch{position:relative;margin-top:14px}.ksearch input{margin:0;padding-left:40px;min-height:52px;font-size:16px}.ksearch svg{position:absolute;left:14px;top:16px;width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2}
 .kreg{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;scrollbar-width:none}.kreg::-webkit-scrollbar{display:none}.kreg button{flex:none;border-radius:999px;min-height:36px;font-size:13px}.kreg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .kres{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:12px}
@@ -80,7 +80,9 @@ body.kw #store,body.rxonly #store,body.rxonly #meBtn{display:none}
   document.head.appendChild(css);
 
   // ---------- Kiné-sessie (Supabase Auth via REST) ----------
-  let KS = store.get('hw-kine', null), ME = null, LIST = null, LOGS = {}, K = { v: 'home', q: '', reg: 'all', c: null, par: { wk: 2, irr: 'matig', lvl: 'rec', lang: 'nl' }, ph: 0, items: [], label: '', notes: '', edit: null, openEd: -1, addQ: '', share: null, pat: null, auth: 'in', err: '', busy: false };
+  let KS = store.get('hw-kine', null), ME = null, LIST = null, LOGS = {}, K = { v: 'home', q: '', reg: 'all', c: null, par: { wk: 2, irr: 'matig', lvl: 'rec', lang: 'nl' }, ph: 0, items: [], label: '', notes: '', edit: null, openEd: -1, addQ: '', share: null, pat: null, auth: 'pin', err: '', busy: false };
+  // Voorlopig: gedeeld kiné-account, te openen met een pincode (wachtwoord = 'dw-kine-' + pincode).
+  const KINE_TEAM = 'team@kine.dailyworkout.app';
   const AU = p => SB.url + '/auth/v1/' + p;
   async function authReq(p, body) {
     const r = await fetch(AU(p), { method: 'POST', headers: { apikey: SB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -99,7 +101,7 @@ body.kw #store,body.rxonly #store,body.rxonly #meBtn{display:none}
     const x = await r.text(); if (r.status === 401) { out(true); throw new Error('auth') } if (!r.ok) throw new Error(x); return x ? JSON.parse(x) : null;
   }
   function out(silent) { const at = KS && KS.at; KS = null; ME = null; LIST = null; LOGS = {}; store.set('hw-kine', null); tabs(); if (at) fetch(AU('logout'), { method: 'POST', headers: { apikey: SB.key, Authorization: 'Bearer ' + at } }).catch(() => { }); if (!silent) flash('Uitgelogd uit de kiné-module'); render() }
-  function tabs() { const t = document.getElementById('tabKine'); if (!t) return; const on = !!KS; t.hidden = !on; document.getElementById('tabs').style.setProperty('--nt', on ? 7 : 6) }
+  function tabs() { const t = document.getElementById('tabKine'); if (!t) return; t.hidden = false; document.getElementById('tabs').style.setProperty('--nt', 7) }
   async function loadMe() {
     const r = await api('kines?select=*'); ME = r && r[0];
     if (!ME) { const m = KS.meta || {}; const ins = await api('kines', { method: 'POST', body: { id: KS.uid, name: (m.name || KS.email || 'Kiné').slice(0, 80), practice: (m.practice || '').slice(0, 120) || null } }); ME = ins && ins[0] }
@@ -136,13 +138,20 @@ body.kw #store,body.rxonly #store,body.rxonly #meBtn{display:none}
   }
   function authHTML() {
     const m = K.auth;
+    if (m === 'pin') return `<div class="kauth"><h2>Kiné-module</h2><p class="ksub">Voer de pincode in.</p>
+<form id="kForm" autocomplete="off"><input class="tin" id="kPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Pincode" aria-label="Pincode" required>
+<p class="small" style="color:var(--acc);min-height:18px;margin:6px 0 0" role="alert">${esc(K.err || '')}</p>
+<button class="pri" style="width:100%;margin-top:6px" ${K.busy ? 'disabled' : ''}>Openen</button></form>
+<p class="kdis" style="text-align:center"><a href="#kine" data-ka="in" style="color:var(--mut)">Inloggen met e-mail</a></p>
+<p class="kdis">Gedeeld testaccount: iedereen met de pincode ziet dezelfde programma's. Gebruik geen echte patiëntgegevens.</p></div>`;
     return `<div class="kauth"><h2>Kiné-module</h2><p class="ksub">Stel evidence-based oefenprogramma's op voor 87 aandoeningen, deel ze met je patiënt en volg pijn en belasting op.</p>
-<div class="tabs2" style="margin:16px 0 6px">${[['in', 'Inloggen'], ['up', 'Account maken'], ['pw', 'Wachtwoord vergeten']].map(([k, n]) => `<button data-ka="${k}" aria-pressed="${m === k}">${n}</button>`).join('')}</div>
+<div class="tabs2" style="margin:16px 0 6px">${[['pin', 'Pincode'], ['in', 'Inloggen'], ['up', 'Account maken']].map(([k, n]) => `<button data-ka="${k}" aria-pressed="${m === k}">${n}</button>`).join('')}</div>
 <form id="kForm" autocomplete="on">
 ${m === 'up' ? `<input class="tin" id="kNm" placeholder="Naam" autocomplete="name" required maxlength="80"><input class="tin" id="kPr" placeholder="Praktijk (optioneel)" maxlength="120" autocomplete="organization">` : ''}
 <input class="tin" id="kEm" type="email" placeholder="E-mailadres" autocomplete="email" required>
 ${m !== 'pw' ? `<input class="tin" id="kPw" type="password" placeholder="Wachtwoord${m === 'up' ? ' (minstens 8 tekens)' : ''}" minlength="${m === 'up' ? 8 : 1}" autocomplete="${m === 'up' ? 'new-password' : 'current-password'}" required>` : ''}
 <p class="small" style="color:var(--acc);min-height:18px;margin:6px 0 0" role="alert">${esc(K.err || '')}</p>
+${m === 'in' ? '<a href="#kine" class="kfg" data-ka="pw">Wachtwoord vergeten?</a>' : ''}
 <button class="pri" style="width:100%;margin-top:6px" ${K.busy ? 'disabled' : ''}>${m === 'in' ? 'Inloggen' : m === 'up' ? 'Account maken' : 'Stuur herstellink'}</button></form>
 <p class="kdis">Patiëntgegevens worden alleen getoond aan de kiné die het programma aanmaakte. Patiënten hebben geen account nodig: ze openen hun programma met een persoonlijke link.</p></div>`;
   }
@@ -289,7 +298,7 @@ ${line('rpe', '#5C8F6F')}${line('pain', '#B8574A')}<text x="${pl}" y="${h - 4}" 
   document.addEventListener('click', async ev => {
     const root = B(); if (!root || !root.contains(ev.target)) return;
     const t = ev.target.closest('button,a'); if (!t) return;
-    if (t.dataset.ka) { K.auth = t.dataset.ka; K.err = ''; render(); return }
+    if (t.dataset.ka) { ev.preventDefault(); K.auth = t.dataset.ka; K.err = ''; render(); return }
     if (t.dataset.kr) { K.reg = t.dataset.kr; render(); return }
     if (t.dataset.kc) { openCond(t.dataset.kc); return }
     if (t.dataset.kp && !t.dataset.kpLang) { K.pat = t.dataset.kp; K.v = 'pat'; render(); scrollTop(); return }
@@ -327,6 +336,12 @@ ${line('rpe', '#5C8F6F')}${line('pain', '#B8574A')}<text x="${pl}" y="${h - 4}" 
   });
   document.addEventListener('submit', async ev => {
     if (ev.target.id !== 'kForm') return; ev.preventDefault(); if (K.busy) return;
+    if (K.auth === 'pin') {
+      const pin = (($('#kPin') || {}).value || '').trim(); K.err = ''; K.busy = true; render();
+      try { setSess(await authReq('token?grant_type=password', { email: KINE_TEAM, password: 'dw-kine-' + pin })); await loadMe(); await loadList(); K.v = 'home' }
+      catch (e) { K.err = /invalid|credentials/i.test(String(e.message)) ? 'Pincode klopt niet.' : 'Dat lukte niet. Probeer opnieuw.' }
+      K.busy = false; render(); const f = $('#kPin'); if (f) f.focus(); return;
+    }
     const em = ($('#kEm').value || '').trim(), pw = ($('#kPw') || {}).value || ''; K.err = ''; K.busy = true; render();
     $('#kEm') && ($('#kEm').value = em);
     try {
